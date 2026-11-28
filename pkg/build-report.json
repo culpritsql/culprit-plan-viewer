@@ -8,7 +8,7 @@
   "embedded_catalog": {
     "language": "en",
     "message_count": 481,
-    "source_en_sha256": "87823efbe2f92c1b7b401fc35f188e9538cbe7db95c1073875f0ae2ee5b0e555",
+    "source_en_sha256": "1c8db2cb658097acad547cc885dcb0444151c5702754e85f2b621b6d1fa891c2",
     "engines_sha256": "67a1627ba1601914edecb948858b79e9c795026c26216cc4d283af6a59ffaaf8"
   },
   "models": [
@@ -46,6 +46,21 @@
       "name": "CleanupEvidence",
       "source_sha256": "56dea2d1ce90423080c328757e207defdd28afe0cc64e217ff8e588dac289515",
       "package_sha256": "56dea2d1ce90423080c328757e207defdd28afe0cc64e217ff8e588dac289515"
+    },
+    {
+      "name": "ClickHouseExecution",
+      "source_sha256": "6753e7a4d549a8a4bdccbdd7301a7b5ccded688a31b5a73eb8fdb3759bb1eccd",
+      "package_sha256": "49faee20e30557fe48ac96330b2bd7e3fcdedb684109a644a6092dbdd876f472"
+    },
+    {
+      "name": "ClickHouseQueryResources",
+      "source_sha256": "ff1306ac8f001cd2f74fbc7b56eae7bd3f2fd3d1cb8e6df4ff8f46f3f17bf3eb",
+      "package_sha256": "94ef51e94b178574164c546224015c4499b837961dccf839e7fd91bccfca1f56"
+    },
+    {
+      "name": "ClickHouseRequestIdentity",
+      "source_sha256": "46eab8015b97279a6361794c2a709d4981d21965bfb579bee54d8c2cce8cc800",
+      "package_sha256": "46eab8015b97279a6361794c2a709d4981d21965bfb579bee54d8c2cce8cc800"
     },
     {
       "name": "CollectionTarget",
@@ -609,8 +624,8 @@
     },
     {
       "name": "QueryCosts",
-      "source_sha256": "0a8e1f9184d41f09b02a6190032dc95e3cd3d9acbb5d917ed681e7fbcd5917ac",
-      "package_sha256": "4d50bb5e6b0e93719c93e53ff0026e49019e1e0817f7c45c7bff3c50fa0e7520"
+      "source_sha256": "336af00f345a865185d52bd97c84ad5413469b6ab31574e2d41c48d07c636d06",
+      "package_sha256": "2a627e363aa353079ebb564f84579acf54d5e77ee6f9df6340596cf2e183bd02"
     },
     {
       "name": "QueryStat",
