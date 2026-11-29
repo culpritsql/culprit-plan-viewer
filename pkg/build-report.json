@@ -7,8 +7,8 @@
   },
   "embedded_catalog": {
     "language": "en",
-    "message_count": 481,
-    "source_en_sha256": "40d6846466ad140006810d9f1167cc4b852260f26d71af115223b56cafababf7",
+    "message_count": 482,
+    "source_en_sha256": "cb8c350ae9bc15b4fa07d9af69c00e7ce7979949acf87f94edc731e7e2dea865",
     "engines_sha256": "67a1627ba1601914edecb948858b79e9c795026c26216cc4d283af6a59ffaaf8"
   },
   "models": [
@@ -388,6 +388,11 @@
       "package_sha256": "12d08c73b12e58d07784175bd981384f86158d6b2daec84fde50e8ff4d0ce596"
     },
     {
+      "name": "Period",
+      "source_sha256": "190ee7d1a09763eeb4c5c3f142289424297faed157e835bdf6c19616ad9cb05c",
+      "package_sha256": "190ee7d1a09763eeb4c5c3f142289424297faed157e835bdf6c19616ad9cb05c"
+    },
+    {
       "name": "Plan",
       "source_sha256": "cf86312e76ada6e1950a93b90f4737be8c6a90b7b7d40f38c19a2056c4fa4e6e",
       "package_sha256": "9be296c5050fae92ab253c21268a8dad39d1d3ca80e089a760ad0ba50edc00ff"
@@ -439,8 +444,8 @@
     },
     {
       "name": "PlanFacts",
-      "source_sha256": "c83d04d6be84bb68a8f733416df6977dd8e48d6c58488c234e60fffc0439dab3",
-      "package_sha256": "9ffb9ecdffced13c611fc68e0a12410af9a0cb91ef775047f0880ec3ad1ebf5e"
+      "source_sha256": "193b34ebb8469d492ba5950bdf1e541bacfd7fa3a1412ef8e905b49598e5281d",
+      "package_sha256": "45f317fde717e5f009ea881d51c71b6c840936a325911c9ac0605b46d0d0e58a"
     },
     {
       "name": "PlanHistory",
@@ -479,8 +484,8 @@
     },
     {
       "name": "PlanKind",
-      "source_sha256": "67d21118028c9f5026036a988a90ff6d58cf06b02bef68c03b88997cad30ab20",
-      "package_sha256": "67d21118028c9f5026036a988a90ff6d58cf06b02bef68c03b88997cad30ab20"
+      "source_sha256": "209ff91005b58beaf2884be783ae6c55aa2ea07df22a7e0b8fe9b43d74535158",
+      "package_sha256": "209ff91005b58beaf2884be783ae6c55aa2ea07df22a7e0b8fe9b43d74535158"
     },
     {
       "name": "PlanMeasurementRef",
@@ -965,16 +970,16 @@
       "sha256": "7bc35279db095a55830a0a0f917917442f024fe451907a8fce64f438584d464d"
     },
     "defaults.js": {
-      "bytes": 42524,
-      "gzip_bytes": 9574,
-      "brotli_bytes": 8155,
-      "sha256": "f1f51cb154fed6290f129e57bcc2f30769aab97c89ba425e6ce9f4d8b8225b84"
+      "bytes": 42577,
+      "gzip_bytes": 9584,
+      "brotli_bytes": 8187,
+      "sha256": "bb2dd26a0af20b8b8bafc02413f4fd105436513d9b6d2f280fb543efd3b1c8ac"
     },
     "host.js": {
-      "bytes": 24174,
-      "gzip_bytes": 7248,
-      "brotli_bytes": 6389,
-      "sha256": "a8389e7ba5d505af7e0dde74d3836132df4cb19384b2b1ea388e7facd75f6141"
+      "bytes": 24262,
+      "gzip_bytes": 7268,
+      "brotli_bytes": 6408,
+      "sha256": "8e9711a9469b5cd7625ca6730ee35823765fda88ca972ec886a0f33224963dac"
     },
     "index.js": {
       "bytes": 1292,

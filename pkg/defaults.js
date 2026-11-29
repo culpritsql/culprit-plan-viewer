@@ -42,6 +42,7 @@ export const DEFAULT_MESSAGES = {
     "ui.common.plan_cost_unavailable": "cost unavailable",
     "ui.common.plan_filter": "filter {predicate}",
     "ui.common.plan_kind.actual": "Actual plan",
+    "ui.common.plan_kind.compiled": "Compiled plan",
     "ui.common.plan_kind.estimated": "Estimated plan",
     "ui.common.plan_kind.generic": "Generic plan",
     "ui.common.plan_operators": "{count, plural, one {# operator} other {# operators}}",

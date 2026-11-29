@@ -520,11 +520,12 @@ export function isWrapper(n, total) {
     return free && (op === "query block" || op === "compute scalar" || op === "query" || op === "result" || op === "stream results");
 }
 export function planKindLabel(plan) {
-    return plan.kind === "actual"
-        ? t("ui.common.plan_kind.actual")
-        : plan.kind === "generic"
-            ? t("ui.common.plan_kind.generic")
-            : t("ui.common.plan_kind.estimated");
+    switch (plan.kind) {
+        case "actual": return t("ui.common.plan_kind.actual");
+        case "compiled": return t("ui.common.plan_kind.compiled");
+        case "estimated": return t("ui.common.plan_kind.estimated");
+        case "generic": return t("ui.common.plan_kind.generic");
+    }
 }
 export function shortPredicate(text) {
     return text

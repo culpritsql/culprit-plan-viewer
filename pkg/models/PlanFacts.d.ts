@@ -2,6 +2,7 @@
 import type { DocdbMetrics } from "./DocdbMetrics.js";
 import type { ExecutionProtection } from "./ExecutionProtection.js";
 import type { MssqlCurrentTypeSchema } from "./MssqlCurrentTypeSchema.js";
+import type { Period } from "./Period.js";
 import type { PlanChangedColumn } from "./PlanChangedColumn.js";
 import type { PlanConversion } from "./PlanConversion.js";
 import type { PlanMemoryGrantFeedback } from "./PlanMemoryGrantFeedback.js";
@@ -11,6 +12,10 @@ import type { RetainedPlanProvenance } from "./RetainedPlanProvenance.js";
 import type { TriggerTiming } from "./TriggerTiming.js";
 
 export type PlanFacts = { 
+/**
+ * The single original request whose terminal record supplied this plan.
+ */
+recorded_execution?: Period, 
 /**
  * Bounded type metadata observed when this plan was read. It describes the current catalog at its own clock,
  * never the schema used at compilation, live input contents, parameter cardinality or a cause of the plan.
