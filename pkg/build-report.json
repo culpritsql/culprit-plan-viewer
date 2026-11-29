@@ -8,7 +8,7 @@
   "embedded_catalog": {
     "language": "en",
     "message_count": 481,
-    "source_en_sha256": "1c8db2cb658097acad547cc885dcb0444151c5702754e85f2b621b6d1fa891c2",
+    "source_en_sha256": "40d6846466ad140006810d9f1167cc4b852260f26d71af115223b56cafababf7",
     "engines_sha256": "67a1627ba1601914edecb948858b79e9c795026c26216cc4d283af6a59ffaaf8"
   },
   "models": [
@@ -373,6 +373,11 @@
       "package_sha256": "896805fd4382adda9abeb226d98819399ff588633d37e5e78ef4a9f442493357"
     },
     {
+      "name": "ParallelWorkerCounts",
+      "source_sha256": "36bb9ad596c556dea1eb7e3f05f437d14d161e5bb0d2992d63a686260920fe99",
+      "package_sha256": "36bb9ad596c556dea1eb7e3f05f437d14d161e5bb0d2992d63a686260920fe99"
+    },
+    {
       "name": "PartitionTail",
       "source_sha256": "0993a52e79c3af30bccd9e36a7b2f02f76524d5cefe6217c1c2b01918b220892",
       "package_sha256": "0993a52e79c3af30bccd9e36a7b2f02f76524d5cefe6217c1c2b01918b220892"
@@ -624,8 +629,8 @@
     },
     {
       "name": "QueryCosts",
-      "source_sha256": "336af00f345a865185d52bd97c84ad5413469b6ab31574e2d41c48d07c636d06",
-      "package_sha256": "2a627e363aa353079ebb564f84579acf54d5e77ee6f9df6340596cf2e183bd02"
+      "source_sha256": "615e6b912e985bd67caa28a856a1fd78dfa0fd3227946b7a6a373e48e83a33b9",
+      "package_sha256": "5e74da09db1c0235dc7bdb18abefca3246705c812559d5814414f6c743fa22d7"
     },
     {
       "name": "QueryStat",
