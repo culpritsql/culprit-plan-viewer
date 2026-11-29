@@ -8,7 +8,7 @@
   "embedded_catalog": {
     "language": "en",
     "message_count": 482,
-    "source_en_sha256": "e4728eff8d9682c804f6b20628328f76600db06b2acfab81d897336204aecebb",
+    "source_en_sha256": "617d075d0ae4dd330413f4cedf106bb62c1ab276e22f96476490b606062421d9",
     "engines_sha256": "e02c193ebd59b40886cf1c4e2bfcc224938607c49fa5492da656be0df18aad75"
   },
   "models": [
@@ -634,8 +634,8 @@
     },
     {
       "name": "QueryCosts",
-      "source_sha256": "615e6b912e985bd67caa28a856a1fd78dfa0fd3227946b7a6a373e48e83a33b9",
-      "package_sha256": "5e74da09db1c0235dc7bdb18abefca3246705c812559d5814414f6c743fa22d7"
+      "source_sha256": "5e175b71c34817353a290730e575ffc80eff6a05c5ff8d4d5d57b281a5e1230b",
+      "package_sha256": "98f22ff423f871609e21b023d9d5fce852a58e317bcff3ca001fb4e8aa05dbc4"
     },
     {
       "name": "QueryStat",
@@ -786,6 +786,11 @@
       "name": "StatementTemporaryWork",
       "source_sha256": "59ca8e348d74f0cfe799af5a619092d6790ef9cee85f474f71342681b14fb898",
       "package_sha256": "59ca8e348d74f0cfe799af5a619092d6790ef9cee85f474f71342681b14fb898"
+    },
+    {
+      "name": "StatementWorkBaseline",
+      "source_sha256": "208784e00cb7c76b4b53f86f3b7dea1fd3c315ad8ccd1ea557d4eaeba2d0bb3c",
+      "package_sha256": "cf8452e1802c8081841d0f45dbd50340f4938b6ffe62b0e9d7b6c77a23670cb8"
     },
     {
       "name": "StatisticsFreshness",

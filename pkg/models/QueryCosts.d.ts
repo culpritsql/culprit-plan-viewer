@@ -3,12 +3,13 @@ import type { ClickHouseQueryResources } from "./ClickHouseQueryResources.js";
 import type { CompileHistory } from "./CompileHistory.js";
 import type { DocdbMetrics } from "./DocdbMetrics.js";
 import type { ParallelWorkerCounts } from "./ParallelWorkerCounts.js";
+import type { StatementWorkBaseline } from "./StatementWorkBaseline.js";
 
 /**
  * What a statement's runs cost besides elapsed time, as far as the engine keeps it. Totals cover all its runs in the
  * workload's window (or since its statistics began, for sources that keep running totals).
  */
-export type QueryCosts = { parallel_workers?: ParallelWorkerCounts, clickhouse?: ClickHouseQueryResources, 
+export type QueryCosts = { preceding_work?: StatementWorkBaseline, parallel_workers?: ParallelWorkerCounts, clickhouse?: ClickHouseQueryResources, 
 /**
  * Runs that ended in an error (SQL Server Query Store "exception"; MySQL/MariaDB statements that raised errors).
  */
