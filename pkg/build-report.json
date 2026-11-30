@@ -214,8 +214,8 @@
     },
     {
       "name": "InsightArea",
-      "source_sha256": "5a66f669936f61980221c4721020a6fc2a1c7fe0dbca4b5867a3a26b9ff56934",
-      "package_sha256": "5a66f669936f61980221c4721020a6fc2a1c7fe0dbca4b5867a3a26b9ff56934"
+      "source_sha256": "18c44c5759d3716b8225a899c01705c76be4a8f4aa73a63d277df6b9c1d541ab",
+      "package_sha256": "18c44c5759d3716b8225a899c01705c76be4a8f4aa73a63d277df6b9c1d541ab"
     },
     {
       "name": "LocalizedText",
