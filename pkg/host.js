@@ -1,6 +1,17 @@
 import { Fragment as _Fragment, jsx as _jsx } from "react/jsx-runtime";
-import { Fragment, useSyncExternalStore } from "react";
+import { createContext, Fragment, useContext, useSyncExternalStore } from "react";
 import { CARDINAL_LANGUAGES, CARDINAL_RULES, DEFAULT_ENGINES, DEFAULT_LOCALE, DEFAULT_MESSAGES, } from "./defaults.js";
+const PlanViewerHostContext = createContext(null);
+export function PlanViewerHostProvider({ i18n, clipboard, children, }) {
+    return _jsx(PlanViewerHostContext.Provider, { value: { i18n, clipboard }, children: children });
+}
+export function usePlanViewerHost() {
+    const ctx = useContext(PlanViewerHostContext);
+    return {
+        i18n: ctx?.i18n !== undefined ? ctx.i18n : customI18n,
+        clipboard: ctx?.clipboard !== undefined ? ctx.clipboard : customClipboard,
+    };
+}
 let customI18n = null;
 let customClipboard = null;
 const noopUnsubscribe = () => () => { };

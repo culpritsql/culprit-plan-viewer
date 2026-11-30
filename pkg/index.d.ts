@@ -3,7 +3,7 @@ export { DeadlockGraph } from "./DeadlockGraph.js";
 export { DeadlockViewer, deadlockPatternLabel, deadlockWhen, type DeadlockViewerProps } from "./DeadlockViewer.js";
 export { DocdbWork } from "./DocdbWork.js";
 export { ExtendedEventsViewer, type ExtendedEventsFilter, type ExtendedEventsViewerProps, } from "./ExtendedEventsViewer.js";
-export { bindPlanViewerClipboard, bindPlanViewerI18n, type MessageArgs, type PlanViewerClipboardHandler, type PlanViewerI18nAdapter, } from "./host.js";
+export { bindPlanViewerClipboard, bindPlanViewerI18n, PlanViewerHostProvider, usePlanViewerHost, type MessageArgs, type PlanViewerClipboardHandler, type PlanViewerHostConfig, type PlanViewerI18nAdapter, } from "./host.js";
 export { NodeDetails } from "./NodeDetails.js";
 export { OpIcon, opIcon } from "./OpIcon.js";
 export { PlanAssessmentNotes } from "./PlanAssessmentNotes.js";

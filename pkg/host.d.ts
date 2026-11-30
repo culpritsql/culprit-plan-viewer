@@ -9,6 +9,14 @@ export type PlanViewerI18nAdapter = {
     subscribe: (listener: () => void) => () => void;
 };
 export type PlanViewerClipboardHandler = (text: string, message?: string) => Promise<boolean> | boolean | void;
+export type PlanViewerHostConfig = {
+    i18n?: PlanViewerI18nAdapter | null;
+    clipboard?: PlanViewerClipboardHandler | null;
+};
+export declare function PlanViewerHostProvider({ i18n, clipboard, children, }: PlanViewerHostConfig & {
+    children: ReactNode;
+}): ReactNode;
+export declare function usePlanViewerHost(): PlanViewerHostConfig;
 /** Plug in the host application's live localization store (used by Culprit's desktop UI). */
 export declare function bindPlanViewerI18n(adapter: PlanViewerI18nAdapter | null): void;
 /** Plug in the host application's clipboard and toast notification handler. */

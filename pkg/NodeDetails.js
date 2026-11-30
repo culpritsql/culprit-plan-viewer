@@ -1,6 +1,7 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { ChevronRight, Search, TriangleAlert } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
+import { DEFAULT_ENGINES } from "./defaults.js";
 import { DocdbWork } from "./DocdbWork.js";
 import { cost, count, duration, estRowsForRuns, exact, misestimate, operatorRuns, operatorView, percent, propValue, shortPredicate, t } from "./host.js";
 import { OpIcon } from "./OpIcon.js";
@@ -78,14 +79,15 @@ function formatBytes(bytes) {
         return `${(bytes / 1024).toFixed(1)}\u00a0KB`;
     return `${Math.round(bytes)}\u00a0B`;
 }
-function uses8KbPages(engine) {
-    return engine === "postgres" || engine === "mssql" || engine === "yugabyte";
+function pageSizeKb(engine) {
+    return engine ? DEFAULT_ENGINES[engine]?.page_size_kb ?? null : null;
 }
 function formatPages(pages, engine) {
     const base = exact(pages);
-    if (!uses8KbPages(engine) || pages <= 0)
+    const sizeKb = pageSizeKb(engine);
+    if (sizeKb == null || pages <= 0)
         return base;
-    return `${base} (${formatKb(pages * 8)})`;
+    return `${base} (${formatKb(pages * sizeKb)})`;
 }
 function optNumber(raw) {
     if (raw == null || raw.trim() === "")

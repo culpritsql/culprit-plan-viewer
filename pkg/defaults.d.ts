@@ -1,6 +1,7 @@
 import type { Engine } from "./types.js";
 export type ViewerEngineSpec = {
     label: string;
+    page_size_kb: number | null;
     abilities: {
         plan_estimates: boolean;
     };
