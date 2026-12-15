@@ -1,6 +1,6 @@
 import { Database, FileCode, GitBranch, ListTree, Network, TableProperties } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DocdbWork } from "./DocdbWork.js";
+import { PlanStorage, PlanTypeSchema } from "./engines/panels.js";
 import {
   allNodes,
   canPlanEstimates,
@@ -15,6 +15,8 @@ import {
   rememberedChoice,
   t,
   tabListKeys,
+  type PlanInput,
+  type PlanQueryIdentity,
 } from "./host.js";
 import { NodeDetails } from "./NodeDetails.js";
 import { PlanAssessmentNotes } from "./PlanAssessmentNotes.js";
@@ -23,9 +25,8 @@ import { PlanInsights } from "./PlanInsights.js";
 import { PlanObjects } from "./PlanObjects.js";
 import { PlanOperations } from "./PlanOperations.js";
 import { PlanRaw } from "./PlanRaw.js";
-import { PlanTypeSchema } from "./PlanTypeSchema.js";
 import { PlanView } from "./PlanView.js";
-import type { Plan, QueryStat } from "./types.js";
+import type { Plan } from "./types.js";
 
 export type PlanLook = "diagram" | "tree" | "operations" | "objects" | "raw";
 
@@ -88,20 +89,21 @@ export function LookToggle({
  * chosen view. Picking an insight selects its operator in whichever view is showing, and back.
  */
 export function PlanSurface({
-  plan,
+  plan: inputPlan,
   query,
   focus,
   look,
   onLookChange,
   badge,
 }: {
-  plan: Plan;
-  query?: QueryStat | null;
+  plan: PlanInput;
+  query?: PlanQueryIdentity | null;
   focus?: number | null;
   look: PlanLook;
   onLookChange?: (look: PlanLook) => void;
   badge?: string;
 }) {
+  const plan = inputPlan as Plan;
   const [selected, setSelected] = useState<number | null>(null);
   return (
     <div className="culprit-pv plan-surface">
@@ -112,7 +114,7 @@ export function PlanSurface({
         />
       )}
       <PlanInsights plan={plan} selectedNode={selected} onSelectNode={setSelected} />
-      <DocdbWork metrics={plan.facts.docdb} basis="execution" />
+      <PlanStorage plan={plan} />
       <PlanTypeSchema plan={plan} />
       {onLookChange && (
         <div className="pv-canvas-bar">
@@ -136,7 +138,7 @@ function OperationsPanel({
   onSelect,
 }: {
   plan: Plan;
-  query?: QueryStat | null;
+  query?: PlanQueryIdentity | null;
   focus?: number | null;
   selected: number | null;
   onSelect: (id: number) => void;
@@ -189,7 +191,7 @@ function ObjectsPanel({
   onSelect,
 }: {
   plan: Plan;
-  query?: QueryStat | null;
+  query?: PlanQueryIdentity | null;
   focus?: number | null;
   selected: number | null;
   onSelect: (id: number) => void;

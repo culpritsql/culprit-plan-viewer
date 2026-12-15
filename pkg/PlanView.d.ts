@@ -1,10 +1,10 @@
-import { planKindLabel, predicateLabel, shortPredicate } from "./host.js";
+import { planKindLabel, predicateLabel, shortPredicate, type PlanQueryIdentity } from "./host.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
-import type { Plan, PlanInsight, PlanNode, QueryStat } from "./types.js";
+import type { Plan, PlanInsight, PlanNode } from "./types.js";
 export { planKindLabel, predicateLabel, shortPredicate };
 type Props = {
     plan: Plan;
-    query?: QueryStat | null;
+    query?: PlanQueryIdentity | null;
     focus?: number | null;
     compact?: boolean;
     selectedId?: number | null;
@@ -19,8 +19,9 @@ type Props = {
 export declare function PlanView({ plan, query, focus, compact, selectedId, onSelect, showHeader, showActualSummary, showProps, showInsights, theme, className, }: Props): import("react").JSX.Element;
 /** Alias of PlanView for ergonomic granular imports alongside PlanCanvas. */
 export declare const PlanTree: typeof PlanView;
-/** The operator detail panel; kept under this name for existing callers. */
-export declare function NodeProps({ node, share, insights }: {
+/** Pass the owning plan to include the operator’s native facts and portable view. */
+export declare function NodeProps({ plan, node, share, insights }: {
+    plan?: Plan;
     node: PlanNode;
     share: number | null;
     insights?: PlanInsight[];

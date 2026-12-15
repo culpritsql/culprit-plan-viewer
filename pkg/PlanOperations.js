@@ -84,6 +84,9 @@ export function PlanOperations({ plan, query: statement, focus, selectedId, onSe
         (c.key !== "read" || hasRead) &&
         (c.key !== "runs" || hasRuns) &&
         (c.key !== "issues" || hasIssues));
+    const sortBy = (key) => {
+        setSort((current) => ({ key, desc: current.key === key ? !current.desc : true }));
+    };
     const move = (delta) => {
         const index = visible.findIndex((r) => r.node.id === selectedId);
         const next = visible[Math.min(visible.length - 1, Math.max(0, index + delta))];
@@ -101,7 +104,7 @@ export function PlanOperations({ plan, query: statement, focus, selectedId, onSe
                         e.preventDefault();
                         move(-1);
                     }
-                }, children: [_jsxs("table", { className: "ops-table", children: [_jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { className: "ops-op", children: t("ui.plan_operations.operator") }), columns.map((c) => (_jsxs("th", { className: `r sortable col-${c.key}`, title: c.title(), "aria-sort": sort.key === c.key ? (sort.desc ? "descending" : "ascending") : "none", onClick: () => setSort((s) => (s.key === c.key ? { key: c.key, desc: !s.desc } : { key: c.key, desc: true })), children: [c.key === "read" && plan.kind !== "actual" ? t("ui.plan_operations.column.est_read") : c.label(), sort.key === c.key && (sort.desc ? _jsx(ArrowDown, { size: 11 }) : _jsx(ArrowUp, { size: 11 }))] }, c.key)))] }) }), _jsx("tbody", { ref: body, children: visible.map((r) => {
+                }, children: [_jsxs("table", { className: "ops-table", children: [_jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { className: "ops-op", children: t("ui.plan_operations.operator") }), columns.map((c) => (_jsx("th", { className: `r sortable col-${c.key}`, title: c.title(), "aria-sort": sort.key === c.key ? (sort.desc ? "descending" : "ascending") : "none", children: _jsxs("button", { type: "button", onClick: () => sortBy(c.key), children: [c.key === "read" && plan.kind !== "actual" ? t("ui.plan_operations.column.est_read") : c.label(), sort.key === c.key && (sort.desc ? _jsx(ArrowDown, { "aria-hidden": true, size: 11 }) : _jsx(ArrowUp, { "aria-hidden": true, size: 11 }))] }) }, c.key)))] }) }), _jsx("tbody", { ref: body, children: visible.map((r) => {
                                     const n = r.node;
                                     const err = misestimate(plan, n);
                                     const runs = operatorRuns(plan, n);

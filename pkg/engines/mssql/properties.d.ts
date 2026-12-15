@@ -1,0 +1,2 @@
+/** These native fields have dedicated rows in the selected operator. */
+export declare const projectedFields: readonly ["PhysicalOp", "LogicalOp", "EstimateRows", "EstimatedRowsRead", "TableCardinality", "EstimatedTotalSubtreeCost", "EstimateCPU", "EstimateIO", "ActualRows", "ActualExecutions", "ActualRowsRead", "ActualLogicalReads", "ActualPhysicalReads", "ActualExecutionMode", "EstimateRebinds", "EstimateRewinds", "OutputList"];

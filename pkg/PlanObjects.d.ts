@@ -1,7 +1,8 @@
-import type { Plan, QueryStat } from "./types.js";
+import { type PlanQueryIdentity } from "./host.js";
+import type { Plan } from "./types.js";
 export declare function PlanObjects({ plan, query, selectedId, onSelect, }: {
     plan: Plan;
-    query?: QueryStat | null;
+    query?: PlanQueryIdentity | null;
     selectedId: number | null;
     onSelect: (id: number) => void;
 }): import("react").JSX.Element;

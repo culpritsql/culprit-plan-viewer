@@ -11,23 +11,25 @@ import {
   misestimate,
   noShareReason,
   percent,
+  planCost,
   planKindLabel,
   planShares,
   predicateLabel,
   rows as rowsText,
   shortPredicate,
   t,
+  type PlanQueryIdentity,
 } from "./host.js";
 import { NodeDetails } from "./NodeDetails.js";
 import { OpIcon } from "./OpIcon.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
-import type { Plan, PlanInsight, PlanNode, QueryStat } from "./types.js";
+import type { Plan, PlanInsight, PlanNode } from "./types.js";
 
 export { planKindLabel, predicateLabel, shortPredicate };
 
 type Props = {
   plan: Plan;
-  query?: QueryStat | null;
+  query?: PlanQueryIdentity | null;
   focus?: number | null;
   compact?: boolean;
   selectedId?: number | null;
@@ -178,7 +180,7 @@ export function PlanView({
             ` · ${
               plan.facts.estimated_cost_unavailable
                 ? t("ui.common.plan_cost_unavailable")
-                : t("ui.common.plan_cost", { cost: (plan.total_cost || plan.root.subtree_cost).toFixed((plan.total_cost || plan.root.subtree_cost) < 10 ? 3 : 1) })
+                : t("ui.common.plan_cost", { cost: planCost(plan.total_cost || plan.root.subtree_cost) })
             }`}
         </span>
         {plan.warnings.length > 0 && (
@@ -362,7 +364,7 @@ export function PlanView({
 /** Alias of PlanView for ergonomic granular imports alongside PlanCanvas. */
 export const PlanTree = PlanView;
 
-/** The operator detail panel; kept under this name for existing callers. */
-export function NodeProps({ node, share, insights }: { node: PlanNode; share: number | null; insights?: PlanInsight[] }) {
-  return <NodeDetails node={node} share={share} insights={insights} />;
+/** Pass the owning plan to include the operator’s native facts and portable view. */
+export function NodeProps({ plan, node, share, insights }: { plan?: Plan; node: PlanNode; share: number | null; insights?: PlanInsight[] }) {
+  return <NodeDetails plan={plan} node={node} share={share} insights={insights} />;
 }

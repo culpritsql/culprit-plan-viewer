@@ -15,9 +15,10 @@ import {
   rows,
   shortPredicate,
   t,
+  type PlanQueryIdentity,
 } from "./host.js";
 import { OpIcon } from "./OpIcon.js";
-import type { Plan, PlanNode, QueryStat } from "./types.js";
+import type { Plan, PlanNode } from "./types.js";
 
 type SortKey = "cost" | "subtree" | "est" | "act" | "error" | "runs" | "read" | "time" | "issues";
 
@@ -51,7 +52,7 @@ export function PlanOperations({
   onSelect,
 }: {
   plan: Plan;
-  query?: QueryStat | null;
+  query?: PlanQueryIdentity | null;
   focus?: number | null;
   selectedId: number | null;
   onSelect: (id: number) => void;
@@ -132,6 +133,9 @@ export function PlanOperations({
       (c.key !== "runs" || hasRuns) &&
       (c.key !== "issues" || hasIssues),
   );
+  const sortBy = (key: SortKey) => {
+    setSort((current) => ({ key, desc: current.key === key ? !current.desc : true }));
+  };
   const move = (delta: number) => {
     const index = visible.findIndex((r) => r.node.id === selectedId);
     const next = visible[Math.min(visible.length - 1, Math.max(0, index + delta))];
@@ -176,10 +180,11 @@ export function PlanOperations({
                   className={`r sortable col-${c.key}`}
                   title={c.title()}
                   aria-sort={sort.key === c.key ? (sort.desc ? "descending" : "ascending") : "none"}
-                  onClick={() => setSort((s) => (s.key === c.key ? { key: c.key, desc: !s.desc } : { key: c.key, desc: true }))}
                 >
-                  {c.key === "read" && plan.kind !== "actual" ? t("ui.plan_operations.column.est_read") : c.label()}
-                  {sort.key === c.key && (sort.desc ? <ArrowDown size={11} /> : <ArrowUp size={11} />)}
+                  <button type="button" onClick={() => sortBy(c.key)}>
+                    {c.key === "read" && plan.kind !== "actual" ? t("ui.plan_operations.column.est_read") : c.label()}
+                    {sort.key === c.key && (sort.desc ? <ArrowDown aria-hidden size={11} /> : <ArrowUp aria-hidden size={11} />)}
+                  </button>
                 </th>
               ))}
             </tr>

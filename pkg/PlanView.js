@@ -2,7 +2,7 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 import { ChevronDown, ChevronRight, ChevronUp, Flame, Search, TriangleAlert, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ActualSummary } from "./ActualSummary.js";
-import { canPlanEstimates, count, estRows, estRowsForRuns, findingNoShareReason, insightsByNode, misestimate, noShareReason, percent, planKindLabel, planShares, predicateLabel, rows as rowsText, shortPredicate, t, } from "./host.js";
+import { canPlanEstimates, count, estRows, estRowsForRuns, findingNoShareReason, insightsByNode, misestimate, noShareReason, percent, planCost, planKindLabel, planShares, predicateLabel, rows as rowsText, shortPredicate, t, } from "./host.js";
 import { NodeDetails } from "./NodeDetails.js";
 import { OpIcon } from "./OpIcon.js";
 export { planKindLabel, predicateLabel, shortPredicate };
@@ -122,7 +122,7 @@ export function PlanView({ plan, query, focus, compact, selectedId, onSelect, sh
     return (_jsxs("div", { className: `culprit-pv plan ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [showHeader && (_jsxs("div", { className: "plan-head", children: [_jsx("span", { className: "tag", children: planKindLabel(plan) }), _jsxs("span", { children: [t("ui.common.plan_operators", { count: nodes.length }), weighed &&
                                 ` · ${plan.facts.estimated_cost_unavailable
                                     ? t("ui.common.plan_cost_unavailable")
-                                    : t("ui.common.plan_cost", { cost: (plan.total_cost || plan.root.subtree_cost).toFixed((plan.total_cost || plan.root.subtree_cost) < 10 ? 3 : 1) })}`] }), plan.warnings.length > 0 && (_jsxs("span", { className: "warn-chip", children: [_jsx(TriangleAlert, { size: 11 }), plan.warnings.map(warningLabel).join(", ")] })), _jsx("span", { className: "spacer" }), !compact && (_jsxs("div", { className: "search plan-search", children: [_jsx(Search, { size: 12 }), _jsx("input", { value: searchText, placeholder: t("ui.plan_diagram.search_placeholder"), onChange: (e) => setSearchText(e.target.value), onKeyDown: (e) => {
+                                    : t("ui.common.plan_cost", { cost: planCost(plan.total_cost || plan.root.subtree_cost) })}`] }), plan.warnings.length > 0 && (_jsxs("span", { className: "warn-chip", children: [_jsx(TriangleAlert, { size: 11 }), plan.warnings.map(warningLabel).join(", ")] })), _jsx("span", { className: "spacer" }), !compact && (_jsxs("div", { className: "search plan-search", children: [_jsx(Search, { size: 12 }), _jsx("input", { value: searchText, placeholder: t("ui.plan_diagram.search_placeholder"), onChange: (e) => setSearchText(e.target.value), onKeyDown: (e) => {
                                     if (e.key === "Enter") {
                                         e.preventDefault();
                                         stepMatch(e.shiftKey ? -1 : 1);
@@ -154,7 +154,7 @@ export function PlanView({ plan, query, focus, compact, selectedId, onSelect, sh
 }
 /** Alias of PlanView for ergonomic granular imports alongside PlanCanvas. */
 export const PlanTree = PlanView;
-/** The operator detail panel; kept under this name for existing callers. */
-export function NodeProps({ node, share, insights }) {
-    return _jsx(NodeDetails, { node: node, share: share, insights: insights });
+/** Pass the owning plan to include the operator’s native facts and portable view. */
+export function NodeProps({ plan, node, share, insights }) {
+    return _jsx(NodeDetails, { plan: plan, node: node, share: share, insights: insights });
 }

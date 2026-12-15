@@ -1,31 +1,36 @@
 import { type ReactNode } from "react";
+import { type PlanInput, type PlanQueryIdentity } from "./host.js";
+import { type DiffShortcuts, type DiffTab } from "./PlanDiffDetails.js";
+import { type PlanDiffLook } from "./PlanDiffSides.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
-import type { Plan, PlanDiff, PlanNode, QueryStat } from "./types.js";
-export type PlanDiffLook = "diagram" | "tree";
+import type { PlanDiff } from "./types.js";
+export { PropsCompare } from "./PlanDiffProperties.js";
+export type { PlanDiffLook } from "./PlanDiffSides.js";
+export type PlanDiffNavigation = {
+    tab: DiffTab;
+    selectTab: (tab: DiffTab) => void;
+    step: (direction: -1 | 1) => void;
+};
 export type PlanDiffViewerProps = {
-    a: Plan;
-    b: Plan;
-    diff: PlanDiff;
+    a: PlanInput;
+    b: PlanInput;
+    /** A host may show both plans while comparison is in progress or unavailable. */
+    diff: PlanDiff | null;
+    comparisonStatus?: ReactNode;
     nameA?: string;
     nameB?: string;
-    queryA?: QueryStat | null;
-    queryB?: QueryStat | null;
+    queryA?: PlanQueryIdentity | null;
+    queryB?: PlanQueryIdentity | null;
     defaultLook?: PlanDiffLook;
     defaultSync?: boolean;
-    toolbarStart?: ReactNode;
+    onLookChange?: (look: PlanDiffLook) => void;
+    onSyncChange?: (sync: boolean) => void;
+    toolbarStart?: ReactNode | ((navigation: PlanDiffNavigation) => ReactNode);
     toolbarActions?: ReactNode;
+    /** Hints for keyboard shortcuts registered by the embedding application. */
+    shortcuts?: DiffShortcuts;
     theme?: PlanViewerTheme;
     className?: string;
 };
-/**
- * Side-by-side execution plan comparison viewer: verdict summary, structural & access-path changes,
- * root-cause scenarios, operator property diff table, and synchronized dual-plan pan/zoom.
- */
-export declare function PlanDiffViewer({ a, b, diff, nameA, nameB, queryA, queryB, defaultLook, defaultSync, toolbarStart, toolbarActions, theme, className, }: PlanDiffViewerProps): import("react").JSX.Element;
-export declare function PropsCompare({ a, b, planA, planB, names, }: {
-    a: PlanNode | null;
-    b: PlanNode | null;
-    planA: Plan;
-    planB: Plan;
-    names: [string, string];
-}): import("react").JSX.Element;
+/** Side-by-side comparison with an optional host toolbar and independent reading controls. */
+export declare function PlanDiffViewer({ a, b, diff, comparisonStatus, nameA, nameB, queryA, queryB, defaultLook, defaultSync, onLookChange, onSyncChange, toolbarStart, toolbarActions, shortcuts, theme, className, }: PlanDiffViewerProps): import("react").JSX.Element;

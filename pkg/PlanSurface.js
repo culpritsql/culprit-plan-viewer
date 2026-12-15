@@ -1,7 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Database, FileCode, GitBranch, ListTree, Network, TableProperties } from "lucide-react";
 import { useMemo, useState } from "react";
-import { DocdbWork } from "./DocdbWork.js";
+import { PlanStorage, PlanTypeSchema } from "./engines/panels.js";
 import { allNodes, canPlanEstimates, cost, findingNoShareReason, genericPlanContextKey, insightsByNode, noShareReason, planKindLabel, planShares, remember, rememberedChoice, t, tabListKeys, } from "./host.js";
 import { NodeDetails } from "./NodeDetails.js";
 import { PlanAssessmentNotes } from "./PlanAssessmentNotes.js";
@@ -10,7 +10,6 @@ import { PlanInsights } from "./PlanInsights.js";
 import { PlanObjects } from "./PlanObjects.js";
 import { PlanOperations } from "./PlanOperations.js";
 import { PlanRaw } from "./PlanRaw.js";
-import { PlanTypeSchema } from "./PlanTypeSchema.js";
 import { PlanView } from "./PlanView.js";
 const LOOK_KEY = "culprit.plan.look";
 const ALL_LOOKS = ["diagram", "tree", "operations", "objects", "raw"];
@@ -39,9 +38,10 @@ export function LookToggle({ look, onChange, hasRaw = true, }) {
  * A plan with everything Culprit knows about it: the insights first (what's wrong, how to fix it), then the plan in the
  * chosen view. Picking an insight selects its operator in whichever view is showing, and back.
  */
-export function PlanSurface({ plan, query, focus, look, onLookChange, badge, }) {
+export function PlanSurface({ plan: inputPlan, query, focus, look, onLookChange, badge, }) {
+    const plan = inputPlan;
     const [selected, setSelected] = useState(null);
-    return (_jsxs("div", { className: "culprit-pv plan-surface", children: [plan.facts.constants_redacted && _jsx("p", { className: "notice", children: t("ui.plan_surface.redacted") }), !plan.insights?.note && plan.kind === "generic" && (_jsx(PlanAssessmentNotes, { note: [t("ui.plan_surface.generic"), t(genericPlanContextKey(plan.engine)), t("ui.plan_surface.generic_history")].filter(Boolean).join(" ") })), _jsx(PlanInsights, { plan: plan, selectedNode: selected, onSelectNode: setSelected }), _jsx(DocdbWork, { metrics: plan.facts.docdb, basis: "execution" }), _jsx(PlanTypeSchema, { plan: plan }), onLookChange && (_jsx("div", { className: "pv-canvas-bar", children: _jsx(LookToggle, { look: look, onChange: onLookChange, hasRaw: Boolean(plan.raw) }) })), look === "diagram" && _jsx(PlanDiagram, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected, badge: badge }), look === "tree" && _jsx(PlanView, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected }), look === "operations" && _jsx(OperationsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "objects" && _jsx(ObjectsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "raw" && _jsx(PlanRaw, { plan: plan })] }));
+    return (_jsxs("div", { className: "culprit-pv plan-surface", children: [plan.facts.constants_redacted && _jsx("p", { className: "notice", children: t("ui.plan_surface.redacted") }), !plan.insights?.note && plan.kind === "generic" && (_jsx(PlanAssessmentNotes, { note: [t("ui.plan_surface.generic"), t(genericPlanContextKey(plan.engine)), t("ui.plan_surface.generic_history")].filter(Boolean).join(" ") })), _jsx(PlanInsights, { plan: plan, selectedNode: selected, onSelectNode: setSelected }), _jsx(PlanStorage, { plan: plan }), _jsx(PlanTypeSchema, { plan: plan }), onLookChange && (_jsx("div", { className: "pv-canvas-bar", children: _jsx(LookToggle, { look: look, onChange: onLookChange, hasRaw: Boolean(plan.raw) }) })), look === "diagram" && _jsx(PlanDiagram, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected, badge: badge }), look === "tree" && _jsx(PlanView, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected }), look === "operations" && _jsx(OperationsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "objects" && _jsx(ObjectsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "raw" && _jsx(PlanRaw, { plan: plan })] }));
 }
 function OperationsPanel({ plan, query, focus, selected, onSelect, }) {
     const shares = useMemo(() => planShares(plan, query), [plan, query]);

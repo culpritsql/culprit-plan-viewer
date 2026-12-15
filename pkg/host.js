@@ -235,8 +235,9 @@ export function serverName(engine, product) {
     const matched = spec.products.find((p) => p.prefix !== null && product?.startsWith(p.prefix)) ?? spec.products[0];
     return matched?.label ?? spec.label;
 }
-export function planEngineName(plan) {
-    return serverName(plan.engine, plan.props?.flavor);
+/** Use the parser's product identity. Display properties may be truncated or supplied by the user. */
+export function planEngineName({ engine, facts: { flavor } }) {
+    return serverName(engine, flavor);
 }
 // ── Number and duration formatting ──
 function fixed(x, places) {
@@ -258,6 +259,23 @@ export function digits(text) {
     if (decimal === "." && group === ",")
         return text;
     return text.replace(/[.,]/g, (c) => (c === "." ? decimal : group));
+}
+const BYTES_PER_KB = 1024;
+const KB_PER_MB = 1024;
+const KB_PER_GB = KB_PER_MB * 1024;
+/** Memory grants report whole KB. Byte counters retain one decimal after scaling. */
+export function dataSize(value, unit) {
+    if (unit === "bytes" && value < BYTES_PER_KB)
+        return t("ui.format.bytes.b", { value: digits(fixed(value, 0)) });
+    const kb = unit === "kb" ? value : value / BYTES_PER_KB;
+    if (kb >= KB_PER_GB)
+        return t("ui.format.bytes.gb", { value: digits(fixed(kb / KB_PER_GB, 1)) });
+    if (kb >= KB_PER_MB) {
+        const mb = kb / KB_PER_MB;
+        const places = unit === "kb" && mb >= 10 ? 0 : 1;
+        return t("ui.format.bytes.mb", { value: digits(fixed(mb, places)) });
+    }
+    return t("ui.format.bytes.kb", { value: digits(fixed(kb, unit === "kb" ? 0 : 1)) });
 }
 export function dateLocale() {
     const code = language();
@@ -483,6 +501,20 @@ export function exact(value) {
     if (Math.abs(value) >= 100 || Number.isInteger(value))
         return digits(Math.round(value).toLocaleString("en-US"));
     return digits(value.toLocaleString("en-US", { maximumFractionDigits: 2 }));
+}
+export function planCost(value) {
+    return digits(fixed(value, value < 10 ? 3 : 1));
+}
+/** Comparison cards keep more precision than operator labels at small costs. */
+export function comparisonCost(value) {
+    if (value >= 10_000)
+        return count(value);
+    return digits(fixed(value, value < 10 ? 3 : value < 100 ? 1 : 0));
+}
+export function comparisonRatio(value) {
+    if (value >= 1_000)
+        return `${count(value)}×`;
+    return `${digits(fixed(value, value >= 10 ? 0 : 1))}×`;
 }
 export function cost(value) {
     if (value === 0)

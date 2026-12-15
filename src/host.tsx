@@ -10,13 +10,17 @@ import {
   type ViewerLocaleMeta,
 } from "./defaults.js";
 import type {
+  AnyNativePlan,
   Engine,
   Guess,
   Plan,
+  PlanIndexHint,
   PlanInsight,
   PlanNode,
   PlanOperatorView,
+  PlanRule,
   PlanViewModel,
+  PortablePlan,
   QueryStat,
   Severity,
 } from "./types.js";
@@ -298,8 +302,9 @@ export function serverName(engine: Engine, product?: string | null): string {
   return matched?.label ?? spec.label;
 }
 
-export function planEngineName(plan: Pick<Plan, "engine" | "props">): string {
-  return serverName(plan.engine, plan.props?.flavor);
+/** Use the parser's product identity. Display properties may be truncated or supplied by the user. */
+export function planEngineName({ engine, facts: { flavor } }: Pick<Plan, "engine"> & { facts: Pick<Plan["facts"], "flavor"> }): string {
+  return serverName(engine, flavor);
 }
 
 // ── Number and duration formatting ──
@@ -322,6 +327,23 @@ export function digits(text: string): string {
   const { decimal, group } = locale();
   if (decimal === "." && group === ",") return text;
   return text.replace(/[.,]/g, (c) => (c === "." ? decimal : group));
+}
+
+const BYTES_PER_KB = 1024;
+const KB_PER_MB = 1024;
+const KB_PER_GB = KB_PER_MB * 1024;
+
+/** Memory grants report whole KB. Byte counters retain one decimal after scaling. */
+export function dataSize(value: number, unit: "bytes" | "kb"): string {
+  if (unit === "bytes" && value < BYTES_PER_KB) return t("ui.format.bytes.b", { value: digits(fixed(value, 0)) });
+  const kb = unit === "kb" ? value : value / BYTES_PER_KB;
+  if (kb >= KB_PER_GB) return t("ui.format.bytes.gb", { value: digits(fixed(kb / KB_PER_GB, 1)) });
+  if (kb >= KB_PER_MB) {
+    const mb = kb / KB_PER_MB;
+    const places = unit === "kb" && mb >= 10 ? 0 : 1;
+    return t("ui.format.bytes.mb", { value: digits(fixed(mb, places)) });
+  }
+  return t("ui.format.bytes.kb", { value: digits(fixed(kb, unit === "kb" ? 0 : 1)) });
 }
 
 export function dateLocale(): string {
@@ -507,23 +529,68 @@ export function statedInsightShare(plan: Plan, insight: PlanInsight): number | n
   );
 }
 
-const matchesQuery = (plan: Plan, query?: QueryStat | null): boolean =>
+export type PlanRuleInput = PlanRule | (string & {});
+export type PlanAutomaticIndexInput = Omit<
+  NonNullable<PlanNode["facts"]["automatic_index"]>,
+  "on_catalog_table"
+> & {
+  on_catalog_table?: boolean;
+};
+export type PlanIndexHintInput = Omit<PlanIndexHint, "target"> & {
+  target?: PlanIndexHint["target"];
+};
+export type PlanNodeInput = Omit<PlanNode, "facts" | "children"> & {
+  facts: Omit<PlanNode["facts"], "automatic_index"> & {
+    automatic_index?: PlanAutomaticIndexInput | null;
+  };
+  children: Array<PlanNodeInput>;
+};
+export type PlanInsightInput = Omit<PlanInsight, "rule" | "index_hint"> & {
+  rule: PlanRuleInput;
+  index_hint?: PlanIndexHintInput | null;
+};
+export type PlanInsightsInput = Omit<NonNullable<PortablePlan["insights"]>, "items"> & {
+  items: Array<PlanInsightInput>;
+};
+export type PlanViewInput = Omit<PlanViewModel, "insights"> & {
+  insights: Array<
+    Omit<PlanViewModel["insights"][number], "rule" | "index_hint"> & {
+      rule: PlanRuleInput;
+      index_hint?: PlanIndexHintInput | null;
+    }
+  >;
+};
+
+/** Portable plan input accepted by viewer components across current and embedded rule sets. */
+export type PlanInput = Omit<PortablePlan, "root" | "index_hints" | "insights" | "view"> & {
+  plan_version?: 1;
+  native?: AnyNativePlan;
+  root: PlanNodeInput;
+  index_hints: Array<PlanIndexHintInput>;
+  insights?: PlanInsightsInput;
+  view?: PlanViewInput;
+};
+
+/** A saved plan can reuse its computed shares only for the matching query and plan. */
+export type PlanQueryIdentity = Pick<QueryStat, "id" | "plan_id">;
+
+const matchesQuery = (plan: Plan, query?: PlanQueryIdentity | null): boolean =>
   !query ||
   !plan.view?.query ||
   (plan.view.query.query_id === query.id &&
     (plan.view.query.plan_id == null || query.plan_id == null || plan.view.query.plan_id === query.plan_id));
 
-export function noShareReason(plan: Plan, node: PlanNode, query?: QueryStat | null): string | null {
+export function noShareReason(plan: Plan, node: PlanNode, query?: PlanQueryIdentity | null): string | null {
   if (!plan.view) return t("ui.plan_format.missing_view");
   return matchesQuery(plan, query) ? operatorView(plan, node)?.no_share_reason ?? null : t("ui.plan_format.other_measurements");
 }
 
-export function findingNoShareReason(plan: Plan, node: PlanNode, query?: QueryStat | null): string | null {
+export function findingNoShareReason(plan: Plan, node: PlanNode, query?: PlanQueryIdentity | null): string | null {
   if (!plan.view) return t("ui.plan_format.missing_view");
   return matchesQuery(plan, query) ? operatorView(plan, node)?.finding_no_share_reason ?? null : t("ui.plan_format.other_measurements");
 }
 
-export function sharesNote(plan: Plan, query?: QueryStat | null): string | null {
+export function sharesNote(plan: Plan, query?: PlanQueryIdentity | null): string | null {
   if (!plan.view) return t("ui.plan_format.missing_view");
   return matchesQuery(plan, query) ? plan.view.cost_note : t("ui.plan_format.other_measurements");
 }
@@ -560,6 +627,21 @@ export function exact(value: number | null): string {
   if (value == null || !Number.isFinite(value)) return "—";
   if (Math.abs(value) >= 100 || Number.isInteger(value)) return digits(Math.round(value).toLocaleString("en-US"));
   return digits(value.toLocaleString("en-US", { maximumFractionDigits: 2 }));
+}
+
+export function planCost(value: number): string {
+  return digits(fixed(value, value < 10 ? 3 : 1));
+}
+
+/** Comparison cards keep more precision than operator labels at small costs. */
+export function comparisonCost(value: number): string {
+  if (value >= 10_000) return count(value);
+  return digits(fixed(value, value < 10 ? 3 : value < 100 ? 1 : 0));
+}
+
+export function comparisonRatio(value: number): string {
+  if (value >= 1_000) return `${count(value)}×`;
+  return `${digits(fixed(value, value >= 10 ? 0 : 1))}×`;
 }
 
 export function cost(value: number): string {
@@ -647,7 +729,7 @@ export type Shares = {
   total: number;
 };
 
-export function planShares(plan: Plan, query?: QueryStat | null): Shares {
+export function planShares(plan: Plan, query?: PlanQueryIdentity | null): Shares {
   const view = plan.view;
   const timed = plan.kind === "actual" && view?.kind === "actual" && view.timed_total_ms != null;
   const entries = view?.nodes ?? [];
