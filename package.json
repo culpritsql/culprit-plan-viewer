@@ -1,6 +1,6 @@
 {
   "name": "@culpritsql/plan-viewer",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Interactive React execution plan diagram, structural plan diff, deadlock cycle graph, and Extended Events (.xel) components for SQL Server, PostgreSQL, MySQL, MariaDB, YugabyteDB, and SQLite.",
   "license": "MIT",
   "type": "module",
@@ -19,7 +19,7 @@
     "./styles.css": "./pkg/styles.css"
   },
   "dependencies": {
-    "lucide-react": "1.68.0"
+    "lucide-react": "1.91.0"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"

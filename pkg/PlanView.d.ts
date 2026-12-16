@@ -9,6 +9,10 @@ type Props = {
     compact?: boolean;
     selectedId?: number | null;
     onSelect?: (id: number) => void;
+    /** `full`: kind, operator count, cost, warnings and search; `search`: search alone, where the host's header line
+     * already says the rest; `none`: no header. */
+    header?: "full" | "search" | "none";
+    /** The published spelling of `header`: `false` is `header="none"`. */
     showHeader?: boolean;
     showActualSummary?: boolean;
     showProps?: boolean;
@@ -16,7 +20,7 @@ type Props = {
     theme?: PlanViewerTheme;
     className?: string;
 };
-export declare function PlanView({ plan, query, focus, compact, selectedId, onSelect, showHeader, showActualSummary, showProps, showInsights, theme, className, }: Props): import("react").JSX.Element;
+export declare function PlanView({ plan, query, focus, compact, selectedId, onSelect, header: headerProp, showHeader, showActualSummary, showProps, showInsights, theme, className, }: Props): import("react").JSX.Element;
 /** Alias of PlanView for ergonomic granular imports alongside PlanCanvas. */
 export declare const PlanTree: typeof PlanView;
 /** Pass the owning plan to include the operator’s native facts and portable view. */

@@ -1,11 +1,11 @@
-import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { Database, FileCode, GitBranch, ListTree, Network, TableProperties } from "lucide-react";
+import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Database, FileCode, ListTree, Network, TableProperties } from "lucide-react";
 import { useMemo, useState } from "react";
 import { PlanStorage, PlanTypeSchema } from "./engines/panels.js";
-import { allNodes, canPlanEstimates, cost, findingNoShareReason, genericPlanContextKey, insightsByNode, noShareReason, planKindLabel, planShares, remember, rememberedChoice, t, tabListKeys, } from "./host.js";
+import { allNodes, canPlanEstimates, findingNoShareReason, genericPlanContextKey, insightsByNode, noShareReason, planShares, remember, rememberedChoice, t, tabListKeys, } from "./host.js";
 import { NodeDetails } from "./NodeDetails.js";
-import { PlanAssessmentNotes } from "./PlanAssessmentNotes.js";
 import { PlanDiagram } from "./PlanDiagram.js";
+import { PlanHead } from "./PlanHead.js";
 import { PlanInsights } from "./PlanInsights.js";
 import { PlanObjects } from "./PlanObjects.js";
 import { PlanOperations } from "./PlanOperations.js";
@@ -35,13 +35,19 @@ export function LookToggle({ look, onChange, hasRaw = true, }) {
         }) }));
 }
 /**
- * A plan with everything Culprit knows about it: the insights first (what's wrong, how to fix it), then the plan in the
- * chosen view. Picking an insight selects its operator in whichever view is showing, and back.
+ * A plan with everything Culprit knows about it: one header line (kind, operators, cost; the host's controls on the
+ * right), the insights as a strip that opens into their fixes, then the plan in the chosen view. Picking an insight
+ * selects its operator in whichever view is showing, and back.
  */
-export function PlanSurface({ plan: inputPlan, query, focus, look, onLookChange, badge, }) {
+export function PlanSurface({ plan: inputPlan, query, focus, look, onLookChange, badge, actions, kindLabel, }) {
     const plan = inputPlan;
     const [selected, setSelected] = useState(null);
-    return (_jsxs("div", { className: "culprit-pv plan-surface", children: [plan.facts.constants_redacted && _jsx("p", { className: "notice", children: t("ui.plan_surface.redacted") }), !plan.insights?.note && plan.kind === "generic" && (_jsx(PlanAssessmentNotes, { note: [t("ui.plan_surface.generic"), t(genericPlanContextKey(plan.engine)), t("ui.plan_surface.generic_history")].filter(Boolean).join(" ") })), _jsx(PlanInsights, { plan: plan, selectedNode: selected, onSelectNode: setSelected }), _jsx(PlanStorage, { plan: plan }), _jsx(PlanTypeSchema, { plan: plan }), onLookChange && (_jsx("div", { className: "pv-canvas-bar", children: _jsx(LookToggle, { look: look, onChange: onLookChange, hasRaw: Boolean(plan.raw) }) })), look === "diagram" && _jsx(PlanDiagram, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected, badge: badge }), look === "tree" && _jsx(PlanView, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected }), look === "operations" && _jsx(OperationsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "objects" && _jsx(ObjectsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "raw" && _jsx(PlanRaw, { plan: plan })] }));
+    // The plan's caveats belong to its kind: an ⓘ beside the label rather than a paragraph above the plan.
+    const note = plan.insights?.note
+        ?? (plan.kind === "generic"
+            ? [t("ui.plan_surface.generic"), t(genericPlanContextKey(plan.engine)), t("ui.plan_surface.generic_history")].filter(Boolean).join(" ")
+            : null);
+    return (_jsxs("div", { className: "culprit-pv plan-surface", children: [_jsx(PlanHead, { plan: plan, kindLabel: kindLabel, note: note, actions: (actions || onLookChange) && (_jsxs(_Fragment, { children: [actions, onLookChange && _jsx(LookToggle, { look: look, onChange: onLookChange, hasRaw: Boolean(plan.raw) })] })) }), plan.facts.constants_redacted && _jsx("p", { className: "notice", children: t("ui.plan_surface.redacted") }), _jsx(PlanInsights, { plan: plan, selectedNode: selected, onSelectNode: setSelected }), _jsx(PlanStorage, { plan: plan }), _jsx(PlanTypeSchema, { plan: plan }), look === "diagram" && _jsx(PlanDiagram, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected, badge: badge, showHeader: false }), look === "tree" && _jsx(PlanView, { plan: plan, query: query, focus: focus, selectedId: selected, onSelect: setSelected, header: "search" }), look === "operations" && _jsx(OperationsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "objects" && _jsx(ObjectsPanel, { plan: plan, query: query, focus: focus, selected: selected ?? focus ?? null, onSelect: setSelected }), look === "raw" && _jsx(PlanRaw, { plan: plan })] }));
 }
 function OperationsPanel({ plan, query, focus, selected, onSelect, }) {
     const shares = useMemo(() => planShares(plan, query), [plan, query]);
@@ -50,10 +56,7 @@ function OperationsPanel({ plan, query, focus, selected, onSelect, }) {
     const shareOf = (id) => shares.stated.get(id) ?? null;
     const start = shares.hottest ?? plan.root;
     const current = nodes.find((n) => n.id === (selected ?? start.id)) ?? null;
-    return (_jsxs("div", { className: "plan", children: [_jsxs("div", { className: "plan-head", children: [_jsx("span", { className: "tag", children: planKindLabel(plan) }), _jsxs("span", { children: [t("ui.common.plan_operators", { count: nodes.length }), canPlanEstimates(plan.engine) &&
-                                ` · ${plan.facts.estimated_cost_unavailable
-                                    ? t("ui.common.plan_cost_unavailable")
-                                    : t("ui.common.plan_cost", { cost: cost(plan.total_cost || plan.root.subtree_cost) })}`] }), _jsx("span", { className: "spacer" }), _jsx(GitBranch, { size: 12, className: "muted" }), _jsx("span", { className: "muted", children: t("ui.plan_surface.click_row") })] }), _jsx(PlanOperations, { plan: plan, query: query, focus: focus, selectedId: current?.id ?? null, onSelect: onSelect }), current && (_jsx(NodeDetails, { plan: plan, estimates: canPlanEstimates(plan.engine), actual: plan.kind === "actual", node: current, share: shareOf(current.id), subtreeShare: shares.statedSubtree.get(current.id) ?? null, noShare: shares.basis === "cost" ? (current.id === focus ? findingNoShareReason(plan, current, query) : noShareReason(plan, current, query)) : null, insights: flagged.get(current.id) }))] }));
+    return (_jsxs("div", { className: "plan", children: [_jsx(PlanOperations, { plan: plan, query: query, focus: focus, selectedId: current?.id ?? null, onSelect: onSelect }), current && (_jsx(NodeDetails, { plan: plan, estimates: canPlanEstimates(plan.engine), actual: plan.kind === "actual", node: current, share: shareOf(current.id), subtreeShare: shares.statedSubtree.get(current.id) ?? null, noShare: shares.basis === "cost" ? (current.id === focus ? findingNoShareReason(plan, current, query) : noShareReason(plan, current, query)) : null, insights: flagged.get(current.id) }))] }));
 }
 function ObjectsPanel({ plan, query, focus, selected, onSelect, }) {
     const shares = useMemo(() => planShares(plan, query), [plan, query]);
@@ -62,5 +65,5 @@ function ObjectsPanel({ plan, query, focus, selected, onSelect, }) {
     const shareOf = (id) => shares.stated.get(id) ?? null;
     const firstWithObject = nodes.find((n) => n.object != null) ?? shares.hottest ?? plan.root;
     const current = nodes.find((n) => n.id === (selected ?? firstWithObject.id)) ?? null;
-    return (_jsxs("div", { className: "plan", children: [_jsxs("div", { className: "plan-head", children: [_jsx("span", { className: "tag", children: planKindLabel(plan) }), _jsx("span", { children: t("ui.plan_surface.objects_hint") }), _jsx("span", { className: "spacer" }), _jsx(GitBranch, { size: 12, className: "muted" }), _jsx("span", { className: "muted", children: t("ui.plan_surface.click_row") })] }), _jsx(PlanObjects, { plan: plan, query: query, selectedId: current?.id ?? null, onSelect: onSelect }), current && (_jsx(NodeDetails, { plan: plan, estimates: canPlanEstimates(plan.engine), actual: plan.kind === "actual", node: current, share: shareOf(current.id), subtreeShare: shares.statedSubtree.get(current.id) ?? null, noShare: shares.basis === "cost" ? (current.id === focus ? findingNoShareReason(plan, current, query) : noShareReason(plan, current, query)) : null, insights: flagged.get(current.id) }))] }));
+    return (_jsxs("div", { className: "plan", children: [_jsx(PlanObjects, { plan: plan, query: query, selectedId: current?.id ?? null, onSelect: onSelect }), current && (_jsx(NodeDetails, { plan: plan, estimates: canPlanEstimates(plan.engine), actual: plan.kind === "actual", node: current, share: shareOf(current.id), subtreeShare: shares.statedSubtree.get(current.id) ?? null, noShare: shares.basis === "cost" ? (current.id === focus ? findingNoShareReason(plan, current, query) : noShareReason(plan, current, query)) : null, insights: flagged.get(current.id) }))] }));
 }

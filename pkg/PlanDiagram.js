@@ -119,7 +119,7 @@ export function CostStrip({ plan, query, focus, onPick }) {
     const focused = allNodes(plan.root).find((n) => n.id === focus);
     const note = shares.basis === "cost" && focused ? findingNoShareReason(plan, focused, query) ?? shares.note : shares.note;
     if (shares.basis !== "time" && !canPlanEstimates(plan.engine)) {
-        return (_jsx("div", { className: "cost-strip", children: _jsx("div", { className: "eyebrow", children: t("ui.plan_diagram.access_path_only", { engine: serverName(plan.engine) }) }) }));
+        return (_jsx("div", { className: "cost-strip", children: _jsx("p", { className: "cost-strip-note", children: t("ui.plan_diagram.access_path_only", { engine: serverName(plan.engine) }) }) }));
     }
     const own = (n) => shares.stated.get(n.id) ?? 0;
     const top = allNodes(plan.root)
@@ -127,10 +127,10 @@ export function CostStrip({ plan, query, focus, onPick }) {
         .sort((a, b) => own(b) - own(a))
         .slice(0, 4);
     if (top.length === 0 && note) {
-        return (_jsx("div", { className: "cost-strip", children: _jsx("div", { className: "eyebrow", children: t("ui.plan_diagram.cost_goes_note", { note }) }) }));
+        return (_jsxs("div", { className: "cost-strip", children: [_jsx("div", { className: "cost-strip-label", children: t("ui.plan_diagram.cost_goes") }), _jsx("p", { className: "cost-strip-note", children: note })] }));
     }
     const rest = Math.max(0, 1 - top.reduce((s, n) => s + own(n), 0));
-    return (_jsxs("div", { className: "cost-strip", children: [_jsx("div", { className: "eyebrow", children: shares.basis === "time" ? t("ui.plan_diagram.time_went", { time: duration(shares.total) }) : t("ui.plan_diagram.cost_goes") }), _jsxs("div", { className: "cost-bar", children: [top.map((n) => (_jsx("button", { type: "button", className: n.id === shares.hottest?.id ? "hottest" : "", style: { flex: own(n), background: heat(own(n)) === "transparent" ? "var(--sunken)" : heat(own(n)) }, title: `${n.op} ${percent(own(n))}`, onClick: () => onPick(n.id) }, n.id))), rest > 0.005 && _jsx("span", { style: { flex: rest, background: "var(--sunken)" }, title: t("ui.plan_diagram.everything_else", { share: percent(rest) }) })] }), _jsx("div", { className: "cost-legend", children: top.map((n) => (_jsxs("button", { type: "button", onClick: () => onPick(n.id), children: [_jsx(OpIcon, { node: n, size: 12 }), _jsx("b", { children: percent(own(n)) }), " ", n.op, n.object && _jsxs("span", { className: "mono muted", children: [" ", n.object.split(".").pop()] }), n.kind === "parallelism" && _jsxs("span", { className: "muted", children: [" \u00B7 ", t("ui.plan_diagram.passing_rows")] })] }, n.id))) }), shares.note && _jsx("div", { className: "muted", style: { fontSize: 12, marginTop: 4 }, children: shares.note })] }));
+    return (_jsxs("div", { className: "cost-strip", children: [_jsx("div", { className: "cost-strip-label", children: shares.basis === "time" ? t("ui.plan_diagram.time_went", { time: duration(shares.total) }) : t("ui.plan_diagram.cost_goes") }), _jsxs("div", { className: "cost-bar", children: [top.map((n) => (_jsx("button", { type: "button", className: n.id === shares.hottest?.id ? "hottest" : "", style: { flex: own(n), background: heat(own(n)) === "transparent" ? "var(--sunken)" : heat(own(n)) }, title: `${n.op} ${percent(own(n))}`, onClick: () => onPick(n.id) }, n.id))), rest > 0.005 && _jsx("span", { style: { flex: rest, background: "var(--sunken)" }, title: t("ui.plan_diagram.everything_else", { share: percent(rest) }) })] }), _jsx("div", { className: "cost-legend", children: top.map((n) => (_jsxs("button", { type: "button", onClick: () => onPick(n.id), children: [_jsx(OpIcon, { node: n, size: 12 }), _jsx("b", { children: percent(own(n)) }), " ", n.op, n.object && _jsxs("span", { className: "mono muted", children: [" ", n.object.split(".").pop()] }), n.kind === "parallelism" && _jsxs("span", { className: "muted", children: [" \u00B7 ", t("ui.plan_diagram.passing_rows")] })] }, n.id))) }), shares.note && _jsx("p", { className: "cost-strip-note", children: shares.note })] }));
 }
 export function PlanDiagram(props) {
     const { plan, query, focus, marks, selectedId, onSelect, initialZoom, badge, bare, tints, onZoomChange, overlay, kindLabel, showHeader = !bare, showActualSummary = !bare, showCostStrip = !bare, showInsights = true, showControls = true, height: customHeight, theme, className, } = props;
@@ -171,6 +171,7 @@ export function PlanDiagram(props) {
     }, [availableLenses, ownLens, fallbackLens, props.lens]);
     // Search & match navigation across the diagram
     const [searchText, setSearchText] = useState("");
+    const [searchOpen, setSearchOpen] = useState(false);
     const [matchCursor, setMatchCursor] = useState(0);
     const trimmedSearch = searchText.trim().toLowerCase();
     const matchedIds = useMemo(() => {
@@ -431,21 +432,30 @@ export function PlanDiagram(props) {
         el.scrollLeft = Math.max(0, worldX * zoom - el.clientWidth / 2);
         el.scrollTop = Math.max(0, worldY * zoom - el.clientHeight / 2);
     };
+    const lensControl = availableLenses.length > 1 && (_jsx("span", { className: "seg plan-lens", role: "group", "aria-label": t("ui.plan_diagram.lens.label"), children: availableLenses.map((item) => (_jsx("button", { type: "button", className: lens === item ? "on" : "", "aria-pressed": lens === item, onClick: () => setLens(item), children: lensLabel(item) }, item))) }));
+    const searchControl = (_jsxs("div", { className: "search plan-search", children: [_jsx(Search, { size: 12 }), _jsx("input", { value: searchText, "aria-label": t("ui.plan_diagram.search_placeholder"), placeholder: t("ui.plan_diagram.search_placeholder"), autoFocus: !showHeader && searchOpen, onChange: (e) => setSearchText(e.target.value), onBlur: () => {
+                    if (!searchText.trim())
+                        setSearchOpen(false);
+                }, onKeyDown: (e) => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        stepMatch(e.shiftKey ? -1 : 1);
+                    }
+                    else if (e.key === "Escape") {
+                        e.preventDefault();
+                        if (searchText)
+                            setSearchText("");
+                        else
+                            setSearchOpen(false);
+                    }
+                } }), trimmedSearch && (_jsxs(_Fragment, { children: [_jsx("span", { className: "plan-search-count num", children: matchedIds.length > 0
+                            ? t("ui.plan_diagram.search_matches", { current: String(matchCursor + 1), total: String(matchedIds.length) })
+                            : t("ui.plan_diagram.search_none") }), matchedIds.length > 1 && (_jsxs(_Fragment, { children: [_jsx("button", { type: "button", className: "plan-search-btn", title: t("ui.plan_diagram.search_prev"), "aria-label": t("ui.plan_diagram.search_prev"), onClick: () => stepMatch(-1), children: _jsx(ChevronUp, { size: 12 }) }), _jsx("button", { type: "button", className: "plan-search-btn", title: t("ui.plan_diagram.search_next"), "aria-label": t("ui.plan_diagram.search_next"), onClick: () => stepMatch(1), children: _jsx(ChevronDown, { size: 12 }) })] })), _jsx("button", { type: "button", className: "plan-search-btn", title: t("ui.plan_diagram.search_clear"), "aria-label": t("ui.plan_diagram.search_clear"), onClick: () => setSearchText(""), children: _jsx(X, { size: 12 }) })] }))] }));
+    const zoomControls = (_jsx(ZoomControls, { zoom: zoom, setZoom: setZoom, fit: fit, showMinimap: showMinimap, onToggleMinimap: () => setMinimapPref((prev) => !(prev ?? autoMinimap)) }));
     const scrollStyle = customHeight != null
         ? { height: typeof customHeight === "number" ? `${customHeight}px` : customHeight, maxHeight: "none" }
         : undefined;
-    return (_jsxs("div", { className: `culprit-pv plan ${bare ? "bare" : ""} ${customHeight != null ? "has-height" : ""} ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [showHeader && (_jsxs("div", { className: "plan-head", children: [badge && _jsx("span", { className: "side-badge", children: badge }), _jsx("span", { className: "tag", children: kindLabel ?? planKindLabel(plan) }), _jsxs("span", { children: [t("ui.common.plan_operators", { count: nodes.length }), estimates && ` · ${plan.facts.estimated_cost_unavailable ? t("ui.common.plan_cost_unavailable") : t("ui.common.plan_cost", { cost: cost(planCost) })}`] }), plan.warnings.length > 0 && (_jsxs("span", { className: "warn-chip", children: [_jsx(TriangleAlert, { size: 11 }), " ", t("ui.plan_diagram.plan_warnings", { count: plan.warnings.length })] })), _jsx("span", { className: "spacer" }), availableLenses.length > 1 && (_jsx("span", { className: "seg plan-lens", role: "group", "aria-label": t("ui.plan_diagram.lens.label"), children: availableLenses.map((item) => (_jsx("button", { type: "button", className: lens === item ? "on" : "", onClick: () => setLens(item), children: lensLabel(item) }, item))) })), _jsxs("div", { className: "search plan-search", children: [_jsx(Search, { size: 12 }), _jsx("input", { value: searchText, placeholder: t("ui.plan_diagram.search_placeholder"), onChange: (e) => setSearchText(e.target.value), onKeyDown: (e) => {
-                                    if (e.key === "Enter") {
-                                        e.preventDefault();
-                                        stepMatch(e.shiftKey ? -1 : 1);
-                                    }
-                                    else if (e.key === "Escape" && searchText) {
-                                        e.preventDefault();
-                                        setSearchText("");
-                                    }
-                                } }), trimmedSearch && (_jsxs(_Fragment, { children: [_jsx("span", { className: "plan-search-count num", children: matchedIds.length > 0
-                                            ? t("ui.plan_diagram.search_matches", { current: String(matchCursor + 1), total: String(matchedIds.length) })
-                                            : t("ui.plan_diagram.search_none") }), matchedIds.length > 1 && (_jsxs(_Fragment, { children: [_jsx("button", { type: "button", className: "plan-search-btn", title: t("ui.plan_diagram.search_prev"), onClick: () => stepMatch(-1), children: _jsx(ChevronUp, { size: 12 }) }), _jsx("button", { type: "button", className: "plan-search-btn", title: t("ui.plan_diagram.search_next"), onClick: () => stepMatch(1), children: _jsx(ChevronDown, { size: 12 }) })] })), _jsx("button", { type: "button", className: "plan-search-btn", title: t("ui.plan_diagram.search_clear"), onClick: () => setSearchText(""), children: _jsx(X, { size: 12 }) })] }))] }), showControls && (_jsx(ZoomControls, { zoom: zoom, setZoom: setZoom, fit: fit, showMinimap: showMinimap, onToggleMinimap: () => setMinimapPref((prev) => !(prev ?? autoMinimap)) }))] })), showActualSummary && plan.kind === "actual" && _jsx(ActualSummary, { plan: plan, onPick: select }), showCostStrip && _jsx(CostStrip, { plan: plan, query: query, focus: focus, onPick: select }), _jsxs("div", { className: "diagram-wrap", onKeyDown: (e) => {
+    return (_jsxs("div", { className: `culprit-pv plan ${bare ? "bare" : ""} ${customHeight != null ? "has-height" : ""} ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [showHeader && (_jsxs("div", { className: "plan-head", children: [badge && _jsx("span", { className: "side-badge", children: badge }), _jsx("span", { className: "tag", children: kindLabel ?? planKindLabel(plan) }), _jsxs("span", { children: [t("ui.common.plan_operators", { count: nodes.length }), estimates && ` · ${plan.facts.estimated_cost_unavailable ? t("ui.common.plan_cost_unavailable") : t("ui.common.plan_cost", { cost: cost(planCost) })}`] }), plan.warnings.length > 0 && (_jsxs("span", { className: "warn-chip", children: [_jsx(TriangleAlert, { size: 11 }), " ", t("ui.plan_diagram.plan_warnings", { count: plan.warnings.length })] })), _jsx("span", { className: "spacer" }), lensControl, searchControl, showControls && zoomControls] })), showActualSummary && plan.kind === "actual" && _jsx(ActualSummary, { plan: plan, onPick: select }), showCostStrip && _jsx(CostStrip, { plan: plan, query: query, focus: focus, onPick: select }), _jsxs("div", { className: "diagram-wrap", onKeyDown: (e) => {
                     if (e.target?.tagName === "INPUT")
                         return;
                     if (e.key === "+" || e.key === "=") {
@@ -460,7 +470,8 @@ export function PlanDiagram(props) {
                         e.preventDefault();
                         fit();
                     }
-                }, children: [!showHeader && showControls && (_jsx("div", { className: "diagram-float", children: _jsx(ZoomControls, { zoom: zoom, setZoom: setZoom, fit: fit, showMinimap: showMinimap, onToggleMinimap: () => setMinimapPref((prev) => !(prev ?? autoMinimap)) }) })), _jsx("div", { className: `diagram-scroll can-pan ${isPanning ? "is-panning" : ""}`, style: scrollStyle, ref: scroller, title: isPanning ? undefined : t("ui.plan_diagram.pan_hint"), onPointerDown: handlePointerDown, onPointerMove: handlePointerMove, onPointerUp: endPan, onPointerCancel: endPan, onPointerLeave: endPan, onClickCapture: (e) => {
+                }, children: [!showHeader && showControls && (_jsxs("div", { className: "diagram-float", children: [!bare && lensControl, !bare &&
+                                (searchOpen || trimmedSearch ? (searchControl) : (_jsx("button", { type: "button", className: "btn icon ghost plan-search-open", title: t("ui.plan_diagram.search_open"), "aria-label": t("ui.plan_diagram.search_open"), onClick: () => setSearchOpen(true), children: _jsx(Search, { size: 13 }) }))), zoomControls] })), _jsx("div", { className: `diagram-scroll can-pan ${isPanning ? "is-panning" : ""}`, style: scrollStyle, ref: scroller, title: isPanning ? undefined : t("ui.plan_diagram.pan_hint"), onPointerDown: handlePointerDown, onPointerMove: handlePointerMove, onPointerUp: endPan, onPointerCancel: endPan, onPointerLeave: endPan, onClickCapture: (e) => {
                             if (suppressClick.current) {
                                 e.stopPropagation();
                                 e.preventDefault();

@@ -42,7 +42,8 @@ function heatVar(share) {
         return "var(--heat-1)";
     return "var(--heat-0)";
 }
-export function PlanView({ plan, query, focus, compact, selectedId, onSelect, showHeader = true, showActualSummary = true, showProps = true, showInsights = true, theme, className, }) {
+export function PlanView({ plan, query, focus, compact, selectedId, onSelect, header: headerProp, showHeader = true, showActualSummary = true, showProps = true, showInsights = true, theme, className, }) {
+    const header = headerProp ?? (showHeader ? "full" : "none");
     const nodes = useMemo(() => walk(plan.root), [plan]);
     const flagged = useMemo(() => (showInsights ? insightsByNode(plan) : new Map()), [plan, showInsights]);
     const shares = useMemo(() => planShares(plan, query), [plan, query]);
@@ -119,10 +120,10 @@ export function PlanView({ plan, query, focus, compact, selectedId, onSelect, sh
             node.children.forEach((c) => visit(c, depth + 1));
     };
     visit(plan.root, 0);
-    return (_jsxs("div", { className: `culprit-pv plan ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [showHeader && (_jsxs("div", { className: "plan-head", children: [_jsx("span", { className: "tag", children: planKindLabel(plan) }), _jsxs("span", { children: [t("ui.common.plan_operators", { count: nodes.length }), weighed &&
-                                ` · ${plan.facts.estimated_cost_unavailable
-                                    ? t("ui.common.plan_cost_unavailable")
-                                    : t("ui.common.plan_cost", { cost: planCost(plan.total_cost || plan.root.subtree_cost) })}`] }), plan.warnings.length > 0 && (_jsxs("span", { className: "warn-chip", children: [_jsx(TriangleAlert, { size: 11 }), plan.warnings.map(warningLabel).join(", ")] })), _jsx("span", { className: "spacer" }), !compact && (_jsxs("div", { className: "search plan-search", children: [_jsx(Search, { size: 12 }), _jsx("input", { value: searchText, placeholder: t("ui.plan_diagram.search_placeholder"), onChange: (e) => setSearchText(e.target.value), onKeyDown: (e) => {
+    return (_jsxs("div", { className: `culprit-pv plan ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [(header === "full" || (header === "search" && !compact)) && (_jsxs("div", { className: "plan-head", children: [header === "full" && _jsxs(_Fragment, { children: [_jsx("span", { className: "tag", children: planKindLabel(plan) }), _jsxs("span", { children: [t("ui.common.plan_operators", { count: nodes.length }), weighed &&
+                                        ` · ${plan.facts.estimated_cost_unavailable
+                                            ? t("ui.common.plan_cost_unavailable")
+                                            : t("ui.common.plan_cost", { cost: planCost(plan.total_cost || plan.root.subtree_cost) })}`] }), plan.warnings.length > 0 && (_jsxs("span", { className: "warn-chip", children: [_jsx(TriangleAlert, { size: 11 }), plan.warnings.map(warningLabel).join(", ")] }))] }), _jsx("span", { className: "spacer" }), !compact && (_jsxs("div", { className: "search plan-search", children: [_jsx(Search, { size: 12 }), _jsx("input", { value: searchText, placeholder: t("ui.plan_diagram.search_placeholder"), onChange: (e) => setSearchText(e.target.value), onKeyDown: (e) => {
                                     if (e.key === "Enter") {
                                         e.preventDefault();
                                         stepMatch(e.shiftKey ? -1 : 1);

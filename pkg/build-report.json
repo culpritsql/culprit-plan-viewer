@@ -3,12 +3,12 @@
   "native_or_database_work": false,
   "tools": {
     "typescript_version": "7.0.2",
-    "lucide_react_version": "1.68.0"
+    "lucide_react_version": "1.91.0"
   },
   "embedded_catalog": {
     "language": "en",
-    "message_count": 487,
-    "source_en_sha256": "959c14fc91183eb1f75441ed2201b04608d5093ab663341c033af1079101d5d0",
+    "message_count": 486,
+    "source_en_sha256": "0a6388c27e34f08915a8fd4308b70ed5500c3ca49b63ff6e589ccf3ac29e5135",
     "engines_sha256": "8c102fa8f2bea30b8bb6ee1bd9e6b647e786fb20eaa747365f97e9b6cf99ab98"
   },
   "models": [
@@ -908,12 +908,6 @@
       "brotli_bytes": 657,
       "sha256": "2c80c1377cec5988293acf921e87722cfb94f301e91177ca1bd9b9fa92b7912c"
     },
-    "PlanAssessmentNotes.js": {
-      "bytes": 525,
-      "gzip_bytes": 299,
-      "brotli_bytes": 255,
-      "sha256": "8a61bf92ca9cfd4df1d26deafbe43ca566c998a7edbdfc1cda7501bbc89233e7"
-    },
     "PlanCanvas.js": {
       "bytes": 958,
       "gzip_bytes": 470,
@@ -921,10 +915,10 @@
       "sha256": "d2ddac50adc35dae8238e8f306b0ed5e903c522b5de50e7c5230f6a66aa26202"
     },
     "PlanDiagram.js": {
-      "bytes": 35914,
-      "gzip_bytes": 9571,
-      "brotli_bytes": 8541,
-      "sha256": "75afa10691a6ec75b72be47b341a15b87086556464a1245b9fcce7dd15d384f3"
+      "bytes": 36673,
+      "gzip_bytes": 9728,
+      "brotli_bytes": 8687,
+      "sha256": "a972be97d4c6f4aeff1d9a7b9c4c8bd7c15720e36b362934d172e6cc86e26676"
     },
     "PlanDiffDetails.js": {
       "bytes": 6320,
@@ -956,11 +950,17 @@
       "brotli_bytes": 1334,
       "sha256": "4ea6fa8f92d0c57ba907c5e0cc21c145339bd232294b6125d433003034b8cbef"
     },
+    "PlanHead.js": {
+      "bytes": 3004,
+      "gzip_bytes": 1191,
+      "brotli_bytes": 994,
+      "sha256": "aad4b6fc34e240579dc6880eb60b2c322003e9318426f437c21128eebe61d434"
+    },
     "PlanInsights.js": {
-      "bytes": 8846,
-      "gzip_bytes": 2383,
-      "brotli_bytes": 2118,
-      "sha256": "8a9be24717cd2fe11dcd15a70ccb90251a4970835de35190912c3ca982aee786"
+      "bytes": 9155,
+      "gzip_bytes": 2678,
+      "brotli_bytes": 2391,
+      "sha256": "c176f51abc0376aa0dfc506c49bfbd5e80ac3ca23bc4e15994380653139646dc"
     },
     "PlanObjects.js": {
       "bytes": 9561,
@@ -981,16 +981,16 @@
       "sha256": "cdee9bf08c8f788f300cb7b9b9552d6b9e985f32df4bd751ae23d5be4fb0bc03"
     },
     "PlanSurface.js": {
-      "bytes": 7474,
-      "gzip_bytes": 1998,
-      "brotli_bytes": 1761,
-      "sha256": "ce5ab250ba9e514c8af678ee227d01e81c772a9e272356e10ef9edb2d00a3311"
+      "bytes": 6758,
+      "gzip_bytes": 1962,
+      "brotli_bytes": 1702,
+      "sha256": "d268b233234452e49f01a7641178c575e9fa3703dfd099e73eb4f58983b4b042"
     },
     "PlanView.js": {
-      "bytes": 13084,
-      "gzip_bytes": 3641,
-      "brotli_bytes": 3250,
-      "sha256": "b4c54874af1d215de28661efd30785c47b7451fd0335c614667062a0c1b083c5"
+      "bytes": 13294,
+      "gzip_bytes": 3692,
+      "brotli_bytes": 3300,
+      "sha256": "1f29fe090c44c867142a99de381ca6ae10d555df88ce4e0175558c9a4d66ffa1"
     },
     "PlanViewer.js": {
       "bytes": 1956,
@@ -1011,10 +1011,10 @@
       "sha256": "7bc35279db095a55830a0a0f917917442f024fe451907a8fce64f438584d464d"
     },
     "defaults.js": {
-      "bytes": 42920,
-      "gzip_bytes": 9654,
-      "brotli_bytes": 8228,
-      "sha256": "1e81b9bf4fb0c25de2392ba3743ef55e46830b2d1664f1fffbba08c0677506a6"
+      "bytes": 42830,
+      "gzip_bytes": 9634,
+      "brotli_bytes": 8209,
+      "sha256": "3fa770dfed6d6d6c948728bf666f33bbd3b33c4f0adc5b2a9f02c39a1af3a904"
     },
     "engines/clickhouse/types.js": {
       "bytes": 11,
@@ -1095,16 +1095,16 @@
       "sha256": "a244f437b76133e3095d6bb6851c50277a52e6302cb4e2483babbc579f9a0974"
     },
     "index.js": {
-      "bytes": 1378,
-      "gzip_bytes": 509,
-      "brotli_bytes": 443,
-      "sha256": "95f83e7010ca5b26c13a47394d6f5e23944a35a043d1a759cd2933ce266b21df"
+      "bytes": 1356,
+      "gzip_bytes": 503,
+      "brotli_bytes": 427,
+      "sha256": "26a3591c0cb03f110ef36174d240be138b7de17dc417b6804eab6688574eaf26"
     },
     "styles.css": {
-      "bytes": 74518,
-      "gzip_bytes": 11732,
-      "brotli_bytes": 10168,
-      "sha256": "75839c38c6966cd250d59a518a6af04ffeb6d5b4e886bd9186fcac0e9b4e3fb6"
+      "bytes": 77682,
+      "gzip_bytes": 12366,
+      "brotli_bytes": 10722,
+      "sha256": "f1420877aec20ba39eb0f23309d8e10bf514b88f7b8ebc8bc28c9b4e3b44bd4b"
     },
     "types.js": {
       "bytes": 11,
