@@ -1,7 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Copy, FileCode } from "lucide-react";
 import { useMemo } from "react";
-import { copyAndTell, exact, planEngineName, t } from "./host.js";
+import { useViewer } from "./host.js";
+import { planEngineName } from "./plan.js";
 import { Sql } from "./Sql.js";
 function rawFormatLabel(raw) {
     const trimmed = raw.trimStart();
@@ -12,6 +13,7 @@ function rawFormatLabel(raw) {
     return "TEXT";
 }
 export function PlanRaw({ plan }) {
+    const { copyAndTell, exact, t } = useViewer();
     const raw = plan.raw;
     const formatted = useMemo(() => {
         if (!raw)

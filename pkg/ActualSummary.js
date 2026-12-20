@@ -1,7 +1,8 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Clock, Cpu, Database, Gauge, HardDrive, Scale, TriangleAlert, Users } from "lucide-react";
-import { actualFacts, count, dataSize, duration, estRowsForRuns, percent, rowCount, t, tx, when } from "./host.js";
-function where(node) {
+import { useViewer } from "./host.js";
+import { actualFacts, estRowsForRuns } from "./plan.js";
+function where(t, node) {
     const table = node.object?.split(".").pop();
     return table ? t("ui.actual_summary.op_on", { op: node.op, table }) : node.op;
 }
@@ -14,6 +15,7 @@ function Stat({ icon, value, label, title }) {
  * Each callout selects its operator in the diagram.
  */
 export function ActualSummary({ plan, onPick }) {
+    const { count, dataSize, duration, percent, rowCount, t, tx, when } = useViewer();
     const f = actualFacts(plan);
     if (!f)
         return null;
@@ -25,7 +27,7 @@ export function ActualSummary({ plan, onPick }) {
             key: "slowest",
             tone: "hot",
             icon: _jsx(Gauge, { size: 13 }),
-            text: _jsx(_Fragment, { children: tx("ui.actual_summary.slowest", { time: duration(f.slowest.ms), share: percent(f.slowest.share) }, { operator: _jsx("b", { children: where(f.slowest.node) }) }) }),
+            text: _jsx(_Fragment, { children: tx("ui.actual_summary.slowest", { time: duration(f.slowest.ms), share: percent(f.slowest.share) }, { operator: _jsx("b", { children: where(t, f.slowest.node) }) }) }),
             node: f.slowest.node.id,
             title: t("ui.actual_summary.slowest_hint"),
         });
@@ -37,7 +39,7 @@ export function ActualSummary({ plan, onPick }) {
             key: "estimate",
             tone: "warn",
             icon: _jsx(Scale, { size: 13 }),
-            text: (_jsx(_Fragment, { children: tx("ui.actual_summary.estimate", { expected: rowCount(expected), factor: count(Math.abs(f.worstEstimate.factor)) }, { actual: _jsx("b", { children: count(n.act_rows ?? 0) }), operator: _jsx("b", { children: where(n) }) }) })),
+            text: (_jsx(_Fragment, { children: tx("ui.actual_summary.estimate", { expected: rowCount(expected), factor: count(Math.abs(f.worstEstimate.factor)) }, { actual: _jsx("b", { children: count(n.act_rows ?? 0) }), operator: _jsx("b", { children: where(t, n) }) }) })),
             node: f.worstEstimate.node.id,
             title: t("ui.actual_summary.estimate_hint"),
         });
@@ -47,7 +49,7 @@ export function ActualSummary({ plan, onPick }) {
             key: "skew",
             tone: "warn",
             icon: _jsx(Users, { size: 13 }),
-            text: _jsx(_Fragment, { children: tx("ui.actual_summary.skew", { threads: String(f.skew.threads), share: percent(f.skew.busiest) }, { operator: _jsx("b", { children: where(f.skew.node) }) }) }),
+            text: _jsx(_Fragment, { children: tx("ui.actual_summary.skew", { threads: String(f.skew.threads), share: percent(f.skew.busiest) }, { operator: _jsx("b", { children: where(t, f.skew.node) }) }) }),
             node: f.skew.node.id,
             title: t("ui.actual_summary.skew_hint"),
         });

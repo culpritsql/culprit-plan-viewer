@@ -1,10 +1,11 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { ChevronRight } from "lucide-react";
 import { Fragment } from "react";
-import { t } from "../../host.js";
+import { useViewer } from "../../host.js";
 const MAX_PAGE_SERVER_METRICS = 4;
 const MAX_PAGE_SERVER_LIMITATIONS = 2;
 export function PageServerIoDetails({ operator }) {
+    const { t } = useViewer();
     const view = operator?.page_server_io;
     if (!view)
         return null;

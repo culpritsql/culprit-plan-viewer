@@ -1,0 +1,95 @@
+import { isWrapper, rowsOut } from "./plan.js";
+export const CARD_W = 196;
+const RESULT_HEIGHT = 24;
+export const CARD_H = 74;
+const GAP_X = 28;
+const GAP_Y = 62;
+export const PAD = 26;
+const CHEAP_SHARE = 0.005;
+function subtreeSize(n) {
+    return 1 + n.children.reduce((s, c) => s + subtreeSize(c), 0);
+}
+export function drawn(n, total, keep) {
+    const via = [];
+    let cur = n;
+    while (isWrapper(cur, total) && !keep.has(cur.id) && cur.children[0]) {
+        via.push(cur.op);
+        cur = cur.children[0];
+    }
+    return { node: cur, via };
+}
+export function layout(root, total, expanded, keep, weighed, subtreeShare) {
+    const boxes = [];
+    const folds = [];
+    const parentOf = new Map();
+    let slot = 0;
+    const place = (n, via, depth) => {
+        const visible = [];
+        const hidden = [];
+        for (const child of n.children) {
+            const item = drawn(child, total, keep);
+            const { id, subtree_cost } = item.node;
+            const show = !weighed || expanded.has(id) || keep.has(id) || subtree_cost / total >= CHEAP_SHARE;
+            (show ? visible : hidden).push(item);
+        }
+        const xs = visible.map((k) => {
+            parentOf.set(k.node.id, n.id);
+            return place(k.node, k.via, depth + 1);
+        });
+        if (hidden.length > 0) {
+            const fx = slot++;
+            const shares = hidden.map((k) => subtreeShare(k.node));
+            folds.push({
+                id: `fold-${n.id}`,
+                parent: n.id,
+                count: hidden.reduce((s, k) => s + subtreeSize(k.node) + k.via.length, 0),
+                share: shares.every((v) => v != null) ? shares.reduce((s, v) => s + (v ?? 0), 0) : null,
+                x: fx,
+                y: depth + 1,
+            });
+            xs.push(fx);
+        }
+        const x = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : slot++;
+        boxes.push({ node: n, x, y: depth, via });
+        return x;
+    };
+    const top = drawn(root, total, keep);
+    place(top.node, top.via, 0);
+    const maxX = Math.max(0, ...boxes.map((b) => b.x), ...folds.map((f) => f.x));
+    const maxY = Math.max(0, ...boxes.map((b) => b.y), ...folds.map((f) => f.y));
+    return {
+        byId: new Map(boxes.map((box) => [box.node.id, box])),
+        boxes,
+        folds,
+        parentOf,
+        rootVia: top.via,
+        width: PAD * 2 + (maxX + 1) * CARD_W + maxX * GAP_X,
+        height: PAD * 2 + RESULT_HEIGHT + (maxY + 1) * CARD_H + maxY * GAP_Y,
+    };
+}
+export const px = (x) => PAD + x * (CARD_W + GAP_X);
+export const py = (y) => PAD + RESULT_HEIGHT + y * (CARD_H + GAP_Y);
+export function diagramEdges(plan, positions, hot) {
+    const { boxes, byId, folds, parentOf } = positions;
+    const edges = [];
+    boxes.forEach((b) => {
+        const parent = parentOf.get(b.node.id);
+        const to = parent != null ? byId.get(parent) : undefined;
+        if (to) {
+            edges.push({
+                from: b,
+                to,
+                rows: rowsOut(plan, b.node),
+                hot: hot.has(b.node.id) && hot.has(to.node.id),
+                key: `${to.node.id}-${b.node.id}`,
+                via: b.via,
+            });
+        }
+    });
+    folds.forEach((f) => {
+        const parent = byId.get(f.parent);
+        if (parent)
+            edges.push({ from: f, to: parent, rows: null, hot: false, key: f.id, via: [] });
+    });
+    return edges;
+}

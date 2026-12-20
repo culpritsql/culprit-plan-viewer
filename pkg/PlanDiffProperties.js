@@ -1,11 +1,12 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { EqualNot } from "lucide-react";
 import { useState } from "react";
-import { canPlanEstimates, comparisonCost, count, duration, estRows, percent, stepShare, t } from "./host.js";
+import { useViewer } from "./host.js";
+import { canPlanEstimates, estRows, stepShare } from "./plan.js";
 function norm(value) {
     return value.replace(/\[[^\]]+\]\.(?=\[[^\]]+\]\.\[[^\]]+\]\.\[[^\]]+\])/g, "").replace(/\s+/g, " ").trim();
 }
-function rowsFor(node, plan) {
+function rowsFor({ comparisonCost, count, duration, percent }, node, plan) {
     if (!node)
         return {};
     const est = estRows(plan, node);
@@ -27,7 +28,7 @@ function rowsFor(node, plan) {
         warnings: node.warnings.length ? node.warnings.map((w) => w.replace(/-/g, " ")).join(", ") : null,
     };
 }
-function propLabel(prop) {
+function propLabel(t, prop) {
     switch (prop) {
         case "operator":
             return t("ui.plan_compare.prop.operator");
@@ -65,7 +66,7 @@ const GROUPS = [
     { group: "cost", props: ["cost_share", "subtree_cost", "act_time"] },
     { group: "warnings", props: ["warnings"] },
 ];
-function groupTitle(group) {
+function groupTitle(t, group) {
     switch (group) {
         case "does":
             return t("ui.plan_compare.group.does");
@@ -78,17 +79,19 @@ function groupTitle(group) {
     }
 }
 export function PropsCompare({ a, b, planA, planB, names, }) {
+    const viewer = useViewer();
+    const { count, t } = viewer;
     const [showSame, setShowSame] = useState(false);
     if (!a && !b) {
         return (_jsxs("div", { className: "cmp-empty", children: [_jsx(EqualNot, { size: 18 }), _jsxs("div", { children: [_jsx("b", { children: t("ui.plan_compare.select_step") }), _jsx("div", { className: "muted", children: t("ui.plan_compare.select_step_detail") })] })] }));
     }
-    const ra = rowsFor(a, planA);
-    const rb = rowsFor(b, planB);
+    const ra = rowsFor(viewer, a, planA);
+    const rb = rowsFor(viewer, b, planB);
     const label = (n) => (n ? `${n.op}${n.object ? ` · ${n.object.split(".").pop()}` : ""}` : "—");
     const groups = GROUPS.map((g) => ({
-        title: groupTitle(g.group),
+        title: groupTitle(t, g.group),
         rows: g.props
-            .map((k) => ({ label: propLabel(k), a: ra[k] ?? null, b: rb[k] ?? null }))
+            .map((k) => ({ label: propLabel(t, k), a: ra[k] ?? null, b: rb[k] ?? null }))
             .filter((r) => r.a != null || r.b != null),
     })).filter((g) => g.rows.length > 0);
     const keys = [...new Set([...Object.keys(a?.props ?? {}), ...Object.keys(b?.props ?? {})])].sort();

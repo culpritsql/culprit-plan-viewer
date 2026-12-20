@@ -1,31 +1,22 @@
-import { ChevronDown, ChevronRight, ChevronUp, Flame, Search, TriangleAlert, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Flame, TriangleAlert } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { key } from "./messages.js";
+import { heat, operatorTree } from "./operator-tree.js";
+import { PlanSearch, useExpandedPaths, usePlanSearch } from "./PlanSearch.js";
 import { ActualSummary } from "./ActualSummary.js";
+import { useViewer } from "./host.js";
 import {
   canPlanEstimates,
-  count,
   estRows,
   estRowsForRuns,
-  findingNoShareReason,
   insightsByNode,
   misestimate,
-  noShareReason,
-  percent,
-  planCost,
-  planKindLabel,
-  planShares,
-  predicateLabel,
-  rows as rowsText,
-  shortPredicate,
-  t,
   type PlanQueryIdentity,
-} from "./host.js";
+} from "./plan.js";
 import { NodeDetails } from "./NodeDetails.js";
 import { OpIcon } from "./OpIcon.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
 import type { Plan, PlanInsight, PlanNode } from "./types.js";
-
-export { planKindLabel, predicateLabel, shortPredicate };
 
 type Props = {
   plan: Plan;
@@ -46,40 +37,15 @@ type Props = {
   className?: string;
 };
 
-const WARNING_LABEL: Record<string, () => string> = {
-  "implicit-conversion": () => t("ui.plan_view.warning.implicit_conversion"),
-  spill: () => t("ui.plan_view.warning.spill"),
-  "no-join-predicate": () => t("ui.plan_view.warning.no_join_predicate"),
-  "missing-statistics": () => t("ui.plan_view.warning.missing_statistics"),
-  "memory-grant": () => t("ui.plan_view.warning.memory_grant"),
-  misestimate: () => t("ui.plan_view.warning.misestimate"),
-  "residual-predicate": () => t("ui.plan_view.warning.residual_predicate"),
+const WARNING_LABEL: Record<string, string> = {
+  "implicit-conversion": key("ui.plan_view.warning.implicit_conversion"),
+  spill: key("ui.plan_view.warning.spill"),
+  "no-join-predicate": key("ui.plan_view.warning.no_join_predicate"),
+  "missing-statistics": key("ui.plan_view.warning.missing_statistics"),
+  "memory-grant": key("ui.plan_view.warning.memory_grant"),
+  misestimate: key("ui.plan_view.warning.misestimate"),
+  "residual-predicate": key("ui.plan_view.warning.residual_predicate"),
 };
-
-const warningLabel = (w: string) => WARNING_LABEL[w]?.() ?? w;
-
-function walk(node: PlanNode, out: PlanNode[] = []): PlanNode[] {
-  out.push(node);
-  node.children.forEach((c) => walk(c, out));
-  return out;
-}
-
-function pathTo(node: PlanNode, id: number): number[] | null {
-  if (node.id === id) return [node.id];
-  for (const child of node.children) {
-    const path = pathTo(child, id);
-    if (path) return [node.id, ...path];
-  }
-  return null;
-}
-
-function heatVar(share: number): string {
-  if (share >= 0.3) return "var(--heat-4)";
-  if (share >= 0.15) return "var(--heat-3)";
-  if (share >= 0.05) return "var(--heat-2)";
-  if (share >= 0.01) return "var(--heat-1)";
-  return "var(--heat-0)";
-}
 
 export function PlanView({
   plan,
@@ -96,19 +62,23 @@ export function PlanView({
   theme,
   className,
 }: Props) {
+  const { count, findingNoShareReason, noShareReason, percent, planCost, planKindLabel, planShares, predicateLabel, rows: rowsText, t } = useViewer();
   const header = headerProp ?? (showHeader ? "full" : "none");
-  const nodes = useMemo(() => walk(plan.root), [plan]);
+  const tree = useMemo(() => operatorTree(plan.root), [plan.root]);
+  const { nodes } = tree;
   const flagged = useMemo(() => (showInsights ? insightsByNode(plan) : new Map<number, PlanInsight[]>()), [plan, showInsights]);
-  const shares = useMemo(() => planShares(plan, query), [plan, query]);
+  const warningLabel = (w: string) => Object.hasOwn(WARNING_LABEL, w) ? t(WARNING_LABEL[w]!) : w;
+  const shares = useMemo(() => planShares(plan, query), [plan, query, planShares]);
   const reason = (n: PlanNode) => (focus === n.id ? findingNoShareReason(plan, n, query) : noShareReason(plan, n, query));
   const focused = nodes.find((n) => n.id === focus);
   const note = shares.basis === "cost" && focused ? reason(focused) ?? shares.note : shares.note;
   const shareOf = (n: PlanNode) => shares.stated.get(n.id) ?? null;
   const hottest = shares.hottest;
   const target = focus ?? hottest?.id ?? plan.root.id;
-  const hotPath = useMemo(() => new Set(pathTo(plan.root, target) ?? []), [plan.root, target]);
+  const hotPath = useMemo(() => tree.pathsTo([target]), [tree, target]);
 
-  const [expanded, setExpanded] = useState<Set<number>>(() => {
+  const search = usePlanSearch(tree);
+  const [expanded, setExpanded] = useExpandedPaths(tree, search.matchedIds, () => {
     const open = new Set<number>(hotPath);
     nodes.forEach((n) => {
       if ((shares.subtree.get(n.id) ?? 0) >= 0.05) open.add(n.id);
@@ -116,35 +86,14 @@ export function PlanView({
     return open;
   });
   const [selected, setSelected] = useState<number | null>(selectedId ?? target);
-  const [searchText, setSearchText] = useState("");
-  const [matchCursor, setMatchCursor] = useState(0);
-  const trimmedSearch = searchText.trim().toLowerCase();
-  const matchedIds = useMemo(() => {
-    if (!trimmedSearch) return [];
-    return nodes
-      .filter((n) => `${n.op} ${n.object ?? ""} ${n.index ?? ""} ${n.predicate ?? ""} ${n.seek_predicate ?? ""}`.toLowerCase().includes(trimmedSearch))
-      .map((n) => n.id);
-  }, [nodes, trimmedSearch]);
-  const matchedSet = useMemo(() => new Set(matchedIds), [matchedIds]);
-
-  useEffect(() => {
-    if (matchedIds.length === 0) return;
-    setMatchCursor(0);
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      matchedIds.forEach((id) => (pathTo(plan.root, id) ?? []).forEach((anc) => next.add(anc)));
-      return next;
-    });
-  }, [matchedIds, plan.root]);
-
   const selectedNode = nodes.find((n) => n.id === selected) ?? null;
 
   useEffect(() => {
     if (selectedId == null) return;
     setSelected(selectedId);
-    const path = pathTo(plan.root, selectedId) ?? [];
+    const path = tree.pathsTo([selectedId]);
     setExpanded((prev) => new Set([...prev, ...path]));
-  }, [selectedId, plan.root]);
+  }, [selectedId, tree]);
 
   const hasActuals = nodes.some((n) => n.act_rows != null);
   const weighed = canPlanEstimates(plan.engine) || hasActuals;
@@ -157,15 +106,9 @@ export function PlanView({
       return next;
     });
 
-  const stepMatch = (delta: number) => {
-    if (matchedIds.length === 0) return;
-    const nextIdx = (matchCursor + delta + matchedIds.length) % matchedIds.length;
-    setMatchCursor(nextIdx);
-    const id = matchedIds[nextIdx];
-    if (id != null) {
-      setSelected(id);
-      onSelect?.(id);
-    }
+  const select = (id: number) => {
+    setSelected(id);
+    onSelect?.(id);
   };
 
   const rows: { node: PlanNode; depth: number }[] = [];
@@ -198,50 +141,10 @@ export function PlanView({
         )}
         </>}
         <span className="spacer" />
-        {!compact && (
-          <div className="search plan-search">
-            <Search size={12} />
-            <input
-              value={searchText}
-              placeholder={t("ui.plan_diagram.search_placeholder")}
-              onChange={(e) => setSearchText(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  stepMatch(e.shiftKey ? -1 : 1);
-                } else if (e.key === "Escape" && searchText) {
-                  e.preventDefault();
-                  setSearchText("");
-                }
-              }}
-            />
-            {trimmedSearch && (
-              <>
-                <span className="plan-search-count num">
-                  {matchedIds.length > 0
-                    ? t("ui.plan_diagram.search_matches", { current: String(matchCursor + 1), total: String(matchedIds.length) })
-                    : t("ui.plan_diagram.search_none")}
-                </span>
-                {matchedIds.length > 1 && (
-                  <>
-                    <button type="button" className="plan-search-btn" title={t("ui.plan_diagram.search_prev")} onClick={() => stepMatch(-1)}>
-                      <ChevronUp size={12} />
-                    </button>
-                    <button type="button" className="plan-search-btn" title={t("ui.plan_diagram.search_next")} onClick={() => stepMatch(1)}>
-                      <ChevronDown size={12} />
-                    </button>
-                  </>
-                )}
-                <button type="button" className="plan-search-btn" title={t("ui.plan_diagram.search_clear")} onClick={() => setSearchText("")}>
-                  <X size={12} />
-                </button>
-              </>
-            )}
-          </div>
-        )}
+        {!compact && <PlanSearch search={search} selected={selected} onSelect={select} />}
       </div>
       )}
-      {showActualSummary && plan.kind === "actual" && <ActualSummary plan={plan} onPick={setSelected} />}
+      {showActualSummary && plan.kind === "actual" && <ActualSummary plan={plan} onPick={select} />}
       <div className="plan-cols">
         <span>{t("ui.plan_view.operator")}</span>
         <span>{hasActuals ? t("ui.plan_view.rows_est_actual") : weighed ? t("ui.plan_view.est_rows") : ""}</span>
@@ -255,11 +158,8 @@ export function PlanView({
             <button
               type="button"
               key={node.id}
-              className={`pnode ${selected === node.id ? "sel" : ""} ${hotPath.has(node.id) ? "hot" : ""} ${matchedSet.has(node.id) ? "match" : ""}`}
-              onClick={() => {
-                setSelected(node.id);
-                onSelect?.(node.id);
-              }}
+              className={`pnode ${selected === node.id ? "sel" : ""} ${hotPath.has(node.id) ? "hot" : ""} ${search.matchedSet.has(node.id) ? "match" : ""}`}
+              onClick={() => select(node.id)}
               onDoubleClick={() => toggle(node.id)}
               aria-expanded={node.children.length > 0 ? expanded.has(node.id) : undefined}
               onKeyDown={(e) => {
@@ -339,7 +239,7 @@ export function PlanView({
                     <>
                       <span className="num">{percent(share)}</span>
                       <span className="heat">
-                        <span style={{ width: `${Math.max(2, Math.min(100, share * 100))}%`, background: heatVar(share) }} />
+                        <span style={{ width: `${Math.max(2, Math.min(100, share * 100))}%`, background: heat(share, "var(--heat-0)") }} />
                       </span>
                     </>
                   ) : (

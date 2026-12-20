@@ -2,9 +2,9 @@ import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { AlertTriangle, Clock, Copy, Flame, Search, Zap } from "lucide-react";
 import { useMemo, useState } from "react";
 import { DeadlockViewer } from "../../DeadlockViewer.js";
-import { copyAndTell, count, digits, t, useLanguage } from "../../host.js";
+import { useViewer } from "../../host.js";
 import { Sql } from "../../Sql.js";
-function problemReason(problem) {
+function problemReason(t, problem) {
     switch (problem.kind) {
         case "record-limit":
             return t("ui.extended_events.problem.record_limit");
@@ -29,7 +29,7 @@ function formatHexOffset(location) {
     }
     return evHex;
 }
-function eventTimeLabel(row) {
+function eventTimeLabel(t, row) {
     if (row.timestamp_utc) {
         return {
             text: t("ui.extended_events.time.utc", { time: row.timestamp_utc }),
@@ -72,7 +72,7 @@ function matchesQuery(row, needle) {
  * surfaces partial/truncated block limits honestly, and embeds `DeadlockViewer` for captured deadlock graphs.
  */
 export function ExtendedEventsViewer({ batch, title, defaultFilter = "all", theme, className, }) {
-    useLanguage();
+    const { count, t } = useViewer();
     const [filter, setFilter] = useState(defaultFilter);
     const [query, setQuery] = useState("");
     const locationsByPos = useMemo(() => {
@@ -133,10 +133,10 @@ export function ExtendedEventsViewer({ batch, title, defaultFilter = "all", them
                                         }) }), _jsx("span", { "aria-hidden": "true", children: "\u00B7" }), _jsx("span", { children: t("ui.extended_events.summary.deadlocks", {
                                             n: batch.deadlocks.length,
                                             count: count(batch.deadlocks.length),
-                                        }) })] })] }), _jsx("p", { className: "xe-scope muted", children: t("ui.extended_events.scope_note") }), (batch.stopped !== null || issueBreakdown.decodeIssues > 0 || issueBreakdown.skippedUnsupported > 0) && (_jsxs("div", { className: "xe-banners", role: "status", children: [batch.stopped !== null && (_jsxs("div", { className: "xe-banner warn", children: [_jsx(AlertTriangle, { size: 14 }), _jsx("span", { children: t("ui.extended_events.banner.stopped", { reason: problemReason(batch.stopped) }) })] })), issueBreakdown.decodeIssues > 0 && issueBreakdown.firstProblem && (_jsxs("div", { className: "xe-banner warn", children: [_jsx(AlertTriangle, { size: 14 }), _jsx("span", { children: t("ui.extended_events.banner.issues", {
+                                        }) })] })] }), _jsx("p", { className: "xe-scope muted", children: t("ui.extended_events.scope_note") }), (batch.stopped !== null || issueBreakdown.decodeIssues > 0 || issueBreakdown.skippedUnsupported > 0) && (_jsxs("div", { className: "xe-banners", role: "status", children: [batch.stopped !== null && (_jsxs("div", { className: "xe-banner warn", children: [_jsx(AlertTriangle, { size: 14 }), _jsx("span", { children: t("ui.extended_events.banner.stopped", { reason: problemReason(t, batch.stopped) }) })] })), issueBreakdown.decodeIssues > 0 && issueBreakdown.firstProblem && (_jsxs("div", { className: "xe-banner warn", children: [_jsx(AlertTriangle, { size: 14 }), _jsx("span", { children: t("ui.extended_events.banner.issues", {
                                             n: issueBreakdown.decodeIssues,
                                             count: count(issueBreakdown.decodeIssues),
-                                            reason: problemReason(issueBreakdown.firstProblem),
+                                            reason: problemReason(t, issueBreakdown.firstProblem),
                                         }) })] })), issueBreakdown.skippedUnsupported > 0 && (_jsx("div", { className: "xe-banner info", children: _jsx("span", { children: t("ui.extended_events.banner.skipped_other", {
                                         n: issueBreakdown.skippedUnsupported,
                                         count: count(issueBreakdown.skippedUnsupported),
@@ -145,7 +145,8 @@ export function ExtendedEventsViewer({ batch, title, defaultFilter = "all", them
                     : t("ui.extended_events.empty.filtered") })) : (_jsx("div", { className: "xe-list", children: filteredRecords.map((row) => (_jsx(ExtendedEventCard, { row: row, location: locationsByPos.get(row.position), deadlocks: deadlocksByPos.get(row.position) ?? [], theme: theme }, row.position))) }))] }));
 }
 function ExtendedEventCard({ row, location, deadlocks, theme, }) {
-    const time = eventTimeLabel(row);
+    const { copyAndTell, count, digits, t } = useViewer();
+    const time = eventTimeLabel(t, row);
     const offset = formatHexOffset(location);
     let badgeClass = "attention";
     let badgeText = t("ui.extended_events.kind.attention");

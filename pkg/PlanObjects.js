@@ -1,10 +1,12 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Database, KeyRound } from "lucide-react";
 import { useMemo } from "react";
-import { allNodes, canPlanEstimates, insightsByNode, percent, planShares, rows, rowsOut, t } from "./host.js";
+import { useViewer } from "./host.js";
+import { allNodes, canPlanEstimates, insightsByNode, rowsOut } from "./plan.js";
 const SEV_RANK = { high: 3, medium: 2, low: 1 };
 export function PlanObjects({ plan, query, selectedId, onSelect, }) {
-    const shares = useMemo(() => planShares(plan, query), [plan, query]);
+    const { percent, planShares, rows, t } = useViewer();
+    const shares = useMemo(() => planShares(plan, query), [plan, query, planShares]);
     const flagged = useMemo(() => insightsByNode(plan), [plan]);
     const weighed = canPlanEstimates(plan.engine) || plan.kind === "actual";
     const rollups = useMemo(() => {

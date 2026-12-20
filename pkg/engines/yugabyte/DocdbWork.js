@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { count, duration, t } from "../../host.js";
+import { useViewer } from "../../host.js";
 /** Only a tagged native payload can supply per-execution or per-loop storage work. */
 export function PlanStorage({ plan, nodeId }) {
     const source = plan?.native?.engine === "yugabyte" ? plan.native.facts : undefined;
@@ -11,6 +11,7 @@ export function PlanStorage({ plan, nodeId }) {
 }
 /** Native storage entries and RPCs retain their units; they are never PostgreSQL pages or CPU utilization. */
 export function DocdbWork({ metrics, basis, runs }) {
+    const { count, duration, t } = useViewer();
     if (!metrics)
         return null;
     const divisor = basis === "workload" && runs != null && runs > 0 ? runs : 1;

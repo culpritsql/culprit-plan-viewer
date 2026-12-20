@@ -1,7 +1,6 @@
-import { planKindLabel, predicateLabel, shortPredicate, type PlanQueryIdentity } from "./host.js";
+import { type PlanQueryIdentity } from "./plan.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
 import type { Plan, PlanInsight, PlanNode } from "./types.js";
-export { planKindLabel, predicateLabel, shortPredicate };
 type Props = {
     plan: Plan;
     query?: PlanQueryIdentity | null;
@@ -30,3 +29,4 @@ export declare function NodeProps({ plan, node, share, insights }: {
     share: number | null;
     insights?: PlanInsight[];
 }): import("react").JSX.Element;
+export {};

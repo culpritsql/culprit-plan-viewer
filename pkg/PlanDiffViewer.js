@@ -1,6 +1,7 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useMemo, useState } from "react";
-import { allNodes, t } from "./host.js";
+import { useViewer } from "./host.js";
+import { allNodes } from "./plan.js";
 import { PlanDiffDetails } from "./PlanDiffDetails.js";
 import { comparisonSides, PlanDiffSides } from "./PlanDiffSides.js";
 import { PlanDiffVerdict } from "./PlanDiffVerdict.js";
@@ -44,6 +45,7 @@ function PlanNames({ names }) {
 }
 /** Side-by-side comparison with an optional host toolbar and independent reading controls. */
 export function PlanDiffViewer({ a, b, diff, comparisonStatus, nameA, nameB, queryA, queryB, defaultLook = "diagram", defaultSync = true, onLookChange, onSyncChange, toolbarStart, toolbarActions, shortcuts, theme, className, }) {
+    const { t } = useViewer();
     const planA = a;
     const planB = b;
     const [look, setLook] = useState(defaultLook);

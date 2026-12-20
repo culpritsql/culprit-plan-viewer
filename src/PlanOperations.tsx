@@ -1,22 +1,17 @@
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { key } from "./messages.js";
+import { useViewer } from "./host.js";
 import {
   allNodes,
   canPlanEstimates,
-  duration,
   estRowsForRuns,
-  findingNoShareReason,
   insightsByNode,
   misestimate,
-  noShareReason,
   operatorRuns,
-  percent,
-  planShares,
-  rows,
   shortPredicate,
-  t,
   type PlanQueryIdentity,
-} from "./host.js";
+} from "./plan.js";
 import { OpIcon } from "./OpIcon.js";
 import type { Plan, PlanNode } from "./types.js";
 
@@ -32,16 +27,16 @@ type Row = {
   worst: "high" | "medium" | "low" | null;
 };
 
-const COLUMNS: { key: SortKey; label: () => string; title: () => string; actual?: boolean }[] = [
-  { key: "cost", label: () => t("ui.plan_operations.column.self"), title: () => t("ui.plan_operations.column.self_title") },
-  { key: "subtree", label: () => t("ui.plan_operations.column.subtree"), title: () => t("ui.plan_operations.column.subtree_title") },
-  { key: "est", label: () => t("ui.plan_operations.column.est"), title: () => t("ui.plan_operations.column.est_title") },
-  { key: "act", label: () => t("ui.plan_operations.column.act"), title: () => t("ui.plan_operations.column.act_title"), actual: true },
-  { key: "error", label: () => t("ui.plan_operations.column.error"), title: () => t("ui.plan_operations.column.error_title"), actual: true },
-  { key: "runs", label: () => t("common.metric.runs"), title: () => t("ui.plan_operations.column.runs_title") },
-  { key: "read", label: () => t("ui.plan_operations.column.read"), title: () => t("ui.plan_operations.column.read_title") },
-  { key: "time", label: () => t("ui.plan_operations.column.time"), title: () => t("ui.plan_operations.column.time_title"), actual: true },
-  { key: "issues", label: () => t("ui.plan_operations.column.issues"), title: () => t("ui.plan_operations.column.issues_title") },
+const COLUMNS: { key: SortKey; label: string; title: string; actual?: boolean }[] = [
+  { key: "cost", label: key("ui.plan_operations.column.self"), title: key("ui.plan_operations.column.self_title") },
+  { key: "subtree", label: key("ui.plan_operations.column.subtree"), title: key("ui.plan_operations.column.subtree_title") },
+  { key: "est", label: key("ui.plan_operations.column.est"), title: key("ui.plan_operations.column.est_title") },
+  { key: "act", label: key("ui.plan_operations.column.act"), title: key("ui.plan_operations.column.act_title"), actual: true },
+  { key: "error", label: key("ui.plan_operations.column.error"), title: key("ui.plan_operations.column.error_title"), actual: true },
+  { key: "runs", label: key("common.metric.runs"), title: key("ui.plan_operations.column.runs_title") },
+  { key: "read", label: key("ui.plan_operations.column.read"), title: key("ui.plan_operations.column.read_title") },
+  { key: "time", label: key("ui.plan_operations.column.time"), title: key("ui.plan_operations.column.time_title"), actual: true },
+  { key: "issues", label: key("ui.plan_operations.column.issues"), title: key("ui.plan_operations.column.issues_title") },
 ];
 
 export function PlanOperations({
@@ -57,11 +52,12 @@ export function PlanOperations({
   selectedId: number | null;
   onSelect: (id: number) => void;
 }) {
+  const { duration, findingNoShareReason, noShareReason, percent, planShares, rows, t } = useViewer();
   const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: "cost", desc: true });
   const [query, setQuery] = useState("");
   const [issuesOnly, setIssuesOnly] = useState(false);
   const body = useRef<HTMLTableSectionElement>(null);
-  const shares = useMemo(() => planShares(plan, statement), [plan, statement]);
+  const shares = useMemo(() => planShares(plan, statement), [plan, statement, planShares]);
   const actual = allNodes(plan.root).some((n) => n.act_rows != null);
   const timed = allNodes(plan.root).some((n) => n.act_time_ms != null);
   const flagged = useMemo(() => insightsByNode(plan), [plan]);
@@ -178,11 +174,11 @@ export function PlanOperations({
                 <th
                   key={c.key}
                   className={`r sortable col-${c.key}`}
-                  title={c.title()}
+                  title={t(c.title)}
                   aria-sort={sort.key === c.key ? (sort.desc ? "descending" : "ascending") : "none"}
                 >
                   <button type="button" onClick={() => sortBy(c.key)}>
-                    {c.key === "read" && plan.kind !== "actual" ? t("ui.plan_operations.column.est_read") : c.label()}
+                    {c.key === "read" && plan.kind !== "actual" ? t("ui.plan_operations.column.est_read") : t(c.label)}
                     {sort.key === c.key && (sort.desc ? <ArrowDown aria-hidden size={11} /> : <ArrowUp aria-hidden size={11} />)}
                   </button>
                 </th>

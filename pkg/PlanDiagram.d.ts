@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { costBasis as basis, type PlanQueryIdentity } from "./host.js";
+import { costBasis as basis, type PlanQueryIdentity } from "./plan.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
 import type { Plan, PlanNode } from "./types.js";
 export declare function compactOp(op: string): string;

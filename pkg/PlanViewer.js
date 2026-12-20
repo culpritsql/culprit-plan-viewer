@@ -1,6 +1,7 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState } from "react";
-import { planEngineName, planKindLabel } from "./host.js";
+import { useViewer } from "./host.js";
+import { planEngineName } from "./plan.js";
 import { PlanSurface } from "./PlanSurface.js";
 import { Sql } from "./Sql.js";
 /**
@@ -8,6 +9,7 @@ import { Sql } from "./Sql.js";
  * interactive Diagram / Tree / Operations views, and operator property inspector.
  */
 export function PlanViewer({ plan, query, focus, look: controlledLook, defaultLook = "diagram", onLookChange, showToolbar = true, showStatement = true, title, toolbarActions, theme, className, }) {
+    const { planKindLabel } = useViewer();
     const [internalLook, setInternalLook] = useState(defaultLook);
     const [sqlOpen, setSqlOpen] = useState(false);
     const look = controlledLook ?? internalLook;

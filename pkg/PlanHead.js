@@ -1,7 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Info, TriangleAlert } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { allNodes, canPlanEstimates, cost, planKindLabel, t } from "./host.js";
+import { useViewer } from "./host.js";
+import { allNodes, canPlanEstimates } from "./plan.js";
 /**
  * An ⓘ that opens a short note in place: how a figure was obtained, what it can't say. Keyboard and pointer open it
  * alike; Escape or a click elsewhere closes it.
@@ -39,6 +40,7 @@ function InfoTip({ label, children }) {
  * costs, then the host's controls on the right. Without a plan (still loading, or none) it keeps the label and controls.
  */
 export function PlanHead({ plan, kindLabel, note, actions, }) {
+    const { cost, planKindLabel, t } = useViewer();
     const operators = plan ? allNodes(plan.root).length : 0;
     const weighed = plan != null && (canPlanEstimates(plan.engine) || plan.kind === "actual");
     const label = kindLabel ?? (plan ? planKindLabel(plan) : "");

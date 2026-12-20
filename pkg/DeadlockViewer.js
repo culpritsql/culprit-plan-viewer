@@ -2,9 +2,12 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 import { Copy } from "lucide-react";
 import { useRef } from "react";
 import { DeadlockGraph } from "./DeadlockGraph.js";
-import { copyAndTell, dateLocale, t } from "./host.js";
+import { useViewer, defaultViewer } from "./host.js";
 import { Sql } from "./Sql.js";
 export function deadlockPatternLabel(pattern) {
+    return patternLabel(defaultViewer.t, pattern);
+}
+function patternLabel(t, pattern) {
     switch (pattern) {
         case "key-lookup":
             return t("ui.deadlocks.pattern.key_lookup");
@@ -21,6 +24,9 @@ export function deadlockPatternLabel(pattern) {
     }
 }
 export function deadlockWhen(iso) {
+    return occurrenceTime(defaultViewer, iso);
+}
+function occurrenceTime({ dateLocale, t }, iso) {
     if (!iso)
         return { short: t("ui.deadlocks.time_unknown"), full: t("ui.deadlocks.time_unknown_full") };
     const d = new Date(iso);
@@ -40,13 +46,15 @@ export function deadlockWhen(iso) {
  * plain-language explanation, numbered SQL fixes, and involved session/process cards.
  */
 export function DeadlockViewer({ deadlock, renderRelatedFinding, theme, className }) {
+    const viewer = useViewer();
+    const { copyAndTell, t } = viewer;
     const rootRef = useRef(null);
-    const at = deadlockWhen(deadlock.at);
+    const at = occurrenceTime(viewer, deadlock.at);
     const handlePickProcess = (p) => {
         const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         rootRef.current?.querySelector(`[data-proc-id="${p.id}"]`)?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
     };
-    return (_jsxs("article", { ref: rootRef, className: `culprit-pv dl-detail ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [_jsxs("div", { className: "dl-detail-meta", children: [_jsx("span", { className: "dl-pattern", children: deadlockPatternLabel(deadlock.pattern) }), _jsx("span", { className: "muted", title: at.full, children: deadlock.source === "pasted"
+    return (_jsxs("article", { ref: rootRef, className: `culprit-pv dl-detail ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [_jsxs("div", { className: "dl-detail-meta", children: [_jsx("span", { className: "dl-pattern", children: patternLabel(t, deadlock.pattern) }), _jsx("span", { className: "muted", title: at.full, children: deadlock.source === "pasted"
                             ? deadlock.at
                                 ? `${at.short} · ${t("ui.deadlocks.pasted")}`
                                 : t("ui.deadlocks.pasted")

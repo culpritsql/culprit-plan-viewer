@@ -8,7 +8,7 @@
   "embedded_catalog": {
     "language": "en",
     "message_count": 486,
-    "source_en_sha256": "0a6388c27e34f08915a8fd4308b70ed5500c3ca49b63ff6e589ccf3ac29e5135",
+    "source_en_sha256": "3083fab3dac93249cfeb5f143303a03e499e6d8179d095198357763b019ae415",
     "engines_sha256": "8c102fa8f2bea30b8bb6ee1bd9e6b647e786fb20eaa747365f97e9b6cf99ab98"
   },
   "models": [
@@ -879,28 +879,46 @@
   },
   "artifacts": {
     "ActualSummary.js": {
-      "bytes": 7089,
-      "gzip_bytes": 2038,
-      "brotli_bytes": 1804,
-      "sha256": "28261a97b03a62902fcf2f2cbf2a8214804f956a0d69d8bb939553fa28f02ca9"
+      "bytes": 7168,
+      "gzip_bytes": 2062,
+      "brotli_bytes": 1815,
+      "sha256": "4132b862a4d61d022f5dd24e725508ce7ff108ce58a58082d9ce3e940a6dbc39"
     },
     "DeadlockGraph.js": {
-      "bytes": 9689,
-      "gzip_bytes": 2965,
-      "brotli_bytes": 2639,
-      "sha256": "cfe41564bf1161488c9544a08962c50d3f9820bfb4831f151537765a656f5a7c"
+      "bytes": 9722,
+      "gzip_bytes": 2969,
+      "brotli_bytes": 2641,
+      "sha256": "d768ac3b0c85cd4828cca2ce19b90aaf98d7d266c02a569d6de936574fb6f46d"
     },
     "DeadlockViewer.js": {
-      "bytes": 5250,
-      "gzip_bytes": 1759,
-      "brotli_bytes": 1539,
-      "sha256": "65606348a5b0ba49cf69164be5dfecd5758c7df3d1e41c859a877ada65923b82"
+      "bytes": 5512,
+      "gzip_bytes": 1837,
+      "brotli_bytes": 1599,
+      "sha256": "e3c261b4de2533e7989d5cfee27c7eda8660a80bd8c8216cfe719046241b200f"
+    },
+    "DiagramGraphics.js": {
+      "bytes": 4824,
+      "gzip_bytes": 1709,
+      "brotli_bytes": 1526,
+      "sha256": "73f225e5f79a6dc36c56d8ec817f492f3650d78aa6790689470a97b59c8f8b92"
     },
     "NodeDetails.js": {
-      "bytes": 15486,
-      "gzip_bytes": 3525,
-      "brotli_bytes": 3126,
-      "sha256": "69336f422152a76171ff1b039db4158535c9b1ccf534e74f51b80d7d133b896f"
+      "bytes": 7887,
+      "gzip_bytes": 2056,
+      "brotli_bytes": 1826,
+      "sha256": "bdc68b85e168a0c4e87f9814b837fc87a289429b517eb27437fc119609a1753e"
+    },
+    "NodeProperties.js": {
+      "bytes": 1916,
+      "gzip_bytes": 843,
+      "brotli_bytes": 707,
+      "sha256": "d59573a83c386f1e15f5db9898def9c2cce66ccd06321ae629616e4bbafcd9c3"
+    },
+    "NodeRuntimeDetails.js": {
+      "bytes": 6242,
+      "gzip_bytes": 1753,
+      "brotli_bytes": 1509,
+      "sha256": "1b5efbf0b503d2050e253689d0e5e15dede7474549e3dca2adb28720cddf75b8"
     },
     "OpIcon.js": {
       "bytes": 2006,
@@ -915,88 +933,94 @@
       "sha256": "d2ddac50adc35dae8238e8f306b0ed5e903c522b5de50e7c5230f6a66aa26202"
     },
     "PlanDiagram.js": {
-      "bytes": 36673,
-      "gzip_bytes": 9728,
-      "brotli_bytes": 8687,
-      "sha256": "a972be97d4c6f4aeff1d9a7b9c4c8bd7c15720e36b362934d172e6cc86e26676"
+      "bytes": 19827,
+      "gzip_bytes": 5641,
+      "brotli_bytes": 5093,
+      "sha256": "6ab37d604ee7a87a0e020c9097cdf3f7ef89b199302d7ec7bad9e297a5372197"
     },
     "PlanDiffDetails.js": {
-      "bytes": 6320,
-      "gzip_bytes": 1688,
-      "brotli_bytes": 1497,
-      "sha256": "d43b7cde6bd78d732d2179483980893e1e3cd52b5dce9c097bc357c0452ccc90"
+      "bytes": 6497,
+      "gzip_bytes": 1719,
+      "brotli_bytes": 1522,
+      "sha256": "21f5e648c8bc3805f111812ea282c1e23e4f7c1f8e6d29421a36940ac540abbe"
     },
     "PlanDiffProperties.js": {
-      "bytes": 6793,
-      "gzip_bytes": 1855,
-      "brotli_bytes": 1644,
-      "sha256": "1ff3e87f8a8947a8f198aceb66f209e23f6424f23b7a0c5ed7fc1f91a89b49a8"
+      "bytes": 6926,
+      "gzip_bytes": 1891,
+      "brotli_bytes": 1679,
+      "sha256": "92ff9d97421ea4f7fc2122b9b79af1cd8a8b3c2c24032bbacbf39cf934b58e43"
     },
     "PlanDiffSides.js": {
-      "bytes": 6239,
-      "gzip_bytes": 1916,
-      "brotli_bytes": 1661,
-      "sha256": "58e6ff22e17a684be52fe422e46e4ed572499e4ef64327c728ba290fd0004132"
+      "bytes": 6337,
+      "gzip_bytes": 1931,
+      "brotli_bytes": 1671,
+      "sha256": "6b53e425aaca99f4c9432f14cba89ad753c4618f52327263ae37da8f5a7f17b9"
     },
     "PlanDiffVerdict.js": {
-      "bytes": 2789,
-      "gzip_bytes": 865,
-      "brotli_bytes": 774,
-      "sha256": "e7e31f740bd0d225990ac017c0b10d75543485ab9da9495a97b8651580add5ea"
+      "bytes": 2898,
+      "gzip_bytes": 905,
+      "brotli_bytes": 804,
+      "sha256": "cdd00c8bb89e82cf8d593870d5266890297cea7cb3cb725f143718c9d3545939"
     },
     "PlanDiffViewer.js": {
-      "bytes": 4446,
-      "gzip_bytes": 1499,
-      "brotli_bytes": 1334,
-      "sha256": "4ea6fa8f92d0c57ba907c5e0cc21c145339bd232294b6125d433003034b8cbef"
+      "bytes": 4513,
+      "gzip_bytes": 1516,
+      "brotli_bytes": 1344,
+      "sha256": "91f44db523535ca0d06205111eeaf599145519e667b61b2126daff4a5f7ce427"
     },
     "PlanHead.js": {
-      "bytes": 3004,
-      "gzip_bytes": 1191,
-      "brotli_bytes": 994,
-      "sha256": "aad4b6fc34e240579dc6880eb60b2c322003e9318426f437c21128eebe61d434"
+      "bytes": 3071,
+      "gzip_bytes": 1208,
+      "brotli_bytes": 1010,
+      "sha256": "7fbaf860651e30d5c34d472ced3e4f16444cdcde6199518b6cff40d5041bca40"
     },
     "PlanInsights.js": {
-      "bytes": 9155,
-      "gzip_bytes": 2678,
-      "brotli_bytes": 2391,
-      "sha256": "c176f51abc0376aa0dfc506c49bfbd5e80ac3ca23bc4e15994380653139646dc"
+      "bytes": 9407,
+      "gzip_bytes": 2730,
+      "brotli_bytes": 2430,
+      "sha256": "de46a12e1011a4a8931198e9dc5fdaf00ec769e3ca2da17253327a3f17aa79e5"
     },
     "PlanObjects.js": {
-      "bytes": 9561,
-      "gzip_bytes": 2327,
-      "brotli_bytes": 2087,
-      "sha256": "237d62d1a1076560f0a82a49292c40cca3b043187fd040b85a4b775eea370082"
+      "bytes": 9640,
+      "gzip_bytes": 2349,
+      "brotli_bytes": 2092,
+      "sha256": "7545108a79552d0e36c684df1e63174a99ef59cff1fb8fd0a7456a5dcf00691f"
     },
     "PlanOperations.js": {
-      "bytes": 10452,
-      "gzip_bytes": 2896,
-      "brotli_bytes": 2589,
-      "sha256": "e286fec89e213fdd49ff509c8020d317fb5cff7029ef8d1fcfedc7d5021b8635"
+      "bytes": 10498,
+      "gzip_bytes": 2917,
+      "brotli_bytes": 2608,
+      "sha256": "8fe4fcec3f7934b883f1603cf1a7f3f10e09268b8a44a77a49216b17dba34c7f"
     },
     "PlanRaw.js": {
-      "bytes": 2126,
-      "gzip_bytes": 752,
-      "brotli_bytes": 681,
-      "sha256": "cdee9bf08c8f788f300cb7b9b9552d6b9e985f32df4bd751ae23d5be4fb0bc03"
+      "bytes": 2193,
+      "gzip_bytes": 770,
+      "brotli_bytes": 703,
+      "sha256": "feabf8c3913b056cf6bad1cfc04502b43b8887181d479fda8f18cb06e21b7e4f"
+    },
+    "PlanSearch.js": {
+      "bytes": 4180,
+      "gzip_bytes": 1337,
+      "brotli_bytes": 1178,
+      "sha256": "62c614c046fbf1b7cf970f62e1a27133fb8e6869357c3d4807f43469509c3aca"
     },
     "PlanSurface.js": {
-      "bytes": 6758,
-      "gzip_bytes": 1962,
-      "brotli_bytes": 1702,
-      "sha256": "d268b233234452e49f01a7641178c575e9fa3703dfd099e73eb4f58983b4b042"
+      "bytes": 7019,
+      "gzip_bytes": 2002,
+      "brotli_bytes": 1742,
+      "sha256": "5682d98b9b365492dadd3bc388b546ad7bc45a248ccad58496cbae50bc0ca7a8"
     },
     "PlanView.js": {
-      "bytes": 13294,
-      "gzip_bytes": 3692,
-      "brotli_bytes": 3300,
-      "sha256": "1f29fe090c44c867142a99de381ca6ae10d555df88ce4e0175558c9a4d66ffa1"
+      "bytes": 9965,
+      "gzip_bytes": 3105,
+      "brotli_bytes": 2765,
+      "sha256": "c2d72675cb1d69f5424cd9cd512060625f0ab13199cb078d6d0d0c400d7e09e2"
     },
     "PlanViewer.js": {
-      "bytes": 1956,
-      "gzip_bytes": 812,
-      "brotli_bytes": 696,
-      "sha256": "939f42f6a6de2df79981c82e7fa695775c592e6efd86f029d743550524e6e489"
+      "bytes": 2023,
+      "gzip_bytes": 826,
+      "brotli_bytes": 704,
+      "sha256": "2f019310085cafd6f049813bd67ec41461a585d0939802ca916989e1c1e3289d"
     },
     "Prose.js": {
       "bytes": 405,
@@ -1005,16 +1029,22 @@
       "sha256": "a34dd5f9193ac37cc85ad75319abe368403a551339d20012998afe4018196f38"
     },
     "Sql.js": {
-      "bytes": 497,
-      "gzip_bytes": 292,
-      "brotli_bytes": 263,
-      "sha256": "7bc35279db095a55830a0a0f917917442f024fe451907a8fce64f438584d464d"
+      "bytes": 501,
+      "gzip_bytes": 293,
+      "brotli_bytes": 266,
+      "sha256": "d9de4b4a9dd29669d98212ff91846f1ec672a3e71302aed1acd69f869305ffbe"
     },
     "defaults.js": {
       "bytes": 42830,
       "gzip_bytes": 9634,
       "brotli_bytes": 8209,
       "sha256": "3fa770dfed6d6d6c948728bf666f33bbd3b33c4f0adc5b2a9f02c39a1af3a904"
+    },
+    "diagram-layout.js": {
+      "bytes": 3416,
+      "gzip_bytes": 1248,
+      "brotli_bytes": 1133,
+      "sha256": "856cc6adc55cb121252a21bc985e352104d1626c637a93e53d03d6620024b161"
     },
     "engines/clickhouse/types.js": {
       "bytes": 11,
@@ -1029,22 +1059,22 @@
       "sha256": "af0c2102529a45bc09033cf911b81ea5d3137696cec4e0371be6b34ea46e5658"
     },
     "engines/mssql/ExtendedEventsViewer.js": {
-      "bytes": 14770,
-      "gzip_bytes": 3322,
-      "brotli_bytes": 2934,
-      "sha256": "c413d382e93fb6e47d99ac10ac0a48939e6f8cd526b7947d1340a0a9b5770ba5"
+      "bytes": 14830,
+      "gzip_bytes": 3326,
+      "brotli_bytes": 2942,
+      "sha256": "11564b97aae73bf3e7cbf9cac933dbfd567f01a8070518030faf836007d2da97"
     },
     "engines/mssql/PageServerIoDetails.js": {
-      "bytes": 1133,
-      "gzip_bytes": 525,
-      "brotli_bytes": 453,
-      "sha256": "562daa6ed6dea5a73283eb3d0faaeb57d33d2c5809e85e3ffa7d448047878fab"
+      "bytes": 1172,
+      "gzip_bytes": 542,
+      "brotli_bytes": 464,
+      "sha256": "e2fc26a89f3ea0d07d00a2d25817523d565785c20920622b9faf14b379261542"
     },
     "engines/mssql/PlanTypeSchema.js": {
-      "bytes": 7904,
-      "gzip_bytes": 1954,
-      "brotli_bytes": 1683,
-      "sha256": "6ffa0232c5898c32ef76a6ba1d5162201b2109f7cc913438ef5862deb0d1f295"
+      "bytes": 7992,
+      "gzip_bytes": 1972,
+      "brotli_bytes": 1700,
+      "sha256": "db0222a5e7839584958436d5776321ca3c09f74623595be6afbc268cb1a40935"
     },
     "engines/mssql/properties.js": {
       "bytes": 491,
@@ -1077,10 +1107,10 @@
       "sha256": "3783358744115389df8abc84d505c0a370534da86f1232822c935a86a8e3f9a1"
     },
     "engines/yugabyte/DocdbWork.js": {
-      "bytes": 3102,
-      "gzip_bytes": 1033,
-      "brotli_bytes": 901,
-      "sha256": "59de45f3b1f713c87017da492d76d72c9d9371453d8f148f878434945baf6896"
+      "bytes": 3141,
+      "gzip_bytes": 1047,
+      "brotli_bytes": 914,
+      "sha256": "80e094a9d7a32191f00ba10f14f7ae4a840303811046328195fa6fbba1bba9d3"
     },
     "engines/yugabyte/types.js": {
       "bytes": 11,
@@ -1088,17 +1118,53 @@
       "brotli_bytes": 15,
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
     },
+    "format.js": {
+      "bytes": 7617,
+      "gzip_bytes": 2115,
+      "brotli_bytes": 1874,
+      "sha256": "f4f70d08fdbe85a608e094c7cc900a1540965380b27ee9b1fbf62f08d8132cd3"
+    },
     "host.js": {
-      "bytes": 26189,
-      "gzip_bytes": 7801,
-      "brotli_bytes": 6868,
-      "sha256": "a244f437b76133e3095d6bb6851c50277a52e6302cb4e2483babbc579f9a0974"
+      "bytes": 3224,
+      "gzip_bytes": 1183,
+      "brotli_bytes": 976,
+      "sha256": "0da82404801cfab4dfb1dc5ad0963345fc2e1f88f4c5fecf130f0835d7ab304a"
     },
     "index.js": {
-      "bytes": 1356,
-      "gzip_bytes": 503,
-      "brotli_bytes": 427,
-      "sha256": "26a3591c0cb03f110ef36174d240be138b7de17dc417b6804eab6688574eaf26"
+      "bytes": 1417,
+      "gzip_bytes": 517,
+      "brotli_bytes": 439,
+      "sha256": "eda2854a576af62cce9dc5304f83e85559dd4c27fe6325d1ef76c95807e43ba1"
+    },
+    "interactions.js": {
+      "bytes": 1080,
+      "gzip_bytes": 531,
+      "brotli_bytes": 415,
+      "sha256": "ecdb740ff6d04bd1f716e643419f8c3cbd8d572cc6ab3fd655967357cebcf85b"
+    },
+    "messages.js": {
+      "bytes": 6402,
+      "gzip_bytes": 2037,
+      "brotli_bytes": 1801,
+      "sha256": "c768b5844c0ee7d9c4544279f7ce8b4f7c883942db24dcf5be58eb9b8833c3af"
+    },
+    "operator-tree.js": {
+      "bytes": 1058,
+      "gzip_bytes": 444,
+      "brotli_bytes": 391,
+      "sha256": "bfc5fbc2582fdc664c4f11b01159f2da7ad8ad5f7a401a664a9f50321150ca9f"
+    },
+    "plan.js": {
+      "bytes": 8519,
+      "gzip_bytes": 2479,
+      "brotli_bytes": 2193,
+      "sha256": "108e35ba8027fb8fa1ac5e95842bcdbb4c987718491274abf53d73521903f666"
+    },
+    "sql-text.js": {
+      "bytes": 1883,
+      "gzip_bytes": 986,
+      "brotli_bytes": 792,
+      "sha256": "1c5f470b62bf47a3832b991526e11366e0d9398e73b98fed8d97227119967d7a"
     },
     "styles.css": {
       "bytes": 77682,
@@ -1111,6 +1177,12 @@
       "gzip_bytes": 31,
       "brotli_bytes": 15,
       "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    "use-diagram-viewport.js": {
+      "bytes": 6944,
+      "gzip_bytes": 2052,
+      "brotli_bytes": 1823,
+      "sha256": "dbf2716e6c9955adf34dc71d9b165efb2253c7f234c58dca3e916b0bce82ba9d"
     }
   }
 }

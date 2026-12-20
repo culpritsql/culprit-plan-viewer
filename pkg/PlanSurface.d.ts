@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type PlanInput, type PlanQueryIdentity } from "./host.js";
+import { type PlanInput, type PlanQueryIdentity } from "./plan.js";
 export type PlanLook = "diagram" | "tree" | "operations" | "objects" | "raw";
 export declare function rememberedLook(): PlanLook;
 export declare function rememberLook(look: PlanLook): void;

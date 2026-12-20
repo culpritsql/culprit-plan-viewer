@@ -1,7 +1,8 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Link2, Unlink2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { planEngineName, t } from "./host.js";
+import { useViewer } from "./host.js";
+import { planEngineName } from "./plan.js";
 import { PlanDiagram } from "./PlanDiagram.js";
 import { PlanView } from "./PlanView.js";
 const INITIAL_ZOOM = 0.8;
@@ -40,9 +41,11 @@ export function comparisonSides(diff) {
     return { a, b };
 }
 function CanvasControls({ look, setLook, sync, setSync }) {
+    const { t } = useViewer();
     return (_jsxs("div", { className: "cmp-canvas-bar", children: [_jsxs("div", { className: "cmp-canvas-controls", children: [_jsxs("span", { className: "seg", role: "group", "aria-label": t("ui.plan_compare.plan_view"), children: [_jsx("button", { type: "button", "aria-pressed": look === "diagram", className: look === "diagram" ? "on" : "", onClick: () => setLook("diagram"), children: t("ui.plan_compare.diagram") }), _jsx("button", { type: "button", "aria-pressed": look === "tree", className: look === "tree" ? "on" : "", onClick: () => setLook("tree"), children: t("ui.plan_compare.tree") })] }), look === "diagram" && (_jsxs("button", { type: "button", className: `btn ghost cmp-sync ${sync ? "on" : ""}`, "aria-pressed": sync, title: sync ? t("ui.plan_compare.sync_on") : t("ui.plan_compare.sync_off"), onClick: () => setSync(!sync), children: [sync ? _jsx(Link2, { size: 13 }) : _jsx(Unlink2, { size: 13 }), " ", t("ui.plan_compare.sync")] }))] }), look === "diagram" && (_jsxs("div", { className: "cmp-legend", "aria-hidden": true, children: [_jsxs("span", { className: "cmp-key", children: [_jsx("i", { className: "tint" }), " ", t("ui.plan_compare.legend.same")] }), _jsxs("span", { className: "cmp-key", children: [_jsx("i", { className: "changed" }), " ", t("ui.plan_compare.legend.changed")] }), _jsxs("span", { className: "cmp-key", children: [_jsx("i", { className: "only" }), " ", t("ui.plan_compare.legend.only")] })] }))] }));
 }
 function PlanSide({ label, side, innerRef, look, zoom, setZoom }) {
+    const { t } = useViewer();
     const { name, plan, query, selected, onSelect } = side;
     useEffect(() => {
         if (selected == null)

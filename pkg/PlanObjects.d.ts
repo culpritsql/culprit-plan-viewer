@@ -1,4 +1,4 @@
-import { type PlanQueryIdentity } from "./host.js";
+import { type PlanQueryIdentity } from "./plan.js";
 import type { Plan } from "./types.js";
 export declare function PlanObjects({ plan, query, selectedId, onSelect, }: {
     plan: Plan;

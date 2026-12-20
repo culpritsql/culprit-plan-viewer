@@ -1,4 +1,4 @@
-import { type PlanQueryIdentity } from "./host.js";
+import { type PlanQueryIdentity } from "./plan.js";
 import { type Mark } from "./PlanDiagram.js";
 import type { Plan, PlanDiff } from "./types.js";
 export type PlanDiffLook = "diagram" | "tree";

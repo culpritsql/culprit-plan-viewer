@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { type PlanInput, type PlanQueryIdentity } from "./host.js";
+import { type PlanInput, type PlanQueryIdentity } from "./plan.js";
 import { type DiffShortcuts, type DiffTab } from "./PlanDiffDetails.js";
 import { type PlanDiffLook } from "./PlanDiffSides.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
