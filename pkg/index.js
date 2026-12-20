@@ -4,7 +4,7 @@ export { DeadlockViewer, deadlockPatternLabel, deadlockWhen } from "./DeadlockVi
 export * from "./engines/index.js";
 export { actualFacts, allNodes, estRows, operatorView, planEngineName, rowsOut, shortPredicate, stepShare, } from "./plan.js";
 export { tokenizeSql } from "./sql-text.js";
-export { bindPlanViewerClipboard, bindPlanViewerI18n, comparisonCost, findingNoShareReason, noShareReason, planKindLabel, planShares, predicateLabel, sharesNote, PlanViewerHostProvider, usePlanViewerHost, } from "./host.js";
+export { comparisonCost, findingNoShareReason, noShareReason, planKindLabel, planShares, predicateLabel, sharesNote, PlanViewerHostProvider, usePlanViewerHost, useViewer as usePlanViewer, } from "./host.js";
 export { NodeDetails } from "./NodeDetails.js";
 export { OpIcon, opIcon } from "./OpIcon.js";
 export { PlanCanvas } from "./PlanCanvas.js";

@@ -44,10 +44,8 @@ function PlanNames({ names }) {
     return (_jsxs("div", { className: "pv-meta", children: [_jsx("span", { className: "side-badge", children: "A" }), " ", _jsx("b", { children: names[0] }), _jsx("span", { className: "muted", "aria-hidden": true, children: "\u2194" }), _jsx("span", { className: "side-badge", children: "B" }), " ", _jsx("b", { children: names[1] })] }));
 }
 /** Side-by-side comparison with an optional host toolbar and independent reading controls. */
-export function PlanDiffViewer({ a, b, diff, comparisonStatus, nameA, nameB, queryA, queryB, defaultLook = "diagram", defaultSync = true, onLookChange, onSyncChange, toolbarStart, toolbarActions, shortcuts, theme, className, }) {
+export function PlanDiffViewer({ a: planA, b: planB, diff, comparisonStatus, nameA, nameB, queryA, queryB, defaultLook = "diagram", defaultSync = true, onLookChange, onSyncChange, toolbarStart, toolbarActions, shortcuts, theme, className, }) {
     const { t } = useViewer();
-    const planA = a;
-    const planB = b;
     const [look, setLook] = useState(defaultLook);
     const [sync, setSync] = useState(defaultSync);
     const { active, pickA, pickB, view, pickChange, select, showProperties, navigation } = useSelection(planA, planB, diff);

@@ -1,7 +1,7 @@
 import { type PlanQueryIdentity } from "./plan.js";
-import type { Plan } from "./types.js";
+import type { ViewerPlan } from "./viewer-plan.js";
 export declare function PlanOperations({ plan, query: statement, focus, selectedId, onSelect, }: {
-    plan: Plan;
+    plan: ViewerPlan;
     query?: PlanQueryIdentity | null;
     focus?: number | null;
     selectedId: number | null;

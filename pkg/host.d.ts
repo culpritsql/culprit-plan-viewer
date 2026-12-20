@@ -12,15 +12,13 @@ export type PlanViewerHostConfig = {
     i18n?: PlanViewerI18nAdapter | null;
     clipboard?: PlanViewerClipboardHandler | null;
 };
-export declare function bindPlanViewerI18n(adapter: PlanViewerI18nAdapter | null): void;
-export declare function bindPlanViewerClipboard(handler: PlanViewerClipboardHandler | null): void;
-declare function viewerFor(host: PlanViewerHostConfig, language?: string): {
-    noShareReason: (plan: import("./types.js").Plan, node: import("./types.js").PlanNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
-    findingNoShareReason: (plan: import("./types.js").Plan, node: import("./types.js").PlanNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
-    sharesNote: (plan: import("./types.js").Plan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
-    planKindLabel: (plan: Pick<import("./types.js").Plan, "kind">) => string;
+declare function viewerFor({ i18n, clipboard }: PlanViewerHostConfig, language: string): Readonly<{
+    noShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    findingNoShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    sharesNote: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    planKindLabel: (plan: Pick<import("./viewer-plan.js").ViewerPlan, "kind">) => string;
     predicateLabel: (kind: "filter" | "seek", predicate: string) => string;
-    planShares: (plan: import("./types.js").Plan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares;
+    planShares: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares;
     count: (value: number | null | undefined) => string;
     rowCount: (value: number | null | undefined) => string;
     percent: (ratio: number | null | undefined) => string;
@@ -42,15 +40,16 @@ declare function viewerFor(host: PlanViewerHostConfig, language?: string): {
     t: Translate;
     tx: (key: string, args: MessageArgs, elements: Record<string, ReactNode>) => ReactNode;
     copyAndTell: (text: string, message?: string) => Promise<boolean>;
-};
+}>;
 export type Viewer = ReturnType<typeof viewerFor>;
-export declare const defaultViewer: {
-    noShareReason: (plan: import("./types.js").Plan, node: import("./types.js").PlanNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
-    findingNoShareReason: (plan: import("./types.js").Plan, node: import("./types.js").PlanNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
-    sharesNote: (plan: import("./types.js").Plan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
-    planKindLabel: (plan: Pick<import("./types.js").Plan, "kind">) => string;
+type Host = Readonly<Required<PlanViewerHostConfig>>;
+export declare const defaultViewer: Readonly<{
+    noShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    findingNoShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    sharesNote: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    planKindLabel: (plan: Pick<import("./viewer-plan.js").ViewerPlan, "kind">) => string;
     predicateLabel: (kind: "filter" | "seek", predicate: string) => string;
-    planShares: (plan: import("./types.js").Plan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares;
+    planShares: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares;
     count: (value: number | null | undefined) => string;
     rowCount: (value: number | null | undefined) => string;
     percent: (ratio: number | null | undefined) => string;
@@ -72,11 +71,11 @@ export declare const defaultViewer: {
     t: Translate;
     tx: (key: string, args: MessageArgs, elements: Record<string, ReactNode>) => ReactNode;
     copyAndTell: (text: string, message?: string) => Promise<boolean>;
-};
-export declare const comparisonCost: (value: number) => string, findingNoShareReason: (plan: import("./types.js").Plan, node: import("./types.js").PlanNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null, noShareReason: (plan: import("./types.js").Plan, node: import("./types.js").PlanNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null, planKindLabel: (plan: Pick<import("./types.js").Plan, "kind">) => string, planShares: (plan: import("./types.js").Plan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares, predicateLabel: (kind: "filter" | "seek", predicate: string) => string, sharesNote: (plan: import("./types.js").Plan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
-export declare function PlanViewerHostProvider({ i18n, clipboard, children, }: PlanViewerHostConfig & {
+}>;
+export declare const comparisonCost: (value: number) => string, findingNoShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null, noShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null, planKindLabel: (plan: Pick<import("./viewer-plan.js").ViewerPlan, "kind">) => string, planShares: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares, predicateLabel: (kind: "filter" | "seek", predicate: string) => string, sharesNote: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+export declare function PlanViewerHostProvider(props: PlanViewerHostConfig & {
     children: ReactNode;
 }): ReactNode;
-export declare function usePlanViewerHost(): PlanViewerHostConfig;
+export declare function usePlanViewerHost(): Host;
 export declare function useViewer(): Viewer;
 export {};

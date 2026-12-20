@@ -1,4 +1,5 @@
-import type { Plan, PlanDiff, PlanNode, Scenario } from "./types.js";
+import type { PlanDiff, Scenario } from "./types.js";
+import type { ViewerNode, ViewerPlan } from "./viewer-plan.js";
 export type DiffTab = "changes" | "why" | "props";
 export type DiffShortcuts = Record<DiffTab | "step", string>;
 type DetailsProps = {
@@ -8,10 +9,10 @@ type DetailsProps = {
     active: number | null;
     pickChange: (index: number) => void;
     pickScenario: (scenario: Scenario) => void;
-    a: Plan;
-    b: Plan;
-    nodeA: PlanNode | null;
-    nodeB: PlanNode | null;
+    a: ViewerPlan;
+    b: ViewerPlan;
+    nodeA: ViewerNode | null;
+    nodeB: ViewerNode | null;
     names: [string, string];
     shortcuts?: DiffShortcuts;
 };

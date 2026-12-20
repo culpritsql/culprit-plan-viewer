@@ -1,4 +1,4 @@
-import type { Plan } from "./types.js";
+import type { ViewerPlan } from "./viewer-plan.js";
 export declare function PlanRaw({ plan }: {
-    plan: Plan;
+    plan: ViewerPlan;
 }): import("react").JSX.Element;

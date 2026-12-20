@@ -1,8 +1,8 @@
 import { type PlanQueryIdentity } from "./plan.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
-import type { Plan, PlanInsight, PlanNode } from "./types.js";
+import type { ViewerInsight, ViewerNode, ViewerPlan } from "./viewer-plan.js";
 type Props = {
-    plan: Plan;
+    plan: ViewerPlan;
     query?: PlanQueryIdentity | null;
     focus?: number | null;
     compact?: boolean;
@@ -24,9 +24,9 @@ export declare function PlanView({ plan, query, focus, compact, selectedId, onSe
 export declare const PlanTree: typeof PlanView;
 /** Pass the owning plan to include the operator’s native facts and portable view. */
 export declare function NodeProps({ plan, node, share, insights }: {
-    plan?: Plan;
-    node: PlanNode;
+    plan?: ViewerPlan;
+    node: ViewerNode;
     share: number | null;
-    insights?: PlanInsight[];
+    insights?: ViewerInsight[];
 }): import("react").JSX.Element;
 export {};

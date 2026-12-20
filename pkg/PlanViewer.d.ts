@@ -1,9 +1,10 @@
 import { type ReactNode } from "react";
-import { type PlanInput, type PlanQueryIdentity } from "./plan.js";
+import { type PlanQueryIdentity } from "./plan.js";
 import { type PlanLook } from "./PlanSurface.js";
+import type { ViewerPlan } from "./viewer-plan.js";
 export type PlanViewerTheme = "light" | "dark" | "system";
 export type PlanViewerProps = {
-    plan: PlanInput;
+    plan: ViewerPlan;
     query?: PlanQueryIdentity | null;
     focus?: number | null;
     /** Controlled view mode ("diagram" | "tree" | "operations"). */

@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
-import { type PlanInput, type PlanQueryIdentity } from "./plan.js";
+import { type PlanQueryIdentity } from "./plan.js";
+import type { ViewerPlan } from "./viewer-plan.js";
 export type PlanLook = "diagram" | "tree" | "operations" | "objects" | "raw";
 export declare function rememberedLook(): PlanLook;
 export declare function rememberLook(look: PlanLook): void;
@@ -14,8 +15,8 @@ export declare function LookToggle({ look, onChange, hasRaw, }: {
  * right), the insights as a strip that opens into their fixes, then the plan in the chosen view. Picking an insight
  * selects its operator in whichever view is showing, and back.
  */
-export declare function PlanSurface({ plan: inputPlan, query, focus, look, onLookChange, badge, actions, kindLabel, }: {
-    plan: PlanInput;
+export declare function PlanSurface({ plan, query, focus, look, onLookChange, badge, actions, kindLabel, }: {
+    plan: ViewerPlan;
     query?: PlanQueryIdentity | null;
     focus?: number | null;
     look: PlanLook;

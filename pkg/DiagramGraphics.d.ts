@@ -1,5 +1,5 @@
 import { type diagramEdges, type layout } from "./diagram-layout.js";
-import type { PlanNode } from "./types.js";
+import type { ViewerNode } from "./viewer-plan.js";
 import type { useDiagramViewport } from "./use-diagram-viewport.js";
 type Positions = ReturnType<typeof layout>;
 type Viewport = ReturnType<typeof useDiagramViewport>;
@@ -15,6 +15,6 @@ export declare function DiagramMinimap({ positions, scroller, viewport, zoom, se
     zoom: number;
     selected: number;
     matched: ReadonlySet<number>;
-    ratio: (node: PlanNode) => number | null;
+    ratio: (node: ViewerNode) => number | null;
 }): import("react").JSX.Element;
 export {};

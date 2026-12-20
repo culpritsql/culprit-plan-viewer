@@ -1,19 +1,19 @@
 import { type ReactNode } from "react";
 import { costBasis as basis, type PlanQueryIdentity } from "./plan.js";
 import type { PlanViewerTheme } from "./PlanViewer.js";
-import type { Plan, PlanNode } from "./types.js";
+import type { ViewerNode, ViewerPlan } from "./viewer-plan.js";
 export declare function compactOp(op: string): string;
 export type Mark = "changed" | "added" | "removed";
 export type DiagramLens = "time" | "cost" | "rows" | "reads";
 export declare const costBasis: typeof basis;
 export declare function CostStrip({ plan, query, focus, onPick }: {
-    plan: Plan;
+    plan: ViewerPlan;
     query?: PlanQueryIdentity | null;
     focus?: number | null;
     onPick: (id: number) => void;
 }): import("react").JSX.Element;
 export declare function PlanDiagram(props: {
-    plan: Plan;
+    plan: ViewerPlan;
     query?: PlanQueryIdentity | null;
     focus?: number | null;
     marks?: Map<number, Mark>;
@@ -36,7 +36,7 @@ export declare function PlanDiagram(props: {
     defaultLens?: DiagramLens;
     height?: number | string;
     kindLabel?: string;
-    overlay?: (node: PlanNode, box: {
+    overlay?: (node: ViewerNode, box: {
         x: number;
         y: number;
         w: number;

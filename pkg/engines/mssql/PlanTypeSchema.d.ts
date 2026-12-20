@@ -1,5 +1,5 @@
-import type { Plan } from "../../types.js";
+import type { ViewerPlan } from "../../viewer-plan.js";
 /** The backend owns association and wording; these are separately timed current catalog fields. */
 export declare function PlanTypeSchema({ plan }: {
-    plan: Plan;
+    plan: ViewerPlan;
 }): import("react").JSX.Element | null;

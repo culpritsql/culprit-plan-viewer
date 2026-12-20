@@ -43,9 +43,8 @@ export function LookToggle({ look, onChange, hasRaw = true, }) {
  * right), the insights as a strip that opens into their fixes, then the plan in the chosen view. Picking an insight
  * selects its operator in whichever view is showing, and back.
  */
-export function PlanSurface({ plan: inputPlan, query, focus, look, onLookChange, badge, actions, kindLabel, }) {
+export function PlanSurface({ plan, query, focus, look, onLookChange, badge, actions, kindLabel, }) {
     const { t } = useViewer();
-    const plan = inputPlan;
     const [selected, setSelected] = useState(null);
     // The plan's caveats belong to its kind: an ⓘ beside the label rather than a paragraph above the plan.
     const note = plan.insights?.note

@@ -1,6 +1,7 @@
 import { type PlanQueryIdentity } from "./plan.js";
 import { type Mark } from "./PlanDiagram.js";
-import type { Plan, PlanDiff } from "./types.js";
+import type { PlanDiff } from "./types.js";
+import type { ViewerPlan } from "./viewer-plan.js";
 export type PlanDiffLook = "diagram" | "tree";
 declare function annotations(): {
     marks: Map<number, Mark>;
@@ -27,7 +28,7 @@ type ViewControls = {
 };
 type Side = {
     name: string;
-    plan: Plan;
+    plan: ViewerPlan;
     query?: PlanQueryIdentity | null;
     annotations: ReturnType<typeof annotations>;
     selected: number | null;
