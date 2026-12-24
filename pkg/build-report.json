@@ -7,9 +7,9 @@
   },
   "embedded_catalog": {
     "language": "en",
-    "message_count": 486,
-    "source_en_sha256": "5d355b43a8fe82d0ac7b21218bd04554ae23a5707ae57f0270893cf7d883f26b",
-    "engines_sha256": "020b9eee25f2be299e539f43b03a75c3a5b819871ef0e665387edb8f042e2c42"
+    "message_count": 485,
+    "source_en_sha256": "ea4e7465873bf58ec8087bc87685b06b636e54c860f41cf0313fe0ddaf6b6273",
+    "engines_sha256": "4f04da54a74095fc5a80811fe545b8143211d5ea0e704ae989ff365b46b9b80f"
   },
   "models": [
     {
@@ -19,8 +19,8 @@
     },
     {
       "name": "ActivityClient",
-      "source_sha256": "10f39fa8fbca174637dfb60ae9a2053803ea8f67399eb783d275875a9eb3d139",
-      "package_sha256": "10f39fa8fbca174637dfb60ae9a2053803ea8f67399eb783d275875a9eb3d139"
+      "source_sha256": "997d1bc8c028f93c12373739500fc30dff8f12eff155bad3e5f7abbeaab262b4",
+      "package_sha256": "0f423711084ee4d7364019530109c37b28f44372c4b757e4c8c53ee4f37f3b82"
     },
     {
       "name": "ActualSummary",
@@ -31,6 +31,11 @@
       "name": "AnyNativePlan",
       "source_sha256": "3190200b09c951c84db15d9f22a8df55a43a9249cbfd82eee8d4f13c0b07a104",
       "package_sha256": "37713660b8404b8ffbb6f7b08d727312295721c1f54526f57d7818cc073e7062"
+    },
+    {
+      "name": "Capability",
+      "source_sha256": "7af54f3487f48e980bf4a8a104d3572adad892abad1829ed37bacd4a617ae690",
+      "package_sha256": "7af54f3487f48e980bf4a8a104d3572adad892abad1829ed37bacd4a617ae690"
     },
     {
       "name": "ChangeKind",
@@ -66,6 +71,11 @@
       "name": "ClickHouseRequestIdentity",
       "source_sha256": "46eab8015b97279a6361794c2a709d4981d21965bfb579bee54d8c2cce8cc800",
       "package_sha256": "46eab8015b97279a6361794c2a709d4981d21965bfb579bee54d8c2cce8cc800"
+    },
+    {
+      "name": "ClientName",
+      "source_sha256": "478d3de7611309537d70949dbf4886d3eacb876a0e53f89b0f6a6c4b74469308",
+      "package_sha256": "478d3de7611309537d70949dbf4886d3eacb876a0e53f89b0f6a6c4b74469308"
     },
     {
       "name": "CompilationMemory",
@@ -139,8 +149,8 @@
     },
     {
       "name": "DeadlockProcess",
-      "source_sha256": "8a42e1d16aa7eeceea0f17f76ee2950490bdb2cd72fd5718405a8a67e1befbe9",
-      "package_sha256": "8a42e1d16aa7eeceea0f17f76ee2950490bdb2cd72fd5718405a8a67e1befbe9"
+      "source_sha256": "3f4d422932c5365d8088cd6db6ee805e0dba05b8fa594ea49db89de24a93bc71",
+      "package_sha256": "2c5167fe3bd7cb0cde0b0e749b3de96c567e3c76df0c69b2e8a713da1280308b"
     },
     {
       "name": "DeadlockResource",
@@ -179,13 +189,13 @@
     },
     {
       "name": "EngineFacts",
-      "source_sha256": "807aaddf0872387d148d3521f0b54896d7cde38378a297474b235a05794637df",
-      "package_sha256": "c2e18bb1cc96280cb7d180569deb740a82b21793830f6723ef926e2e774468bc"
+      "source_sha256": "bd0f473ae659f575b82db9629c0ce2f3e061ed791f61d40b263c560e480342e8",
+      "package_sha256": "641d1e9f228ed3292c118ca9aa4319edce77b78259874276fbc19d4bb40ebc58"
     },
     {
       "name": "EvidencePresentation",
-      "source_sha256": "e6c4b8ae3774f50077e627c7926f932bb0b5cfa827daea4e410a64f04d287a58",
-      "package_sha256": "4e94b6810477063cef49a3be1965b5a117a05182f739aa676b92b193ebffdd4d"
+      "source_sha256": "43a356006e5d54e48f2988b00c2f897f0cf6bd0fe503c13c8775f1f7699f6277",
+      "package_sha256": "d22063d9c11bb3c3f68039e06f4ecc014748f826e279b1b4b4337b6f975de66a"
     },
     {
       "name": "ExecutionProtection",
@@ -244,8 +254,8 @@
     },
     {
       "name": "MessageValue",
-      "source_sha256": "d560b2d486df98f19d090d65def086260331da051d755a9ab71130fe0c9c2689",
-      "package_sha256": "b4847f8e62fa7184ec78a9a97f1ee8606c276df3e7e82389434cdb0f861c8a40"
+      "source_sha256": "5f0081b558b1a68e7adee0436371b6286fe8694c1d528acffe2fc8bc41ba1aeb",
+      "package_sha256": "4d4fe01003ca6cc58162e4482188d30dfffaa82dd86e2f4774b4b2b2944d8585"
     },
     {
       "name": "Metric",
@@ -338,6 +348,11 @@
       "package_sha256": "72166296da2e6adb9891684a193395ddac7bc4196f746e77783e140b554ecad8"
     },
     {
+      "name": "NativeQueryCosts",
+      "source_sha256": "216d26fc4b4550cd41e9c8810538d73e406d2d823b5eaa7d4519f2ca54c51af6",
+      "package_sha256": "4b23a2ea329f46b9a36d83d7dcd129239bf892c61ed20c6509a998c9281e365b"
+    },
+    {
       "name": "NativeQueryIdentity",
       "source_sha256": "ea42cf72eb72f95fd93199fc1d0b15afff1c65dd68482ebf768de6ef289b3d24",
       "package_sha256": "ea42cf72eb72f95fd93199fc1d0b15afff1c65dd68482ebf768de6ef289b3d24"
@@ -394,8 +409,8 @@
     },
     {
       "name": "PlanAutomaticIndex",
-      "source_sha256": "07c18dfcf85c96dd84812e652043e6d243165f227d826816a0dabb4532a62cd5",
-      "package_sha256": "07c18dfcf85c96dd84812e652043e6d243165f227d826816a0dabb4532a62cd5"
+      "source_sha256": "65c55c4623a549817edac62f866ba5e1b4ff225d06f7432a48597c64c09213aa",
+      "package_sha256": "65c55c4623a549817edac62f866ba5e1b4ff225d06f7432a48597c64c09213aa"
     },
     {
       "name": "PlanBitmapOperation",
@@ -429,8 +444,18 @@
     },
     {
       "name": "PlanDiff",
-      "source_sha256": "170630c85fa1134de717ce5da0656f66fcf9dc315efc1910beb8e17712e41c2c",
-      "package_sha256": "6b26c3e66b4cca52945c3fe2209a8f3a9c9537097ca4b8c4a7dc7c38641bcd61"
+      "source_sha256": "44450943ed3aacb5eb89fe6d1584fcba84be4ff98ab9cbe22e0327feea62e048",
+      "package_sha256": "41f97cbb0c000e0d0f6e4c5f613d688116b84c090a3e9ed0864d28c82296e40e"
+    },
+    {
+      "name": "PlanDiffOutcome",
+      "source_sha256": "aa99e202d36253158906a6d331adf384e13ff5e3ebec02b253e9e9edb900c547",
+      "package_sha256": "aa99e202d36253158906a6d331adf384e13ff5e3ebec02b253e9e9edb900c547"
+    },
+    {
+      "name": "PlanDiffVerdict",
+      "source_sha256": "0207ff12eb7a728101b99742b2d9c546f7482ab0edc5dd201ae8704670b67bac",
+      "package_sha256": "c056eb75942f69e28b4db014519b7dc403dbb499d1c088b9c0548e275d0ed66e"
     },
     {
       "name": "PlanExecutionMode",
@@ -669,8 +694,8 @@
     },
     {
       "name": "QueryCosts",
-      "source_sha256": "8122d4a77b29101b5d3b84af8761c8270e143823b0a82dc60379199fde137b16",
-      "package_sha256": "496b7de97ce0fcb6d7734644a1930c26fa3eb9732af43422245b94f1f73a98cf"
+      "source_sha256": "95839c2ac2959949b06d364ca54520ca54f2881c8da839f487347c49aae444dd",
+      "package_sha256": "198b68eb7a9c1a725b3bbd70dac04afa01045a6379ebeb586840cf4e48caac99"
     },
     {
       "name": "QueryStat",
@@ -679,8 +704,8 @@
     },
     {
       "name": "QueryTrend",
-      "source_sha256": "3da35da1758e56150f45ed691cfd7a6fe89bf4c7e42305de6aef156f3ed62c5a",
-      "package_sha256": "3da35da1758e56150f45ed691cfd7a6fe89bf4c7e42305de6aef156f3ed62c5a"
+      "source_sha256": "229f7be0ab8934e2e2164f51bfbeea2164d166969c17af29ff879adabf7d4937",
+      "package_sha256": "229f7be0ab8934e2e2164f51bfbeea2164d166969c17af29ff879adabf7d4937"
     },
     {
       "name": "QueryVariantFamily",
@@ -824,8 +849,8 @@
     },
     {
       "name": "UtcInstant",
-      "source_sha256": "13d1eab48d29208af3252063a1cc787e8138594254ba499e31154d3ff89b283a",
-      "package_sha256": "13d1eab48d29208af3252063a1cc787e8138594254ba499e31154d3ff89b283a"
+      "source_sha256": "4db795e91b9662c5a7ce11e47071b1589e65ad3f8b77444da6d305ad2b5b7109",
+      "package_sha256": "4db795e91b9662c5a7ce11e47071b1589e65ad3f8b77444da6d305ad2b5b7109"
     },
     {
       "name": "WaitClass",
@@ -874,10 +899,10 @@
   },
   "artifacts": {
     "ActualSummary.js": {
-      "bytes": 7168,
-      "gzip_bytes": 2062,
-      "brotli_bytes": 1815,
-      "sha256": "4132b862a4d61d022f5dd24e725508ce7ff108ce58a58082d9ce3e940a6dbc39"
+      "bytes": 6929,
+      "gzip_bytes": 2003,
+      "brotli_bytes": 1753,
+      "sha256": "5529acce56719d5c3152240d146e13c2b95f62f19a31c70327dbe49030acad25"
     },
     "DeadlockGraph.js": {
       "bytes": 9722,
@@ -910,10 +935,10 @@
       "sha256": "d59573a83c386f1e15f5db9898def9c2cce66ccd06321ae629616e4bbafcd9c3"
     },
     "NodeRuntimeDetails.js": {
-      "bytes": 6242,
-      "gzip_bytes": 1753,
-      "brotli_bytes": 1509,
-      "sha256": "1b5efbf0b503d2050e253689d0e5e15dede7474549e3dca2adb28720cddf75b8"
+      "bytes": 6187,
+      "gzip_bytes": 1736,
+      "brotli_bytes": 1490,
+      "sha256": "e756e7e8ea5827a5e6151a598e0bc37a203e29e621a8185bfccfd2bf400c89bb"
     },
     "OpIcon.js": {
       "bytes": 2006,
@@ -952,10 +977,10 @@
       "sha256": "6b53e425aaca99f4c9432f14cba89ad753c4618f52327263ae37da8f5a7f17b9"
     },
     "PlanDiffVerdict.js": {
-      "bytes": 2898,
-      "gzip_bytes": 905,
-      "brotli_bytes": 804,
-      "sha256": "cdd00c8bb89e82cf8d593870d5266890297cea7cb3cb725f143718c9d3545939"
+      "bytes": 2690,
+      "gzip_bytes": 870,
+      "brotli_bytes": 765,
+      "sha256": "437976275bc4cc93c68ef139b33e07b7c8fe09b054cd973d51fba9273e5a0c54"
     },
     "PlanDiffViewer.js": {
       "bytes": 4485,
@@ -964,10 +989,10 @@
       "sha256": "ba8ee4d9bca4a765e1b8ff415e574ed1f01f91a167e3a1dd6ec719b076c9f77e"
     },
     "PlanHead.js": {
-      "bytes": 3071,
-      "gzip_bytes": 1208,
-      "brotli_bytes": 1010,
-      "sha256": "7fbaf860651e30d5c34d472ced3e4f16444cdcde6199518b6cff40d5041bca40"
+      "bytes": 3082,
+      "gzip_bytes": 1218,
+      "brotli_bytes": 1034,
+      "sha256": "816ac804ea816dd738a8156e5e3ce3ab0ba0d4e338c3cf8075a7f6c261f77244"
     },
     "PlanInsights.js": {
       "bytes": 9407,
@@ -976,10 +1001,10 @@
       "sha256": "de46a12e1011a4a8931198e9dc5fdaf00ec769e3ca2da17253327a3f17aa79e5"
     },
     "PlanObjects.js": {
-      "bytes": 9640,
-      "gzip_bytes": 2349,
-      "brotli_bytes": 2092,
-      "sha256": "7545108a79552d0e36c684df1e63174a99ef59cff1fb8fd0a7456a5dcf00691f"
+      "bytes": 9548,
+      "gzip_bytes": 2320,
+      "brotli_bytes": 2069,
+      "sha256": "99addc8cf29e72ab98b8e32ac296f9b33cf0d515aa870d0d28236014f2ff5e6b"
     },
     "PlanOperations.js": {
       "bytes": 10498,
@@ -1000,10 +1025,10 @@
       "sha256": "62c614c046fbf1b7cf970f62e1a27133fb8e6869357c3d4807f43469509c3aca"
     },
     "PlanSurface.js": {
-      "bytes": 6980,
-      "gzip_bytes": 1986,
-      "brotli_bytes": 1728,
-      "sha256": "adcba8a438a4ff50c3ab13b7a98a5707b00b046753771629fa0892a3e867aa3e"
+      "bytes": 6991,
+      "gzip_bytes": 1979,
+      "brotli_bytes": 1731,
+      "sha256": "23414e5ee108947b17f5c73429f844abf1a4034c555ccee163ecc3b8c8c9d5ca"
     },
     "PlanView.js": {
       "bytes": 9965,
@@ -1030,10 +1055,10 @@
       "sha256": "d9de4b4a9dd29669d98212ff91846f1ec672a3e71302aed1acd69f869305ffbe"
     },
     "defaults.js": {
-      "bytes": 42830,
-      "gzip_bytes": 9634,
-      "brotli_bytes": 8209,
-      "sha256": "3fa770dfed6d6d6c948728bf666f33bbd3b33c4f0adc5b2a9f02c39a1af3a904"
+      "bytes": 42735,
+      "gzip_bytes": 9598,
+      "brotli_bytes": 8204,
+      "sha256": "3b461a6d0ee140910023f119e194f623b6d0c1d8f3991a54d59f715bfe551e27"
     },
     "diagram-layout.js": {
       "bytes": 3416,
@@ -1054,10 +1079,10 @@
       "sha256": "af0c2102529a45bc09033cf911b81ea5d3137696cec4e0371be6b34ea46e5658"
     },
     "engines/mssql/ExtendedEventsViewer.js": {
-      "bytes": 14830,
-      "gzip_bytes": 3326,
-      "brotli_bytes": 2942,
-      "sha256": "11564b97aae73bf3e7cbf9cac933dbfd567f01a8070518030faf836007d2da97"
+      "bytes": 14789,
+      "gzip_bytes": 3308,
+      "brotli_bytes": 2926,
+      "sha256": "41e5929aaaa799402196215a5643651ff9f0c8f96b8e6825cb32c3117dba6881"
     },
     "engines/mssql/PageServerIoDetails.js": {
       "bytes": 1172,
@@ -1162,10 +1187,10 @@
       "sha256": "1c5f470b62bf47a3832b991526e11366e0d9398e73b98fed8d97227119967d7a"
     },
     "styles.css": {
-      "bytes": 77682,
-      "gzip_bytes": 12366,
-      "brotli_bytes": 10722,
-      "sha256": "f1420877aec20ba39eb0f23309d8e10bf514b88f7b8ebc8bc28c9b4e3b44bd4b"
+      "bytes": 81564,
+      "gzip_bytes": 13705,
+      "brotli_bytes": 11727,
+      "sha256": "4dbf74452d9aef64e2ee37571c203077bfd7ce69d7d37ef4033544714587ee26"
     },
     "types.js": {
       "bytes": 11,

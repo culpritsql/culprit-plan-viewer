@@ -33,7 +33,7 @@ const LOOKS = [
 export function LookToggle({ look, onChange, hasRaw = true, }) {
     const { t } = useViewer();
     const visibleLooks = hasRaw ? LOOKS : LOOKS.filter((item) => item.look !== "raw");
-    return (_jsx("span", { className: "seg look-toggle", role: "tablist", "aria-label": t("ui.plan_surface.label"), onKeyDown: tabListKeys, children: visibleLooks.map((l) => {
+    return (_jsx("span", { className: "culprit-pv seg look-toggle", role: "tablist", "aria-label": t("ui.plan_surface.label"), onKeyDown: tabListKeys, children: visibleLooks.map((l) => {
             const Icon = l.icon;
             return (_jsxs("button", { type: "button", role: "tab", "aria-selected": look === l.look, tabIndex: look === l.look ? 0 : -1, className: look === l.look ? "on" : "", title: t(l.hint), onClick: () => onChange(l.look), children: [_jsx(Icon, { size: 12 }), t(l.label)] }, l.look));
         }) }));

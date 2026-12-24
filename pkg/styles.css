@@ -1,6 +1,5 @@
-/* ═══════════ @culpritsql/plan-viewer scoped stylesheet ═══════════
- * Strictly scoped to `.culprit-pv` so importing `@culpritsql/plan-viewer/styles.css`
- * never mutates host `html`, `body`, scrollbars, or global element styles. */
+/* The look a standalone viewer brings with it: colours, type scale, radii and the resets its markup relies on.
+ * A host with a design system of its own, like Culprit's app, leaves this file out and supplies the same tokens. */
 
 :where(.culprit-pv:not(.culprit-pv *)) {
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, sans-serif;
@@ -21,8 +20,6 @@
   --fs-hero: 34px;
 
   /* Radii & spacing */
-  --radius: 8px;
-  --radius-sm: 5px;
   --r-xs: 4px;
   --r-sm: 6px;
   --r-md: 8px;
@@ -326,20 +323,398 @@
   color: inherit;
 }
 
-:where(.culprit-pv) :where(code, pre, .sql, .selectable) {
-  user-select: text;
-  -webkit-user-select: text;
-}
-
-:where(.culprit-pv) :where(button, [role="tab"], [role="option"], [role="button"], a, input, select, textarea, summary, .plan-card):focus-visible {
+:where(.culprit-pv) :where(button, [role="tab"], [role="option"], [role="button"], a, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--r-sm);
 }
 
 :where(.culprit-pv) :where(input, select, textarea):focus-visible {
   outline-offset: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.culprit-pv),
+  :where(.culprit-pv) *,
+  :where(.culprit-pv) *::before,
+  :where(.culprit-pv) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.culprit-pv {
+/* Controls and text styles the viewer's markup shares with its host: buttons, tags, search, SQL. They know nothing
+ * about plans. Culprit's app imports this file as it is; the published stylesheet nests it under .culprit-pv, so
+ * another host's own buttons keep their look. Colours and sizes come from the host's tokens or from theme.css. */
+
+/* ───────── buttons and links ───────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--raised);
+  font-weight: 500;
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+}
+
+.btn:not(:disabled):hover {
+  background: var(--sunken);
+}
+
+/* Disabled looks disabled under the pointer too: no hover rule here applies to it. */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  background: var(--text);
+  color: var(--text-inverse);
+  border-color: var(--text);
+}
+
+.btn.primary:not(:disabled):hover {
+  background: var(--text);
+  opacity: 0.88;
+}
+
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.btn.ghost:not(:disabled):hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.btn.small {
+  height: 22px;
+  padding: 0 8px;
+  font-size: var(--fs-meta);
+}
+
+.btn.icon {
+  width: 26px;
+  padding: 0;
+  justify-content: center;
+}
+
+.link {
+  color: var(--link);
+  font-weight: 500;
+  padding: 0 2px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ───────── tags, chips and status ───────── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: var(--r-xs);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  background: var(--sunken);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.tag.high {
+  background: var(--high-bg);
+  color: var(--high-text);
+}
+
+.tag.medium {
+  background: var(--medium-bg);
+  color: var(--medium-text);
+}
+
+.tag.low {
+  background: var(--low-bg);
+  color: var(--low-text);
+}
+
+.tag.good {
+  background: var(--good-bg);
+  color: var(--good-text);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-ui-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* One of two sides: A or B. */
+.side-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-sm);
+  background: var(--text);
+  color: var(--text-inverse);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  flex: none;
+}
+
+.sig-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--text-3);
+}
+
+/* ───────── text ───────── */
+
+.muted {
+  color: var(--text-3);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+}
+
+/* Technical text can be selected, and keeps its own direction inside a right-to-left page. */
+.selectable,
+code,
+pre,
+.sql {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+code,
+.mono,
+.sql {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.inline-code {
+  font: 0.92em/1 var(--mono);
+  background: var(--sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xs);
+  padding: 1px 4px;
+  word-break: break-word;
+  color: var(--text);
+}
+
+/* Inline SQL follows prose across lines without repeated padding widening a line. */
+p code,
+li code {
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  overflow-wrap: anywhere;
+}
+
+.sql {
+  font: var(--fs-meta)/1.55 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+.sql .k {
+  color: var(--code-keyword);
+  font-weight: 500;
+}
+
+.sql .s {
+  color: var(--code-string);
+}
+
+.sql .n {
+  color: var(--code-number);
+}
+
+.sql .c {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.sql .p {
+  color: var(--code-param);
+}
+
+/* A statement's first lines, fading out until a click opens the rest. */
+.plans-sql {
+  max-height: 64px;
+  overflow: hidden;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: var(--code-bg);
+  font-size: var(--fs-meta);
+  cursor: pointer;
+  mask-image: linear-gradient(180deg, #000 60%, transparent);
+}
+
+.plans-sql.open {
+  max-height: none;
+  mask-image: none;
+}
+
+/* ───────── boxes ───────── */
+
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--sunken);
+  color: var(--text-2);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-3);
+  text-align: center;
+  padding: 40px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+  color: var(--text-3);
+  min-width: 180px;
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  font-size: var(--fs-ui);
+  color: var(--text);
+}
+
+/* Segments keep their labels whole and wrap onto a second row where the line is too short for them. */
+.seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--r-sm);
+  background: var(--sunken);
+}
+
+.seg button {
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.seg button.on {
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Measured figures as rows: a status dot, a label and its value. */
+.beyond-rows {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.beyond-row {
+  display: grid;
+  grid-template-columns: 7px 140px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px 14px 8px 12px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+}
+
+.beyond-row:first-child {
+  border-top: 0;
+}
+
+.beyond-label {
+  color: var(--text-2);
+}
+
+.beyond-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.beyond-foot {
+  margin: 8px 0 0;
+  font-size: var(--fs-ui-sm);
+  color: var(--text-3);
+}
+
+.beyond-foot + .beyond-rows {
+  margin-top: 8px;
+}
+}
+
+/* The plan viewer's own styles. Culprit's app and the published package both use this file, so a rule here is never
+ * repeated in the app. Everything stays inside .culprit-pv, and colours, sizes and radii come from tokens: the
+ * host's in the app, theme.css on its own. Buttons, tags and SQL are in controls.css. */
 
 .culprit-pv .spacer {
   flex: 1;
@@ -377,7 +752,7 @@
   gap: 10px;
   padding: 8px 12px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   background: var(--surface);
 }
 
@@ -398,278 +773,9 @@
   white-space: nowrap;
 }
 
-.culprit-pv .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: var(--raised);
-  font-weight: 500;
-  font-size: var(--fs-ui);
-  white-space: nowrap;
-}
-
-.culprit-pv .btn:hover:not(:disabled) {
-  background: var(--sunken);
-}
-
-.culprit-pv .btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.culprit-pv .btn.primary {
-  background: var(--text);
-  color: var(--text-inverse);
-  border-color: var(--text);
-}
-
-.culprit-pv .btn.primary:hover:not(:disabled) {
-  opacity: 0.88;
-}
-
-.culprit-pv .btn.ghost {
-  border-color: transparent;
-  background: transparent;
-  color: var(--text-2);
-}
-
-.culprit-pv .btn.ghost:hover:not(:disabled) {
-  background: var(--hover);
-  color: var(--text);
-}
-
-.culprit-pv .btn.icon {
-  width: 26px;
-  padding: 0;
-  justify-content: center;
-}
-
-.culprit-pv .btn.small {
-  height: 22px;
-  padding: 0 8px;
-  font-size: var(--fs-meta);
-}
-
-.culprit-pv .link {
-  color: var(--link);
-  font-weight: 500;
-  padding: 0 2px;
-}
-
-.culprit-pv .link:hover {
-  text-decoration: underline;
-}
-
-.culprit-pv .tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 19px;
-  padding: 0 6px;
-  border-radius: 4px;
-  font-size: var(--fs-micro);
-  font-weight: 600;
-  background: var(--sunken);
-  color: var(--text-2);
-  white-space: nowrap;
-}
-
-.culprit-pv .tag.high {
-  background: var(--high-bg);
-  color: var(--high-text);
-}
-
-.culprit-pv .tag.medium {
-  background: var(--medium-bg);
-  color: var(--medium-text);
-}
-
-.culprit-pv .tag.low {
-  background: var(--low-bg);
-  color: var(--low-text);
-}
-
-.culprit-pv .tag.good {
-  background: var(--good-bg);
-  color: var(--good-text);
-}
-
-.culprit-pv .pill {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 8px;
-  border-radius: 10px;
-  font-size: var(--fs-ui-sm);
-  font-weight: 600;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
 .culprit-pv .pill.victim {
   background: var(--high-bg);
   color: var(--high-text);
-}
-
-.culprit-pv .eyebrow {
-  font-size: var(--fs-micro);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
-.culprit-pv .muted {
-  color: var(--text-3);
-}
-
-.culprit-pv .mono {
-  font-family: var(--mono);
-  font-size: var(--fs-meta);
-}
-
-.culprit-pv .num {
-  font-variant-numeric: tabular-nums;
-}
-
-.culprit-pv .inline-code {
-  font: 0.92em/1 var(--mono);
-  background: var(--sunken);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1px 4px;
-  word-break: break-word;
-  color: var(--text);
-}
-
-.culprit-pv :where(p code, li code) {
-  -webkit-box-decoration-break: slice;
-  box-decoration-break: slice;
-  overflow-wrap: anywhere;
-}
-
-.culprit-pv .notice {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  background: var(--sunken);
-  color: var(--text-2);
-  font-size: var(--fs-ui);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.culprit-pv .search {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 26px;
-  padding: 0 8px;
-  border-radius: 6px;
-  background: var(--sunken);
-  color: var(--text-3);
-  min-width: 180px;
-}
-
-.culprit-pv .search input {
-  border: 0;
-  outline: 0;
-  background: transparent;
-  width: 100%;
-  font-size: var(--fs-ui);
-  color: var(--text);
-}
-
-.culprit-pv .seg {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  max-width: 100%;
-  padding: 2px;
-  border-radius: 7px;
-  background: var(--sunken);
-}
-
-.culprit-pv .seg button {
-  height: 22px;
-  padding: 0 9px;
-  border-radius: 5px;
-  font-size: var(--fs-meta);
-  font-weight: 500;
-  color: var(--text-2);
-}
-
-.culprit-pv .seg button.on {
-  background: var(--raised);
-  color: var(--text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-
-.culprit-pv .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--text-3);
-  text-align: center;
-  padding: 32px;
-}
-
-/* ───────── SQL ───────── */
-
-.culprit-pv .sql {
-  font: var(--fs-meta)/1.55 var(--mono);
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 0;
-}
-
-.culprit-pv .sql .k {
-  color: var(--code-keyword);
-  font-weight: 500;
-}
-
-.culprit-pv .sql .s {
-  color: var(--code-string);
-}
-
-.culprit-pv .sql .n {
-  color: var(--code-number);
-}
-
-.culprit-pv .sql .c {
-  color: var(--code-comment);
-  font-style: italic;
-}
-
-.culprit-pv .sql .p {
-  color: var(--code-param);
-}
-
-.culprit-pv .plans-sql {
-  max-height: 64px;
-  overflow: hidden;
-  padding: 8px 12px;
-  border-radius: var(--radius);
-  background: var(--code-bg);
-  font-size: var(--fs-meta);
-  cursor: pointer;
-  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
-  mask-image: linear-gradient(180deg, #000 60%, transparent);
-}
-
-.culprit-pv .plans-sql.open {
-  max-height: none;
-  -webkit-mask-image: none;
-  mask-image: none;
 }
 
 /* ───────── plan surface & insights ───────── */
@@ -684,7 +790,7 @@
 .culprit-pv.insights,
 .culprit-pv .insights {
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   background: var(--surface);
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -771,9 +877,13 @@
   background: var(--hover);
 }
 
+.culprit-pv .ins-row:focus-visible {
+  outline-offset: -2px;
+}
+
 .culprit-pv .ins-sev {
   align-self: stretch;
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 var(--r-xs) var(--r-xs) 0;
   background: var(--low);
 }
 
@@ -790,7 +900,7 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--sunken);
   color: var(--text-2);
 }
@@ -825,7 +935,7 @@
 .culprit-pv .ins-bar {
   width: 44px;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--sunken);
   overflow: hidden;
 }
@@ -833,7 +943,7 @@
 .culprit-pv .ins-bar > span {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--heat-3);
 }
 
@@ -905,7 +1015,7 @@
   position: relative;
   margin-top: 8px;
   padding: 10px 12px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--code-bg);
   font-size: var(--fs-meta);
   overflow-x: auto;
@@ -949,6 +1059,15 @@
   font-size: var(--fs-body);
 }
 
+/* A viewer can be narrower than its own switches, so they wrap. */
+.culprit-pv.seg,
+.culprit-pv .seg {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  max-width: 100%;
+}
+
+.culprit-pv.look-toggle button,
 .culprit-pv .look-toggle button {
   display: inline-flex;
   align-items: center;
@@ -963,80 +1082,69 @@
   font-weight: 600;
 }
 
-.culprit-pv .beyond-rows {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.culprit-pv .beyond-row {
-  display: grid;
-  grid-template-columns: 7px 140px minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  padding: 8px 14px 8px 12px;
-  border-top: 1px solid var(--border);
-  font-size: var(--fs-ui);
-}
-
-.culprit-pv .beyond-row:first-child {
-  border-top: 0;
-}
-
-.culprit-pv .sig-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--low);
-}
-
-.culprit-pv .beyond-label {
-  color: var(--text-2);
-}
-
-.culprit-pv .beyond-value {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.culprit-pv .beyond-foot {
-  margin: 0 0 8px;
-  font-size: var(--fs-ui-sm);
-  color: var(--text-3);
-}
-
 .culprit-pv .plan-type-schema {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   background: var(--surface);
+}
+
+.culprit-pv .plan-type-schema > summary {
+  padding: 8px 12px;
 }
 
 .culprit-pv .plan-type-schema-body {
+  min-width: 0;
   padding: 0 12px 12px;
   font-size: var(--fs-meta);
+  overflow-wrap: anywhere;
+}
+
+.culprit-pv .plan-type-schema-body > p,
+.culprit-pv .plan-type-schema-body dl {
+  margin: 0 0 8px;
+}
+
+.culprit-pv .plan-type-schema-body code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.culprit-pv .plan-type-schema-type {
+  min-width: 0;
+  margin-top: 12px;
+}
+
+.culprit-pv .plan-type-schema-type h4 {
+  margin: 0 0 8px;
 }
 
 .culprit-pv .plan-type-schema-scroll {
+  max-width: 100%;
+  margin-bottom: 10px;
   overflow-x: auto;
-  margin-top: 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
 }
 
-.culprit-pv .plan-type-schema table {
+.culprit-pv .plan-type-schema-scroll table {
   width: 100%;
+  min-width: 42rem;
   border-collapse: collapse;
-  font-size: var(--fs-ui-sm);
+  font-size: var(--fs-meta);
 }
 
-.culprit-pv .plan-type-schema th,
-.culprit-pv .plan-type-schema td {
+.culprit-pv .plan-type-schema-scroll caption {
+  padding-bottom: 6px;
+  font-weight: 600;
+  text-align: start;
+}
+
+.culprit-pv .plan-type-schema-scroll th,
+.culprit-pv .plan-type-schema-scroll td {
   padding: 6px 8px;
   border-bottom: 1px solid var(--border);
   text-align: start;
+  vertical-align: top;
 }
 
 /* ───────── actual summary ───────── */
@@ -1060,7 +1168,7 @@
 .culprit-pv .as-kicker {
   font-size: var(--fs-micro);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -1188,13 +1296,48 @@
   color: var(--medium-text);
 }
 
+/* Separately recorded trigger work stays readable without competing with the operator grid. */
+.culprit-pv .actual-triggers {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+}
+
+.culprit-pv .actual-triggers h4 {
+  margin: 0 0 6px;
+}
+
+.culprit-pv .actual-triggers p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.culprit-pv .actual-triggers ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.culprit-pv .actual-triggers li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 6px 0;
+}
+
+.culprit-pv .actual-triggers li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* ───────── plan container, tree & diagram ───────── */
 
 .culprit-pv.plan,
 .culprit-pv .plan {
   container: plan-box / inline-size;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   overflow: hidden;
   background: var(--surface);
   --plan-cols: minmax(0, 1fr) 164px 86px;
@@ -1215,6 +1358,10 @@
 
 .culprit-pv .plan-head > span {
   white-space: nowrap;
+}
+
+.culprit-pv .plan-head .side-badge {
+  margin-inline-end: -2px;
 }
 
 .culprit-pv .plan-head .zoom {
@@ -1394,9 +1541,9 @@
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   font-size: var(--fs-2xs);
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   background: var(--low);
 }
@@ -1413,7 +1560,7 @@
   width: 38px;
   height: 6px;
   flex-shrink: 0;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--sunken);
   overflow: hidden;
   position: relative;
@@ -1431,7 +1578,7 @@
   gap: 3px;
   height: 17px;
   padding: 0 5px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
   font-size: var(--fs-micro);
   font-weight: 600;
   background: var(--medium-bg);
@@ -1445,7 +1592,7 @@
   align-items: center;
   height: 17px;
   padding: 0 5px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
   font-size: var(--fs-micro);
   font-weight: 600;
   background: var(--high-bg);
@@ -1530,7 +1677,7 @@
 .culprit-pv .cost-bar {
   display: flex;
   height: 10px;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   overflow: hidden;
   gap: 2px;
   margin: 7px 0 8px;
@@ -1575,7 +1722,7 @@
   inset-inline-end: 10px;
   z-index: 2;
   padding: 2px;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--raised);
   box-shadow: var(--shadow-pop);
 }
@@ -1587,6 +1734,9 @@
   background:
     radial-gradient(circle, var(--border) 1px, transparent 1px) 0 0 / 18px 18px,
     var(--surface);
+  /* The canvas is a coordinate system: a right-to-left page doesn't mirror it. */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .culprit-pv .diagram {
@@ -1654,7 +1804,7 @@
   gap: 0;
   padding: 8px 10px 9px;
   text-align: start;
-  border-radius: 9px;
+  border-radius: var(--r-md);
   border: 1px solid var(--border-strong);
   background: var(--raised);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -1672,7 +1822,7 @@
   height: 3px;
   width: var(--share, 0%);
   background: var(--heat);
-  border-radius: 0 2px 0 9px;
+  border-radius: 0 var(--r-xs) 0 0;
 }
 
 .culprit-pv .plan-card:hover {
@@ -1721,7 +1871,7 @@
   width: 20px;
   height: 20px;
   flex: none;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   background: var(--sunken);
   color: var(--text-2);
 }
@@ -1736,6 +1886,12 @@
   text-overflow: ellipsis;
 }
 
+/* A long operator name (after compactOp) steps down a size instead of losing the word that tells it apart. */
+.culprit-pv .pc-top .pc-op.long {
+  font-size: var(--fs-ui-sm);
+  letter-spacing: -0.01em;
+}
+
 .culprit-pv .pc-share {
   display: inline-flex;
   align-items: center;
@@ -1746,6 +1902,8 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The card is a fixed-height column (74px): these lines keep their full height instead of shrinking into it, which
+ * cut the descenders off "orders · pk_orders". */
 .culprit-pv .plan-card .pc-obj {
   flex: none;
   height: 17px;
@@ -1774,10 +1932,15 @@
   overflow: hidden;
 }
 
+/* A step's search condition, where a plan has no row estimates to show (SQLite): cut to the card, whole in the tooltip. */
 .culprit-pv .plan-card .pc-seek {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.culprit-pv .pc-rows .pc-mark {
+  margin-inline-start: auto;
 }
 
 .culprit-pv .pc-flag {
@@ -1789,9 +1952,9 @@
   min-width: 17px;
   height: 17px;
   padding: 0 4px;
-  border-radius: 9px;
+  border-radius: var(--r-md);
   font-size: var(--fs-micro);
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   background: var(--low);
   box-shadow: 0 0 0 2px var(--surface);
@@ -1808,9 +1971,9 @@
 
 .culprit-pv .pc-mark {
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
   font-size: var(--fs-2xs);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   margin-inline-end: 4px;
 }
 
@@ -1833,7 +1996,7 @@
   position: absolute;
   width: 160px;
   height: 30px;
-  border-radius: 15px;
+  border-radius: var(--r-lg);
   border: 1px dashed var(--border-strong);
   background: var(--surface);
   color: var(--text-3);
@@ -1880,6 +2043,11 @@
   overflow: auto;
 }
 
+.culprit-pv .ops-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
 .culprit-pv .ops-table {
   width: 100%;
   border-collapse: separate;
@@ -1915,6 +2083,7 @@
   width: 100%;
   padding: 7px 8px;
   text-align: inherit;
+  cursor: pointer;
 }
 
 .culprit-pv .ops-table th.sortable button:focus-visible {
@@ -1942,6 +2111,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.culprit-pv .ops-table tbody tr {
+  cursor: default;
+}
+
 .culprit-pv .ops-table tbody tr:hover td {
   background: var(--hover);
 }
@@ -1966,7 +2139,7 @@
   width: 20px;
   height: 20px;
   flex: none;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   background: var(--sunken);
   color: var(--text-2);
 }
@@ -1995,7 +2168,7 @@
 .culprit-pv .ops-cost-bar {
   width: 40px;
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--sunken);
   overflow: hidden;
 }
@@ -2021,9 +2194,9 @@
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: 9px;
+  border-radius: var(--r-md);
   font-size: var(--fs-micro);
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
   background: var(--low);
 }
@@ -2064,9 +2237,9 @@
   overflow-wrap: anywhere;
 }
 
-.culprit-pv.nd {
+.culprit-pv.nd:not(.culprit-pv *) {
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
 }
 
 .culprit-pv .nd-head {
@@ -2082,7 +2255,7 @@
   width: 30px;
   height: 30px;
   flex: none;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--raised);
   border: 1px solid var(--border);
   color: var(--text);
@@ -2118,7 +2291,7 @@
 
 .culprit-pv .nd-share {
   max-inline-size: 100%;
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--fs-strong);
   font-variant-numeric: tabular-nums;
 }
@@ -2132,7 +2305,7 @@
   list-style: none;
   margin: 0;
   padding: 8px 10px;
-  border-radius: 7px;
+  border-radius: var(--r-sm);
   background: var(--raised);
   border: 1px solid var(--border);
   display: flex;
@@ -2155,7 +2328,7 @@
 
 .culprit-pv .nd-card {
   padding: 9px 11px 10px;
-  border-radius: 7px;
+  border-radius: var(--r-sm);
   background: var(--raised);
   border: 1px solid var(--border);
   min-width: 0;
@@ -2211,7 +2384,7 @@
 .culprit-pv .nd-cond code {
   display: block;
   padding: 6px 8px;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   background: var(--code-bg);
   font-family: var(--mono);
   font-size: var(--fs-ui-sm);
@@ -2224,7 +2397,7 @@
   display: inline-block;
   margin-inline-start: 6px;
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
   font-size: var(--fs-micro);
   font-weight: 600;
   background: var(--medium-bg);
@@ -2244,7 +2417,7 @@
 .culprit-pv .nd-split-bar {
   display: flex;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   overflow: hidden;
   background: var(--sunken);
 }
@@ -2269,7 +2442,7 @@
   display: inline-block;
   width: 7px;
   height: 7px;
-  border-radius: 2px;
+  border-radius: var(--r-xs);
   margin-inline-end: 4px;
 }
 
@@ -2397,20 +2570,6 @@
 
 /* ───────── plan comparison (PlanDiffViewer) ───────── */
 
-.culprit-pv .side-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  background: var(--text);
-  color: var(--text-inverse);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  flex: none;
-}
-
 .culprit-pv .compare-pickers {
   display: flex;
   align-items: center;
@@ -2450,10 +2609,11 @@
   color: var(--text-2);
 }
 
+.culprit-pv.cmp-verdict,
 .culprit-pv .cmp-verdict {
   padding: 16px 18px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   background: var(--surface);
   animation: culprit-pv-cmp-in 160ms ease-out;
 }
@@ -2531,7 +2691,7 @@
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   margin-top: 14px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   overflow: hidden;
 }
 
@@ -2566,7 +2726,7 @@
 
 .culprit-pv .cmp-panel {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   background: var(--surface);
   overflow: hidden;
 }
@@ -2603,12 +2763,17 @@
 .culprit-pv .cmp-count {
   min-width: 18px;
   padding: 0 5px;
-  border-radius: 9px;
+  border-radius: var(--r-md);
   background: var(--sunken);
   color: var(--text-2);
   font-size: var(--fs-micro);
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+.culprit-pv .cmp-keys {
+  font-size: var(--fs-ui-sm);
+  padding-inline-end: 6px;
 }
 
 .culprit-pv .cmp-body {
@@ -2659,10 +2824,10 @@
 .culprit-pv .cmp-tag {
   justify-self: start;
   padding: 1px 7px;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   font-size: var(--fs-micro);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   background: var(--sunken);
   color: var(--text-2);
 }
@@ -2716,7 +2881,7 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--sunken);
   color: var(--text-2);
 }
@@ -2724,7 +2889,7 @@
 .culprit-pv .cmp-scenario-kind {
   font-size: var(--fs-micro);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -2784,7 +2949,7 @@
 
 .culprit-pv .cmp-prop-sign {
   color: var(--changed);
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -2796,7 +2961,7 @@
   padding: 8px 16px 4px;
   font-size: var(--fs-micro);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -2839,7 +3004,7 @@
   display: inline-block;
   width: 18px;
   height: 12px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
   border: 1px solid var(--border-strong);
 }
 
@@ -2849,7 +3014,7 @@
 
 .culprit-pv .compare-sides {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 12px;
   align-items: start;
 }
@@ -2913,7 +3078,7 @@
   min-width: 0;
   padding: var(--pv-pad, 18px 22px 26px);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   background: var(--bg);
 }
 
@@ -2936,12 +3101,13 @@
   font-size: var(--fs-meta);
 }
 
+.culprit-pv.dl-pattern,
 .culprit-pv .dl-pattern {
   display: inline-flex;
   align-items: center;
   height: 19px;
   padding: 0 8px;
-  border-radius: 10px;
+  border-radius: var(--r-md);
   background: var(--low-bg);
   font-size: var(--fs-micro);
   font-weight: 600;
@@ -2963,7 +3129,7 @@
   margin: 0;
   padding: 12px 14px 8px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   overflow-x: auto;
   background-color: var(--sunken);
   background-image: radial-gradient(color-mix(in srgb, var(--text-3) 22%, transparent) 1px, transparent 1px);
@@ -3006,6 +3172,7 @@
   fill: var(--focus);
 }
 
+/* A halo in the graph's background colour works as the label's pill: lines behind it stop short of the text. */
 .culprit-pv .dl-edge-label {
   font-size: var(--fs-micro);
   font-weight: 600;
@@ -3121,7 +3288,7 @@
   margin: 22px 0 8px;
   font-size: var(--fs-micro);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -3138,7 +3305,7 @@
   margin-bottom: 8px;
   padding: 11px 14px 11px 44px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--surface);
 }
 
@@ -3181,7 +3348,7 @@
 .culprit-pv .dl-fix-sql .sql {
   margin: 0;
   padding: 9px 76px 9px 12px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--code-bg);
   font-size: var(--fs-meta);
   white-space: pre-wrap;
@@ -3203,7 +3370,7 @@
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--surface);
 }
 
@@ -3228,7 +3395,7 @@
   max-height: 180px;
   margin: 0;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
   background: var(--code-bg);
   font-size: var(--fs-meta);
   overflow: auto;
@@ -3279,7 +3446,7 @@
   place-items: center;
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
   color: var(--text-3);
 }
 
@@ -3306,7 +3473,7 @@
   bottom: 10px;
   z-index: 2;
   padding: 5px;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   border: 1px solid var(--border-strong);
   background: color-mix(in srgb, var(--raised) 90%, transparent);
   backdrop-filter: blur(4px);
@@ -3352,7 +3519,7 @@
 
 .culprit-pv .nd-worker-bar {
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--sunken);
   overflow: hidden;
 }
@@ -3360,7 +3527,7 @@
 .culprit-pv .nd-worker-bar > span {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--focus);
 }
 
@@ -3379,7 +3546,7 @@
 
 .culprit-pv .po-step-pill {
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--r-xs);
   border: 1px solid var(--border);
   background: var(--sunken);
   font-size: var(--fs-micro);
@@ -3425,7 +3592,7 @@
   gap: 10px;
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   background: var(--surface);
 }
 
@@ -3459,7 +3626,7 @@
 .culprit-pv .xe-title {
   margin: 0;
   font-size: var(--fs-heading);
-  font-weight: 650;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -3528,7 +3695,7 @@
   padding: 28px 18px;
   text-align: center;
   border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   background: var(--surface);
 }
 
@@ -3544,7 +3711,7 @@
   gap: 10px;
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--r-md);
   background: var(--surface);
 }
 
@@ -3570,12 +3737,6 @@
 }
 
 .culprit-pv .xe-kind-pill.deadlock,
-.culprit-pv .xe-kind-pill.error-high {
-  border-color: var(--high);
-  background: var(--high-bg);
-  color: var(--high);
-}
-
 .culprit-pv .xe-kind-pill.error {
   border-color: var(--medium);
   background: var(--medium-bg);
@@ -3596,7 +3757,7 @@
 .culprit-pv .xe-card-title {
   margin: 0;
   font-size: var(--fs-strong);
-  font-weight: 650;
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -3679,21 +3840,10 @@
   border-top: 1px solid var(--border);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :where(.culprit-pv),
-  :where(.culprit-pv) *,
-  :where(.culprit-pv) *::before,
-  :where(.culprit-pv) *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 /* ───────── one header line above a plan ───────── */
 
 /* Kind (with its caveat behind an ⓘ) · operators · cost, then the host's controls: the only band above a plan. */
+.culprit-pv.pv-head,
 .culprit-pv .pv-head {
   display: flex;
   align-items: center;
