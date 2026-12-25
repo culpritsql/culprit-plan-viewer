@@ -446,7 +446,7 @@ export const DEFAULT_MESSAGES = {
     "ui.plan_surface.operations_hint": "Every operator in a sortable table",
     "ui.plan_surface.raw": "Raw",
     "ui.plan_surface.raw_hint": "Original native plan output",
-    "ui.plan_surface.redacted": "This retained plan redacts its original constants. It describes an estimated plan kept by the database, with no measured operator counters; hidden values cannot establish filter selectivity.",
+    "ui.plan_surface.redacted": "The values in this plan are hidden, so it can't show how many rows a filter keeps for a particular value.",
     "ui.plan_surface.tree": "Tree",
     "ui.plan_surface.tree_hint": "Operators as an indented tree",
     "ui.plan_type_schema.collation": "Collation",
