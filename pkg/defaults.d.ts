@@ -12,6 +12,8 @@ export type ViewerEngineSpec = {
     }[];
     evidence_presentation: {
         generic_plan_context: string;
+        spill_hint: string | null;
+        reads_hint: string | null;
     };
 };
 export type ViewerLocaleMeta = {

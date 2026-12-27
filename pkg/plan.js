@@ -5,6 +5,11 @@ export function canPlanEstimates(engine) {
 export function genericPlanContextKey(engine) {
     return DEFAULT_ENGINES[engine]?.evidence_presentation.generic_plan_context ?? "";
 }
+/** The engine's own words for what a measured run shows, or none where its plans don't measure it. */
+export function measuredRunWords(engine) {
+    const words = DEFAULT_ENGINES[engine]?.evidence_presentation;
+    return { spill: words?.spill_hint ?? null, reads: words?.reads_hint ?? null };
+}
 export function serverName(engine, product) {
     const spec = DEFAULT_ENGINES[engine];
     if (!spec)
@@ -163,6 +168,7 @@ export function actualFacts(plan) {
         triggers: actual.triggers.map((tr) => ({ name: tr.name, relation: tr.relation, ms: tr.time_ms, calls: tr.calls })),
         elapsedMs: actual.elapsed_ms,
         cpuMs: actual.cpu_ms,
+        udfCpuMs: actual.udf_cpu_ms ?? null,
         logicalReads: actual.logical_reads,
         physicalReads: actual.physical_reads,
         rows: actual.rows,

@@ -3,6 +3,11 @@ import type { Translate } from "./messages.js";
 import type { Engine, Guess, PlanOperatorView, QueryStat } from "./types.js";
 export declare function canPlanEstimates(engine: Engine): boolean;
 export declare function genericPlanContextKey(engine: Engine): string;
+/** The engine's own words for what a measured run shows, or none where its plans don't measure it. */
+export declare function measuredRunWords(engine: Engine): {
+    spill: string | null;
+    reads: string | null;
+};
 export declare function serverName(engine: Engine, product?: string | null): string;
 /** Use the parser's product identity. Display properties may be truncated or supplied by the user. */
 export declare function planEngineName({ engine, facts: { flavor } }: Pick<ViewerPlan, "engine"> & {
@@ -54,6 +59,8 @@ export type ActualFacts = {
     }[];
     elapsedMs: number | null;
     cpuMs: number | null;
+    /** The part of `cpuMs` spent in scalar functions. */
+    udfCpuMs: number | null;
     logicalReads: number | null;
     physicalReads: number | null;
     rows: number | null;

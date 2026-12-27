@@ -1212,12 +1212,6 @@ li code {
   color: var(--text-3);
 }
 
-.culprit-pv .as-when {
-  margin-inline-start: auto;
-  font-size: var(--fs-meta);
-  color: var(--text-3);
-}
-
 .culprit-pv .as-memory {
   display: flex;
   align-items: center;

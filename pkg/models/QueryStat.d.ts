@@ -11,6 +11,7 @@ import type { QueryVariantFamily } from "./QueryVariantFamily.js";
 import type { QueryWaitCoverage } from "./QueryWaitCoverage.js";
 import type { RequestEvidence } from "./RequestEvidence.js";
 import type { Spread } from "./Spread.js";
+import type { StatementId } from "./StatementId.js";
 import type { StatementTemporaryWork } from "./StatementTemporaryWork.js";
 import type { WaitClass } from "./WaitClass.js";
 import type { WaitStat } from "./WaitStat.js";
@@ -23,11 +24,20 @@ native_identity?: NativeQueryIdentity,
 /**
  * Exact identity of the selected captured plan, independent of this workload's runtime population.
  */
-native_plan_identity?: NativePlanIdentity, requests: RequestEvidence | null, 
+native_plan_identity?: NativePlanIdentity, 
+/**
+ * The same in every hour and for every ID that the source gave the statement. `None` where nobody asked.
+ */
+statement?: StatementId, requests: RequestEvidence | null, 
 /**
  * A CTE write's unambiguous base table, resolved by shared SQL analysis. Absent when unknown or unnecessary.
  */
 resolved_write_target: string | null, id: string, query_hash: string | null, text: string, 
+/**
+ * The server keeps only the beginning of a long statement, and a shared copy shows only that of a very long one. What
+ * `text` doesn't show can still be in the statement.
+ */
+text_is_cut?: boolean, 
 /**
  * Statement-level recompile recorded from the original text at ingress. Absent stays unknown;
  * redaction never derives this from `text`.
