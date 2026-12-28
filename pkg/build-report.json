@@ -2,8 +2,8 @@
   "target": "es2022-react-esm",
   "native_or_database_work": false,
   "tools": {
-    "typescript_version": "7.0.2",
-    "lucide_react_version": "1.91.0"
+    "typescript_version": "7.1.2",
+    "lucide_react_version": "1.96.0"
   },
   "embedded_catalog": {
     "language": "en",

@@ -72,7 +72,35 @@ export declare const defaultViewer: Readonly<{
     tx: (key: string, args: MessageArgs, elements: Record<string, ReactNode>) => ReactNode;
     copyAndTell: (text: string, message?: string) => Promise<boolean>;
 }>;
-export declare const comparisonCost: (value: number) => string, findingNoShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null, noShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null, planKindLabel: (plan: Pick<import("./viewer-plan.js").ViewerPlan, "kind">) => string, planShares: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares, predicateLabel: (kind: "filter" | "seek", predicate: string) => string, sharesNote: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+export declare const { comparisonCost, findingNoShareReason, noShareReason, planKindLabel, planShares, predicateLabel, sharesNote }: Readonly<{
+    noShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    findingNoShareReason: (plan: import("./viewer-plan.js").ViewerPlan, node: import("./viewer-plan.js").ViewerNode, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    sharesNote: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => string | null;
+    planKindLabel: (plan: Pick<import("./viewer-plan.js").ViewerPlan, "kind">) => string;
+    predicateLabel: (kind: "filter" | "seek", predicate: string) => string;
+    planShares: (plan: import("./viewer-plan.js").ViewerPlan, query?: import("./plan.js").PlanQueryIdentity | null) => import("./plan.js").Shares;
+    count: (value: number | null | undefined) => string;
+    rowCount: (value: number | null | undefined) => string;
+    percent: (ratio: number | null | undefined) => string;
+    digits: (text: string) => string;
+    dataSize: (value: number, unit: "bytes" | "kb") => string;
+    exact: (value: number | null) => string;
+    planCost: (value: number) => string;
+    comparisonCost: (value: number) => string;
+    comparisonRatio: (value: number) => string;
+    cost: (value: number) => string;
+    rows: (value: number | null) => string;
+    propValue: (value: string) => string;
+    dateLocale: () => string;
+    duration: (ms: number | null | undefined) => string;
+    when: (iso: string | null | undefined, now?: Date) => {
+        short: string;
+        full: string;
+    };
+    t: Translate;
+    tx: (key: string, args: MessageArgs, elements: Record<string, ReactNode>) => ReactNode;
+    copyAndTell: (text: string, message?: string) => Promise<boolean>;
+}>;
 export declare function PlanViewerHostProvider(props: PlanViewerHostConfig & {
     children: ReactNode;
 }): ReactNode;

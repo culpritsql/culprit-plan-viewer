@@ -3,7 +3,7 @@ Third-party software in Culprit
 Culprit is MIT licensed (see LICENSE). Its desktop app, CLI, MCP server and portable WebAssembly package include
 the open-source software below, used under the licenses that follow.
 
-- 512 Rust crates, used to build Culprit for macOS, Windows, Linux and WebAssembly browsers
+- 510 Rust crates, used to build Culprit for macOS, Windows, Linux and WebAssembly browsers
 - 23 packages in the desktop app's interface
 
 RUST CRATES
@@ -11,7 +11,7 @@ RUST CRATES
 
 ----------------------------------------------------------------------------------------------------
 Apache License 2.0
-Used by: aws-lc-sys 0.45.0, dunce 1.0.5, rmcp 3.13.0, rmcp-macros 3.15.0, sync_wrapper 1.0.2
+Used by: aws-lc-sys 0.48.0, dunce 1.0.5, rmcp 3.17.0, rmcp-macros 3.17.0, sync_wrapper 1.0.3
 
 Apache License
 Version 2.0, January 2004
@@ -1189,7 +1189,7 @@ Used by: unicode-general-category 1.1.0
 
 ----------------------------------------------------------------------------------------------------
 BSD 3-Clause "New" or "Revised" License
-Used by: alloc-no-stdlib 3.0.0, brotli 9.0.0
+Used by: alloc-no-stdlib 3.0.0, brotli 9.1.6
 
 Copyright (c) 2016 Dropbox, Inc.
 All rights reserved.
@@ -1206,7 +1206,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ----------------------------------------------------------------------------------------------------
 BSD 3-Clause "New" or "Revised" License
-Used by: alloc-stdlib 0.3.0, aws-lc-sys 0.45.0
+Used by: alloc-stdlib 0.3.0, aws-lc-sys 0.48.0
 
 Copyright (c) <year> <owner>.
 
@@ -1222,7 +1222,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ----------------------------------------------------------------------------------------------------
 BSD 3-Clause "New" or "Revised" License
-Used by: encoding_rs 0.8.42
+Used by: encoding_rs 0.8.44
 
 // Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).
 //
@@ -1281,7 +1281,7 @@ pub(crate) static GB18030_2022_OVERRIDE_BYTES: [[u8; 2]; 18] = [
 
 ----------------------------------------------------------------------------------------------------
 BSD 3-Clause "New" or "Revised" License
-Used by: encoding_rs 0.8.42
+Used by: encoding_rs 0.8.44
 
 Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).
 
@@ -1346,7 +1346,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ----------------------------------------------------------------------------------------------------
 Community Data License Agreement Permissive 2.0
-Used by: webpki-root-certs 1.0.11, webpki-roots 1.0.12
+Used by: webpki-root-certs 1.0.12, webpki-roots 1.0.12
 
 # Community Data License Agreement - Permissive - Version 2.0
 
@@ -1412,7 +1412,7 @@ insights.
 
 ----------------------------------------------------------------------------------------------------
 ISC License
-Used by: aws-lc-rs 1.18.1, aws-lc-sys 0.45.0
+Used by: aws-lc-rs 1.20.0, aws-lc-sys 0.48.0
 
 ISC License
 
@@ -1424,7 +1424,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 ----------------------------------------------------------------------------------------------------
 ISC License
-Used by: libloading 0.7.4
+Used by: libloading 0.8.9
 
 Copyright © 2015, Simonas Kazlauskas
 
@@ -2079,7 +2079,7 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 ISC License
-Used by: rustls-webpki 0.103.16
+Used by: rustls-webpki 0.103.17
 
 Except as otherwise noted, this project is licensed under the following
 (ISC-style) terms:
@@ -2121,16 +2121,16 @@ Used by: untrusted 0.9.0
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: adler2 2.0.1, anyhow 1.0.105, async-channel 2.5.0, async-trait 0.1.92, atomic-waker 1.1.2,
-camino 1.2.6, cargo-platform 0.3.3, cargo_metadata 0.23.1, concurrent-queue 2.5.0, displaydoc 0.2.7,
-dtoa 1.0.11, dyn-clone 1.0.20, endi 1.1.1, erased-serde 0.4.10, event-listener 5.4.2,
-event-listener-strategy 0.5.4, fastrand 2.5.0, itoa 1.0.18, linux-raw-sys 0.12.1, once_cell 1.21.4,
-ordered-stream 0.2.0, parking 2.2.1, pastey 0.2.3, pin-project-lite 0.2.19, proc-macro-crate 3.5.0,
-proc-macro2 1.0.107, process-wrap 11.1.0, quote 1.0.47, ref-cast 1.0.27, ref-cast-impl 1.0.27,
-rustix 1.1.6, rustversion 1.0.23, semver 1.0.28, serde 1.0.230, serde-untagged 0.1.9,
+Used by: adler2 2.0.1, anyhow 1.0.105, async-channel 2.5.0, async-trait 0.1.95, atomic-waker 1.1.2,
+camino 1.2.6, cargo-platform 0.3.5, cargo_metadata 0.23.1, concurrent-queue 2.5.0, displaydoc 0.2.7,
+dtoa 1.0.11, dyn-clone 1.0.20, endi 1.1.1, erased-serde 0.4.12, event-listener 5.4.2,
+event-listener-strategy 0.5.4, fastrand 2.5.0, itoa 1.0.19, linux-raw-sys 0.12.1, once_cell 1.21.4,
+ordered-stream 0.2.1, parking 2.2.1, pastey 0.2.4, pin-project-lite 0.2.19, proc-macro-crate 3.5.0,
+proc-macro2 1.0.113, process-wrap 11.1.0, quote 1.0.47, ref-cast 1.0.27, ref-cast-impl 1.0.27,
+rustix 1.1.7, rustversion 1.0.23, semver 1.0.28, serde 1.0.230, serde-untagged 0.1.9,
 serde_core 1.0.230, serde_derive 1.0.230, serde_derive_internals 0.29.1,
 serde_derive_internals 0.30.0, serde_json 1.0.157, serde_repr 0.1.21, servo_arc 0.5.0, syn 2.0.119,
-syn 3.0.10, thiserror 2.0.21, thiserror-impl 2.0.21, typeid 1.0.3, unicode-ident 1.0.26,
+syn 3.0.12, thiserror 2.0.27, thiserror-impl 2.0.27, typeid 1.0.3, unicode-ident 1.0.27,
 utf8-zero 0.8.1, wasm-streams 0.5.0, x11 2.21.0, x11-dl 2.21.0, zmij 1.0.23
 
 Permission is hereby granted, free of charge, to any
@@ -2159,7 +2159,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: aes 0.9.3
+Used by: aes 0.9.4
 
 Copyright (c) 2018-2024 The RustCrypto Project Developers
 Copyright (c) 2018 Artyom Pavlov
@@ -2190,8 +2190,8 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: aho-corasick 1.1.5, byteorder 1.5.0, jiff 1.0.3, jiff-core 1.0.2, memchr 2.8.3,
-termcolor 1.4.1, walkdir 2.5.0
+Used by: aho-corasick 1.1.5, byteorder 1.5.1, jiff 1.1.1, jiff-core 1.1.1, memchr 2.8.4,
+termcolor 1.4.1, walkdir 2.5.1
 
 The MIT License (MIT)
 
@@ -2217,11 +2217,11 @@ THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: anstream 1.0.0, anstyle 1.0.14, anstyle-parse 1.0.0, anstyle-query 1.1.5,
-anstyle-wincon 3.0.11, clap 4.6.10, clap_builder 4.6.10, clap_derive 4.6.9, clap_lex 1.1.1,
-colorchoice 1.0.5, is_terminal_polyfill 1.70.2, once_cell_polyfill 1.70.2, serde_spanned 1.1.2,
-toml 1.2.0+spec-1.1.0, toml_datetime 1.1.2+spec-1.1.0, toml_edit 0.25.17+spec-1.1.0,
-toml_parser 1.1.5+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0
+Used by: anstream 1.0.1, anstyle 1.0.15, anstyle-parse 1.0.1, anstyle-query 1.1.6,
+anstyle-wincon 3.0.12, clap 4.6.10, clap_builder 4.6.10, clap_derive 4.6.9, clap_lex 1.1.2,
+colorchoice 1.0.6, is_terminal_polyfill 1.70.2, once_cell_polyfill 1.70.2, serde_spanned 1.1.3,
+toml 1.2.3+spec-1.1.0, toml_datetime 1.1.3+spec-1.1.0, toml_edit 0.25.22+spec-1.1.0,
+toml_parser 1.1.7+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0
 
 Copyright (c) Individual contributors
 
@@ -2245,7 +2245,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: apple-native-keyring-store 1.0.2, keyring-core 1.1.1,
+Used by: apple-native-keyring-store 1.0.3, keyring-core 1.1.1,
 zbus-secret-service-keyring-store 2.0.0
 
 Copyright (c) 2016 keyring Developers
@@ -2276,7 +2276,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: arc-swap 1.9.2
+Used by: arc-swap 1.9.5
 
 Copyright (c) 2017 arc-swap developers
 
@@ -2409,7 +2409,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: aws-lc-sys 0.45.0
+Used by: aws-lc-sys 0.48.0
 
 The MIT License (MIT)
 
@@ -2518,9 +2518,9 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: bitflags 2.13.2, glob 0.3.4, log 0.4.34, num 0.4.3, num-bigint 0.4.8, num-complex 0.4.6,
-num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, regex 1.13.1,
-regex-automata 0.4.18, regex-syntax 0.8.11
+Used by: bitflags 2.13.2, glob 0.3.4, log 0.4.35, num 0.4.3, num-bigint 0.4.8, num-complex 0.4.6,
+num-integer 0.1.47, num-iter 0.1.46, num-rational 0.4.2, num-traits 0.2.19, regex 1.13.2,
+regex-automata 0.4.19, regex-syntax 0.8.12
 
 Copyright (c) 2014 The Rust Project Developers
 
@@ -2580,7 +2580,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: block-buffer 0.12.1, block-padding 0.4.2
+Used by: block-buffer 0.12.3, block-padding 0.4.2
 
 Copyright (c) 2018-2025 The RustCrypto Project Developers
 
@@ -2610,22 +2610,22 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: block2 0.6.2, brotli-decompressor 6.0.1, chrono 0.4.46, dispatch2 0.3.1, dlopen2 0.8.2,
+Used by: block2 0.6.2, brotli-decompressor 6.4.2, chrono 0.4.46, dispatch2 0.3.1, dlopen2 0.8.2,
 dlopen2_derive 0.4.3, dpi 0.1.2, keyed_priority_queue 0.4.2, minisign-verify 0.3.2,
 mysql-common-derive 0.32.2, objc2 0.6.5, objc2-app-kit 0.3.2, objc2-core-foundation 0.3.2,
-objc2-core-graphics 0.3.2, objc2-encode 4.1.0, objc2-exception-helper 0.1.1, objc2-foundation 0.3.2,
-objc2-osa-kit 0.3.2, objc2-quartz-core 0.3.2, objc2-system-configuration 0.3.2,
-objc2-uniform-type-identifiers 0.3.2, objc2-web-kit 0.3.2, rsqlite-vfs 0.2.0,
-tauri-plugin-dialog 2.9.0, tauri-plugin-fs 2.8.0, tauri-plugin-updater 2.14.1,
-tiberius-macros 0.1.0, ts-rs 12.0.1, ts-rs-macros 12.0.1, webview2-com 0.39.1,
-webview2-com-macros 0.8.1, webview2-com-sys 0.39.1, whoami 2.1.3, windows 0.101.0, windows 0.62.2,
-windows-collections 0.101.0, windows-collections 0.3.2, windows-core 0.101.0, windows-core 0.62.2,
-windows-future 0.101.0, windows-future 0.3.2, windows-implement 0.101.0, windows-implement 0.60.2,
-windows-interface 0.101.0, windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1,
-windows-numerics 0.101.0, windows-numerics 0.3.1, windows-reference 0.101.0, windows-registry 0.6.1,
-windows-result 0.101.0, windows-result 0.4.1, windows-strings 0.101.0, windows-strings 0.5.1,
-windows-sys 0.101.0, windows-sys 0.61.2, windows-threading 0.101.0, windows-threading 0.2.1,
-windows-time 0.101.0, windows-version 0.1.7
+objc2-encode 4.1.0, objc2-exception-helper 0.1.1, objc2-foundation 0.3.2, objc2-osa-kit 0.3.2,
+objc2-quartz-core 0.3.2, objc2-system-configuration 0.3.2, objc2-uniform-type-identifiers 0.3.2,
+objc2-web-kit 0.3.2, rsqlite-vfs 0.2.0, tauri-plugin-dialog 2.9.0, tauri-plugin-fs 2.8.0,
+tauri-plugin-updater 2.14.1, tiberius-macros 0.1.0, ts-rs 12.0.1, ts-rs-macros 12.0.1,
+webview2-com 0.39.1, webview2-com-macros 0.8.1, webview2-com-sys 0.39.1, whoami 2.1.3,
+windows 0.101.0, windows 0.62.2, windows-collections 0.101.0, windows-collections 0.3.2,
+windows-core 0.101.0, windows-core 0.62.2, windows-future 0.101.0, windows-future 0.3.2,
+windows-implement 0.101.0, windows-implement 0.60.2, windows-interface 0.101.0,
+windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.101.0,
+windows-numerics 0.3.1, windows-reference 0.101.0, windows-registry 0.101.0, windows-result 0.101.0,
+windows-result 0.4.1, windows-strings 0.101.0, windows-strings 0.5.1, windows-sys 0.101.0,
+windows-sys 0.61.2, windows-threading 0.101.0, windows-threading 0.2.1, windows-time 0.101.0,
+windows-version 0.1.7
 
 MIT License
 
@@ -2648,7 +2648,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: brotli 9.0.0
+Used by: brotli 9.1.6
 
 Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.
 
@@ -2702,7 +2702,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: bumpalo 3.20.3
+Used by: bumpalo 3.20.4
 
 Copyright (c) 2019 Nick Fitzgerald
 
@@ -2732,7 +2732,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: bytes 1.12.1
+Used by: bytes 1.12.2
 
 Copyright (c) 2018 Carl Lerche
 
@@ -2819,10 +2819,10 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: cfg-if 1.0.5, filetime 0.2.29, futures-timer 3.0.4, js-sys 0.3.106, openssl-probe 0.2.1,
-scoped-tls 1.0.1, socket2 0.6.5, stacker 0.1.25, wasm-bindgen 0.2.129, wasm-bindgen-futures 0.4.79,
-wasm-bindgen-macro 0.2.129, wasm-bindgen-macro-support 0.2.129, wasm-bindgen-shared 0.2.129,
-web-sys 0.3.106
+Used by: cfg-if 1.0.5, filetime 0.2.30, futures-timer 3.0.4, js-sys 0.3.108, openssl-probe 0.2.2,
+scoped-tls 1.0.1, socket2 0.6.7, stacker 0.1.25, wasm-bindgen 0.2.131, wasm-bindgen-futures 0.4.81,
+wasm-bindgen-macro 0.2.131, wasm-bindgen-macro-support 0.2.131, wasm-bindgen-shared 0.2.131,
+web-sys 0.3.108
 
 Copyright (c) 2014 Alex Crichton
 
@@ -2882,7 +2882,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: cipher 0.5.2
+Used by: cipher 0.5.3
 
 Copyright (c) 2016-2025 RustCrypto Developers
 
@@ -2912,7 +2912,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: cmov 0.5.4, hybrid-array 0.4.15
+Used by: cmov 0.5.4, hybrid-array 0.4.16
 
 Copyright (c) 2022-2026 The RustCrypto Project Developers
 
@@ -2968,7 +2968,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: const-oid 0.10.2, cpufeatures 0.3.1
+Used by: const-oid 0.10.3, cpufeatures 0.3.2
 
 Copyright (c) 2020-2026 The RustCrypto Project Developers
 
@@ -3028,7 +3028,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: cookie 0.18.3
+Used by: cookie 0.18.4
 
 Copyright (c) 2017 Sergio Benitez
 Copyright (c) 2014 Alex Crichton
@@ -3059,8 +3059,8 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: core-foundation 0.10.1, core-foundation 0.9.4, core-foundation-sys 0.8.7,
-core-graphics 0.25.0, core-graphics-types 0.2.0, string_cache 0.11.0
+Used by: core-foundation 0.10.1, core-foundation-sys 0.8.7, core-graphics 0.25.0,
+core-graphics-types 0.2.0, string_cache 0.11.0
 
 Copyright (c) 2012-2013 Mozilla Foundation
 
@@ -3180,7 +3180,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: crc32fast 1.5.2
+Used by: crc32fast 1.5.6
 
 MIT License
 
@@ -3298,7 +3298,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: ctor 1.0.13
+Used by: ctor 1.0.15
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -3308,7 +3308,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: ctutils 0.4.5
+Used by: ctutils 0.4.9
 
 Copyright (c) 2025-2026 The RustCrypto Project Developers
 
@@ -3419,7 +3419,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: deranged 0.5.8
+Used by: deranged 0.5.9
 
 Copyright (c) 2024 Jacob Pratt et al.
 
@@ -3578,7 +3578,7 @@ THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: dom_query 0.30.0
+Used by: dom_query 0.30.1
 
 MIT License
 
@@ -3666,7 +3666,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: encoding_rs 0.8.42, multiversion_no_op 1.0.0, utf8_iter 1.0.4
+Used by: encoding_rs 0.8.44, multiversion_no_op 1.0.0, utf8_iter 1.1.0, utf_types 1.0.0
 
 Copyright Mozilla Foundation
 
@@ -3756,7 +3756,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: equivalent 1.0.2
+Used by: equivalent 1.0.3
 
 Copyright (c) 2016--2023
 
@@ -3786,7 +3786,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: errno 0.3.14
+Used by: errno 0.3.15
 
 Copyright (c) 2014 Chris Wong
 
@@ -3920,7 +3920,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: flate2 1.1.11
+Used by: flate2 1.2.0
 
 Copyright (c) 2014-2026 Alex Crichton
 
@@ -4155,7 +4155,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: getrandom 0.4.3
+Used by: getrandom 0.4.4
 
 Copyright (c) 2018-2026 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -4186,7 +4186,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: hashbrown 0.17.1
+Used by: hashbrown 0.17.2
 
 Copyright (c) 2016 Amanieu d'Antras
 
@@ -4216,7 +4216,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: hashlink 0.12.2
+Used by: hashlink 0.12.3
 
 This work is derived in part from the `linked-hash-map` crate, Copyright (c)
 2015 The Rust Project Developers
@@ -4247,8 +4247,8 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: heck 0.5.0, unicode-bidi 0.3.18, unicode-normalization 0.1.25, unicode-properties 0.1.4,
-unicode-segmentation 1.13.3
+Used by: heck 0.5.0, unicode-bidi 0.3.18, unicode-normalization 0.1.26, unicode-properties 0.1.5,
+unicode-segmentation 1.14.0
 
 Copyright (c) 2015 The Rust Project Developers
 
@@ -4364,7 +4364,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: http 1.5.0
+Used by: http 1.6.0
 
 Copyright (c) 2017 http-rs authors
 
@@ -4448,7 +4448,7 @@ THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: hyper 1.12.0
+Used by: hyper 1.13.1
 
 Copyright (c) 2014-2026 Sean McArthur
 
@@ -4472,7 +4472,7 @@ THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: hyper-rustls 0.27.10, rustls 0.23.49, rustls-native-certs 0.8.4
+Used by: hyper-rustls 0.27.11, rustls 0.23.49, rustls-native-certs 0.8.5
 
 Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
 
@@ -4502,7 +4502,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: hyper-util 0.1.21
+Used by: hyper-util 0.1.22
 
 Copyright (c) 2023-2025 Sean McArthur
 
@@ -4523,36 +4523,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
-----------------------------------------------------------------------------------------------------
-MIT License
-Used by: iana-time-zone 0.1.65
-
-Copyright (c) 2020 Andrew D. Straw
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
@@ -4666,7 +4636,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: indexmap 2.14.2
+Used by: indexmap 2.15.0
 
 Copyright (c) 2016--2017
 
@@ -4722,7 +4692,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: inout 0.2.2
+Used by: inout 0.2.6
 
 Copyright (c) 2022-2025 The RustCrypto Project Developers
 Copyright (c) 2022 Artyom Pavlov
@@ -4753,7 +4723,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: ipnet 2.12.2
+Used by: ipnet 2.12.3
 
 Copyright 2017 Juniper Networks, Inc.
 
@@ -4765,7 +4735,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: javascriptcore-rs 2.0.0
+Used by: javascriptcore-rs 2.1.0
 
 The MIT License (MIT)
 
@@ -4792,7 +4762,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: javascriptcore-rs-sys 2.0.0, soup3 0.9.0, soup3-sys 0.9.0
+Used by: javascriptcore-rs-sys 2.1.0, soup3 0.9.0, soup3-sys 0.9.0
 
 The MIT License (MIT)
 
@@ -4894,7 +4864,7 @@ THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: libc 0.2.191
+Used by: libc 0.2.192
 
 Copyright (c) The Rust Project Developers
 
@@ -5154,7 +5124,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: mime 0.3.17
+Used by: mime 0.3.18
 
 Copyright (c) 2014 Sean McArthur
 
@@ -5237,7 +5207,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: mio 1.2.4
+Used by: mio 1.2.6
 
 Copyright (c) 2014 Carl Lerche and other MIO contributors
 
@@ -5261,7 +5231,7 @@ THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: muda 0.22.0
+Used by: muda 0.22.3
 
 MIT License
 
@@ -5453,7 +5423,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: plist 1.10.1
+Used by: plist 1.11.0
 
 Copyright (c) 2015 Edward Barnard
 
@@ -5639,7 +5609,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: psm 0.1.24
+Used by: psm 0.1.32
 
 Copyright © 2018, Simonas Kazlauskas
 
@@ -5660,7 +5630,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: quick-xml 0.41.0
+Used by: quick-xml 0.41.0, quick-xml 0.43.0
 
 The MIT License (MIT)
 
@@ -5716,7 +5686,7 @@ THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: rand 0.10.3
+Used by: rand 0.10.5
 
 Copyright 2018 Developers of the Rand project
 Copyright (c) 2014 The Rust Project Developers
@@ -5905,7 +5875,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: rustc-hash 2.1.3
+Used by: rustc-hash 2.1.5
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -6041,9 +6011,10 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: schannel 0.1.29
+Used by: schannel 0.1.31
 
 Copyright (c) 2015 steffengy
+Portions of `src/link.rs` copyright (c) Microsoft Corporation.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -6307,7 +6278,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: serde_with 3.24.0, serde_with_macros 3.24.0
+Used by: serde_with 3.25.0, serde_with_macros 3.25.0
 
 Copyright (c) 2015
 
@@ -6395,7 +6366,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: signal-hook-registry 1.4.8
+Used by: signal-hook-registry 1.4.9
 
 Copyright (c) 2017 tokio-jsonrpc developers
 
@@ -6475,7 +6446,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: siphasher 1.0.4
+Used by: siphasher 1.0.6
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -6527,7 +6498,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: smallvec 1.16.3
+Used by: smallvec 1.16.7
 
 Copyright (c) 2018 The Servo Project Developers
 
@@ -6554,30 +6525,6 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
-
-----------------------------------------------------------------------------------------------------
-MIT License
-Used by: softbuffer 0.4.8
-
-Copyright 2022 Kirill Chibisov
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
-of the Software, and to permit persons to whom the Software is furnished to do
-so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
-THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
@@ -6611,7 +6558,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: sqlite-wasm-rs 0.7.0
+Used by: sqlite-wasm-rs 0.7.1
 
 MIT License
 
@@ -6755,7 +6702,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: system-configuration 0.7.0, system-configuration-sys 0.6.0
+Used by: system-configuration 0.8.0, system-configuration-sys 0.6.0
 
 Copyright (c) 2024 Mullvad VPN AB
 
@@ -6785,7 +6732,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: tar 0.4.46
+Used by: tar 0.4.47
 
 Copyright (c) The tar-rs Project Contributors
 
@@ -6815,8 +6762,8 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: tauri 2.13.0, tauri-codegen 2.8.0, tauri-macros 2.8.0, tauri-runtime 2.13.0,
-tauri-runtime-wry 2.13.0, tauri-utils 2.11.0
+Used by: tauri 2.13.1, tauri-codegen 2.8.1, tauri-macros 2.8.1, tauri-runtime 2.13.1,
+tauri-runtime-wry 2.14.0, tauri-utils 2.11.1
 
 MIT License
 
@@ -6842,7 +6789,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: tempfile 3.27.0, xattr 1.6.1
+Used by: tempfile 3.27.0, xattr 1.7.0
 
 Copyright (c) 2015 Steven Allen
 
@@ -6966,7 +6913,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: tokio 1.54.2, tokio-util 0.7.20
+Used by: tokio 1.55.1, tokio-util 0.7.20
 
 MIT License
 
@@ -7135,7 +7082,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: tracing 0.1.44, tracing-attributes 0.1.31, tracing-core 0.1.36
+Used by: tracing 0.1.45, tracing-attributes 0.1.32, tracing-core 0.1.37
 
 Copyright (c) 2019 Tokio Contributors
 
@@ -7165,7 +7112,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: tracing-core 0.1.36
+Used by: tracing-core 0.1.37
 
 The MIT License (MIT)
 
@@ -7294,7 +7241,7 @@ Used by: uds_windows 1.2.1
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: ureq 3.6.0
+Used by: ureq 3.6.1
 
 MIT License
 
@@ -7320,7 +7267,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: ureq-proto 0.7.2
+Used by: ureq-proto 0.7.3
 
 Copyright 2022 Martin Algesten
 
@@ -7388,7 +7335,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: uuid 1.29.3
+Used by: uuid 1.30.0
 
 Copyright (c) 2014 The Rust Project Developers
 Copyright (c) 2018 Ashley Mannix, Christopher Armstrong, Dylan DPC, Hunar Roop Kahlon
@@ -7532,7 +7479,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: webkit2gtk 3.0.0
+Used by: webkit2gtk 3.1.0
 
 Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com>
 Copyright (c) 2017-2021, The Gtk-rs Project Developers.
@@ -7557,7 +7504,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: webkit2gtk-sys 3.0.0
+Used by: webkit2gtk-sys 3.1.0
 
 Copyright (c) 2016 Boucher, Antoni <bouanto@zoho.com>
 
@@ -7660,7 +7607,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: winnow 1.0.4
+Used by: winnow 1.0.5
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -9029,8 +8976,8 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ----------------------------------------------------------------------------------------------------
 Unicode License v3
-Used by: icu_collections 2.3.0, icu_locale_core 2.4.0, icu_normalizer 2.3.0,
-icu_normalizer_data 2.3.0, icu_properties 2.3.0, icu_properties_data 2.3.0, icu_provider 2.3.1,
+Used by: icu_collections 2.4.0, icu_locale_core 2.4.0, icu_normalizer 2.4.0,
+icu_normalizer_data 2.4.0, icu_properties 2.4.0, icu_properties_data 2.4.0, icu_provider 2.4.0,
 litemap 0.8.3, potential_utf 0.1.6, tinystr 0.8.5, writeable 0.6.4, yoke 0.8.4, yoke-derive 0.8.4,
 zerofrom 0.1.8, zerofrom-derive 0.1.8, zerotrie 0.2.5, zerovec 0.11.9, zerovec-derive 0.11.7
 
@@ -9083,13 +9030,57 @@ ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation a
 
 ----------------------------------------------------------------------------------------------------
 Unicode License v3
-Used by: unicode-ident 1.0.26
+Used by: unicode-ident 1.0.27, unicode-normalization 0.1.26
 
 UNICODE LICENSE V3
 
 COPYRIGHT AND PERMISSION NOTICE
 
 Copyright © 1991-2023 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+----------------------------------------------------------------------------------------------------
+Unicode License v3
+Used by: unicode-properties 0.1.5
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
 
 NOTICE TO USER: Carefully read the following legal agreement. BY
 DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
@@ -9154,7 +9145,7 @@ INTERFACE PACKAGES
 
 ----------------------------------------------------------------------------------------------------
 ISC License
-Used by: lucide-react 1.91.0
+Used by: lucide-react 1.96.0
 
 ISC License
 
@@ -9204,7 +9195,7 @@ SOFTWARE.
 MIT License
 Used by: @codemirror/autocomplete 6.20.4, @codemirror/commands 6.11.2, @codemirror/lang-sql 6.10.0,
 @codemirror/language 6.13.1, @codemirror/lint 6.9.8, @codemirror/search 6.7.3,
-@codemirror/state 6.7.6, @codemirror/streamparser 6.0.0, @codemirror/view 6.44.3, codemirror 6.0.2
+@codemirror/state 6.7.6, @codemirror/streamparser 6.0.0, @codemirror/view 6.44.5, codemirror 6.0.2
 
 MIT License
 
@@ -9256,7 +9247,7 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: @lezer/common 1.5.7, @lezer/highlight 1.2.5, @lezer/lr 1.4.13
+Used by: @lezer/common 1.5.7, @lezer/highlight 1.2.5, @lezer/lr 1.4.14
 
 MIT License
 
