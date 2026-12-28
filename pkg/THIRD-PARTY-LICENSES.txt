@@ -3894,7 +3894,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: field-offset 0.3.6
+Used by: field-offset 0.3.8
 
 MIT License
 
