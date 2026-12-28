@@ -15,7 +15,8 @@ export declare function planEngineName({ engine, facts: { flavor } }: Pick<Viewe
 }): string;
 export declare function allNodes(n: ViewerNode, out?: ViewerNode[]): ViewerNode[];
 export declare function operatorView(plan: ViewerPlan | null | undefined, node: ViewerNode): PlanOperatorView | null;
-export declare const costBasis: (plan: ViewerPlan) => number;
+/** A missing projection must never make small absolute costs look like small fractions. */
+export declare function costBasis(plan: ViewerPlan): number;
 export declare const uncostedSteps: (plan: ViewerPlan) => ViewerNode[];
 export declare const stepShare: (plan: ViewerPlan, node: ViewerNode) => number | null;
 export declare const guesses: (plan: ViewerPlan) => Map<number, Guess>;
@@ -35,6 +36,7 @@ export type Shares = {
     basis: "time" | "cost";
     own: Map<number, number>;
     subtree: Map<number, number>;
+    cost: Map<number, number | null>;
     stated: Map<number, number | null>;
     statedSubtree: Map<number, number | null>;
     note: string | null;

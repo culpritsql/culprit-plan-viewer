@@ -927,10 +927,10 @@
       "sha256": "c73003539731a5c0776df05c17bdd4eb25465d8c729f1414ca9779e90671fab8"
     },
     "DiagramGraphics.js": {
-      "bytes": 4824,
-      "gzip_bytes": 1709,
-      "brotli_bytes": 1526,
-      "sha256": "73f225e5f79a6dc36c56d8ec817f492f3650d78aa6790689470a97b59c8f8b92"
+      "bytes": 4928,
+      "gzip_bytes": 1737,
+      "brotli_bytes": 1550,
+      "sha256": "5134c94cc07e5c915e8d141f2707b6404be40c518529b90fb65b2c22fba389f3"
     },
     "NodeDetails.js": {
       "bytes": 7887,
@@ -963,10 +963,10 @@
       "sha256": "d2ddac50adc35dae8238e8f306b0ed5e903c522b5de50e7c5230f6a66aa26202"
     },
     "PlanDiagram.js": {
-      "bytes": 19827,
-      "gzip_bytes": 5641,
-      "brotli_bytes": 5093,
-      "sha256": "6ab37d604ee7a87a0e020c9097cdf3f7ef89b199302d7ec7bad9e297a5372197"
+      "bytes": 19828,
+      "gzip_bytes": 5651,
+      "brotli_bytes": 5106,
+      "sha256": "179adb81a7ecc9f7985e002fdc358089c6e765a640c644e979cf0b06037f2031"
     },
     "PlanDiffDetails.js": {
       "bytes": 6497,
@@ -1041,10 +1041,10 @@
       "sha256": "23414e5ee108947b17f5c73429f844abf1a4034c555ccee163ecc3b8c8c9d5ca"
     },
     "PlanView.js": {
-      "bytes": 9965,
-      "gzip_bytes": 3105,
-      "brotli_bytes": 2765,
-      "sha256": "c2d72675cb1d69f5424cd9cd512060625f0ab13199cb078d6d0d0c400d7e09e2"
+      "bytes": 10027,
+      "gzip_bytes": 3128,
+      "brotli_bytes": 2782,
+      "sha256": "dae4b6da929d2d81f4a00edbd4b4c2e1195cd1f895b854645fd40b0eabc4f917"
     },
     "PlanViewer.js": {
       "bytes": 1972,
@@ -1071,10 +1071,10 @@
       "sha256": "420b0b0a1f5229d9a33cbac8553dff8a05368dc7a2cdd9195b748147d02590a9"
     },
     "diagram-layout.js": {
-      "bytes": 3416,
-      "gzip_bytes": 1248,
-      "brotli_bytes": 1133,
-      "sha256": "856cc6adc55cb121252a21bc985e352104d1626c637a93e53d03d6620024b161"
+      "bytes": 3936,
+      "gzip_bytes": 1461,
+      "brotli_bytes": 1290,
+      "sha256": "0226450a3515b09672321c234d365fcf1df24f1b19eb862689be89eaf9db11d5"
     },
     "engines/clickhouse/types.js": {
       "bytes": 11,
@@ -1185,10 +1185,10 @@
       "sha256": "bfc5fbc2582fdc664c4f11b01159f2da7ad8ad5f7a401a664a9f50321150ca9f"
     },
     "plan.js": {
-      "bytes": 8861,
-      "gzip_bytes": 2590,
-      "brotli_bytes": 2294,
-      "sha256": "8f09ccc4a8fa0a7bc5050b9adbe414585caf1583efea8dddcd138aa5ffbd04d0"
+      "bytes": 9683,
+      "gzip_bytes": 2868,
+      "brotli_bytes": 2522,
+      "sha256": "04a759751b94e761d139dc77537782b7d32431db5e9e61ae1c0bdb71792d6c2d"
     },
     "sql-text.js": {
       "bytes": 1883,
@@ -1197,10 +1197,10 @@
       "sha256": "1c5f470b62bf47a3832b991526e11366e0d9398e73b98fed8d97227119967d7a"
     },
     "styles.css": {
-      "bytes": 81456,
-      "gzip_bytes": 13693,
-      "brotli_bytes": 11704,
-      "sha256": "d7a6f13e8703df04758e3aebe43a9068dd4bc2a32cbeed9bbd3760fa5a73a985"
+      "bytes": 81662,
+      "gzip_bytes": 13728,
+      "brotli_bytes": 11745,
+      "sha256": "4b9822fea7f589a566bbb30f28ce21e9531223c97e676412ca0c7f00a620f194"
     },
     "types.js": {
       "bytes": 11,

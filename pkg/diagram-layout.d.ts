@@ -2,6 +2,8 @@ import type { ViewerNode, ViewerPlan } from "./viewer-plan.js";
 export declare const CARD_W = 196;
 export declare const CARD_H = 74;
 export declare const PAD = 26;
+/** Preserve operator order while shortening consecutive, identical wrappers. */
+export declare function compactOperators(operators: readonly string[]): string;
 type DrawnNode = {
     node: ViewerNode;
     via: string[];

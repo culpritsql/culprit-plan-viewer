@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId } from "react";
-import { CARD_H, CARD_W, px, py } from "./diagram-layout.js";
+import { CARD_H, CARD_W, compactOperators, px, py } from "./diagram-layout.js";
 import { useViewer } from "./host.js";
 import { heat } from "./operator-tree.js";
 export function DiagramEdges({ positions, edges, maxRows }) {
@@ -16,10 +16,11 @@ export function DiagramEdges({ positions, edges, maxRows }) {
                 const y2 = py(e.to.y) + CARD_H + 3;
                 const mid = (y1 + y2) / 2;
                 const label = e.rows != null ? t("ui.plan_diagram.edge_rows", { n: e.rows, rows: rows(e.rows) }) : "";
-                const via = e.via.length ? t("ui.plan_diagram.via", { operators: e.via.join(", ") }) : "";
+                const via = e.via.length ? t("ui.plan_diagram.via", { operators: compactOperators(e.via) }) : "";
                 const text = [label, via].filter(Boolean).join(" · ");
                 const w = text.length * 5.9 + 12;
-                const lx = (x1 + x2) / 2 + (x1 <= x2 ? -w - 8 : 8);
+                const preferred = (x1 + x2) / 2 + (x1 <= x2 ? -w - 8 : 8);
+                const lx = Math.max(0, Math.min(preferred, width - w));
                 return (_jsxs("g", { children: [_jsx("path", { d: `M ${x1} ${y1} C ${x1} ${mid}, ${x2} ${mid}, ${x2} ${y2}`, fill: "none", className: `pd-edge ${e.hot ? "hot" : ""}`, strokeWidth: e.rows ? stroke(e.rows) : 1.5, strokeDasharray: e.rows != null ? undefined : "4 4", markerEnd: `url(#${e.hot ? hotArrow : arrow})` }), text && (_jsxs("g", { transform: `translate(${lx} ${mid - 9})`, className: "edge-pill", children: [_jsx("rect", { width: w, height: 18, rx: 9 }), _jsx("text", { x: w / 2, y: 12.5, textAnchor: "middle", children: text })] }))] }, e.key));
             })] }));
 }

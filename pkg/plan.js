@@ -37,7 +37,11 @@ export function operatorView(plan, node) {
     }
     return cached.nodes.get(node.id) ?? null;
 }
-export const costBasis = (plan) => plan.view?.cost_basis ?? 1;
+/** A missing projection must never make small absolute costs look like small fractions. */
+export function costBasis(plan) {
+    const view = plan.view;
+    return view?.weighed && !plan.facts.estimated_cost_unavailable && view.cost_basis > 0 ? view.cost_basis : 0;
+}
 export const uncostedSteps = (plan) => allNodes(plan.root).filter((n) => operatorView(plan, n)?.uncosted);
 export const stepShare = (plan, node) => operatorView(plan, node)?.cost_share ?? null;
 export const guesses = (plan) => new Map((plan.view?.nodes ?? []).flatMap((n) => (n.guess ? [[n.id, n.guess]] : [])));
@@ -86,7 +90,7 @@ export function insightsByNode(plan) {
     return map;
 }
 export function isWrapper(n, total) {
-    if (n.children.length !== 1 || n.warnings.length > 0)
+    if (total <= 0 || n.children.length !== 1 || n.warnings.length > 0)
         return false;
     const free = n.self_cost / total < 0.001;
     const op = n.op.toLowerCase();
@@ -137,19 +141,26 @@ export function planPresentation(t) {
         const nodes = allNodes(plan.root);
         const own = new Map(entries.map((n) => [n.id, timed ? n.time_share ?? 0 : n.layout_own_share]));
         const subtree = new Map(entries.map((n) => [n.id, timed ? n.subtree_time_share ?? 0 : n.layout_subtree_share]));
-        const stated = new Map(entries.map((n) => [n.id, timed ? n.time_share : n.cost_share]));
-        const statedSubtree = new Map(entries.map((n) => [n.id, timed ? n.subtree_time_share : n.subtree_cost_share]));
+        // A small plan can have a complete relative cost breakdown without a
+        // tuning hot spot. Only display the owner's normalized estimates. Leave
+        // findings, guesses and incomplete cost measurements as the owner stated them.
+        const relative = costBasis(plan) > 0 && view?.real_work === false && matchesQuery(plan, query) &&
+            entries.length === nodes.length && entries.every((n) => !n.uncosted && !n.guess);
+        const cost = new Map(entries.map((n) => [n.id, relative ? n.layout_own_share : n.cost_share]));
+        const stated = timed ? new Map(entries.map((n) => [n.id, n.time_share])) : cost;
+        const statedSubtree = new Map(entries.map((n) => [n.id, timed ? n.subtree_time_share : relative ? n.layout_subtree_share : n.subtree_cost_share]));
         const hot = timed ? view?.hottest_time : view?.hottest_cost;
         return {
             basis: timed ? "time" : "cost",
             own,
             subtree,
+            cost,
             stated,
             statedSubtree,
             hottest: nodes.find((n) => n.id === hot) ?? null,
             ms: new Map(entries.flatMap((n) => (timed && n.own_ms != null ? [[n.id, n.own_ms]] : []))),
-            note: timed ? view?.time_note ?? null : sharesNote(plan, query),
-            total: (timed ? view?.timed_total_ms : view?.cost_basis) ?? 1,
+            note: timed ? view.time_note : relative ? null : sharesNote(plan, query),
+            total: timed ? view.timed_total_ms ?? 0 : costBasis(plan),
         };
     }
     return { noShareReason, findingNoShareReason, sharesNote, planKindLabel, predicateLabel, planShares };

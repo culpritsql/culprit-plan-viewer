@@ -2,14 +2,14 @@ import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-run
 import { Flame, Map as MapIcon, Maximize2, Minus, Plus, Scan, Search, TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { key } from "./messages.js";
-import { CARD_H, CARD_W, PAD, diagramEdges, drawn, layout, px, py } from "./diagram-layout.js";
+import { CARD_H, CARD_W, PAD, compactOperators, diagramEdges, drawn, layout, px, py } from "./diagram-layout.js";
 import { DiagramEdges, DiagramMinimap } from "./DiagramGraphics.js";
 import { heat, operatorTree } from "./operator-tree.js";
 import { PlanSearch, useExpandedPaths, usePlanSearch } from "./PlanSearch.js";
 import { useDiagramViewport } from "./use-diagram-viewport.js";
 import { ActualSummary } from "./ActualSummary.js";
 import { useViewer } from "./host.js";
-import { allNodes, costBasis as basis, canPlanEstimates, estRows, estRowsForRuns, insightsByNode, misestimate, operatorView, rowsOut, serverName, uncostedSteps, } from "./plan.js";
+import { allNodes, costBasis as basis, canPlanEstimates, estRows, estRowsForRuns, insightsByNode, misestimate, rowsOut, serverName, uncostedSteps, } from "./plan.js";
 import { NodeDetails } from "./NodeDetails.js";
 import { OpIcon } from "./OpIcon.js";
 export function compactOp(op) {
@@ -66,14 +66,14 @@ export function PlanDiagram(props) {
         const out = [];
         if (shares.basis === "time")
             out.push("time");
-        if (canPlanEstimates(plan.engine) && !plan.facts.estimated_cost_unavailable)
+        if (canPlanEstimates(plan.engine) && total > 0)
             out.push("cost");
         if (nodes.some((n) => (rowsOut(plan, n) ?? 0) > 0))
             out.push("rows");
         if (nodes.some((n) => (nodeReadsValue(n) ?? 0) > 0))
             out.push("reads");
         return out;
-    }, [plan, nodes, shares.basis]);
+    }, [plan, nodes, shares.basis, total]);
     const fallbackLens = props.defaultLens && availableLenses.includes(props.defaultLens)
         ? props.defaultLens
         : shares.basis === "time"
@@ -107,13 +107,9 @@ export function PlanDiagram(props) {
     const selectedNode = nodes.find((n) => n.id === selected) ?? null;
     // Lens metric projection per card
     const lensValue = useCallback((n) => {
-        if (lens === "time") {
-            const s = shares.stated.get(n.id) ?? null;
-            return { ratio: s, text: s != null ? percent(s) : null };
-        }
-        if (lens === "cost") {
-            const s = operatorView(plan, n)?.cost_share ?? (total > 0 ? n.self_cost / total : null);
-            return { ratio: s, text: s != null ? percent(s) : null };
+        if (lens === "time" || lens === "cost") {
+            const ratio = (lens === "time" ? shares.stated : shares.cost).get(n.id) ?? null;
+            return { ratio, text: ratio == null ? null : percent(ratio) };
         }
         if (lens === "rows") {
             const r = rowsOut(plan, n);
@@ -121,7 +117,7 @@ export function PlanDiagram(props) {
         }
         const rd = nodeReadsValue(n);
         return { ratio: rd != null ? rd / maxReads : null, text: rd != null ? rows(rd) : null };
-    }, [lens, shares.stated, plan, total, maxRows, maxReads, percent, rows]);
+    }, [lens, shares.stated, shares.cost, plan, maxRows, maxReads, percent, rows]);
     const requested = selectedId == null ? undefined : nodes.find((n) => n.id === selectedId);
     const visibleId = requested ? drawn(requested, total, keep).node.id : null;
     useEffect(() => {
@@ -154,7 +150,7 @@ export function PlanDiagram(props) {
         ? { height: typeof customHeight === "number" ? `${customHeight}px` : customHeight, maxHeight: "none" }
         : undefined;
     return (_jsxs("div", { className: `culprit-pv plan ${bare ? "bare" : ""} ${customHeight != null ? "has-height" : ""} ${className ?? ""}`, "data-theme": theme && theme !== "system" ? theme : undefined, children: [showHeader && (_jsxs("div", { className: "plan-head", children: [badge && _jsx("span", { className: "side-badge", children: badge }), _jsx("span", { className: "tag", children: kindLabel ?? planKindLabel(plan) }), _jsxs("span", { children: [t("ui.common.plan_operators", { count: nodes.length }), estimates && ` · ${plan.facts.estimated_cost_unavailable ? t("ui.common.plan_cost_unavailable") : t("ui.common.plan_cost", { cost: cost(planCost) })}`] }), plan.warnings.length > 0 && (_jsxs("span", { className: "warn-chip", children: [_jsx(TriangleAlert, { size: 11 }), " ", t("ui.plan_diagram.plan_warnings", { count: plan.warnings.length })] })), _jsx("span", { className: "spacer" }), lensControl, searchControl, showControls && zoomControls] })), showActualSummary && plan.kind === "actual" && _jsx(ActualSummary, { plan: plan, onPick: select }), showCostStrip && _jsx(CostStrip, { plan: plan, query: query, focus: focus, onPick: select }), _jsxs("div", { className: "diagram-wrap", onKeyDown: onKeyDown, children: [!showHeader && showControls && (_jsxs("div", { className: "diagram-float", children: [!bare && lensControl, !bare &&
-                                (searchOpen || trimmedSearch ? (searchControl) : (_jsx("button", { type: "button", className: "btn icon ghost plan-search-open", title: t("ui.plan_diagram.search_open"), "aria-label": t("ui.plan_diagram.search_open"), onClick: () => setSearchOpen(true), children: _jsx(Search, { size: 13 }) }))), zoomControls] })), _jsx("div", { className: `diagram-scroll can-pan ${isPanning ? "is-panning" : ""}`, style: scrollStyle, ref: scroller, title: isPanning ? undefined : t("ui.plan_diagram.pan_hint"), ...gestures, children: _jsx("div", { className: `diagram ${trimmedSearch ? "has-search" : ""}`, style: { width: width * zoom, height: height * zoom }, children: _jsxs("div", { style: { width, height, transform: `scale(${zoom})`, transformOrigin: "0 0", position: "relative" }, children: [_jsx(DiagramEdges, { positions: positions, edges: edges, maxRows: maxRows }), _jsxs("div", { className: "diagram-result", style: { left: px(boxes.find((b) => !parentOf.has(b.node.id))?.x ?? 0), top: PAD - 4, width: CARD_W }, children: [t("ui.plan_diagram.result"), rootVia.length ? ` · ${t("ui.plan_diagram.via", { operators: rootVia.join(", ") })}` : ""] }), boxes.map((b) => {
+                                (searchOpen || trimmedSearch ? (searchControl) : (_jsx("button", { type: "button", className: "btn icon ghost plan-search-open", title: t("ui.plan_diagram.search_open"), "aria-label": t("ui.plan_diagram.search_open"), onClick: () => setSearchOpen(true), children: _jsx(Search, { size: 13 }) }))), zoomControls] })), _jsx("div", { className: `diagram-scroll can-pan ${isPanning ? "is-panning" : ""}`, style: scrollStyle, ref: scroller, title: isPanning ? undefined : t("ui.plan_diagram.pan_hint"), ...gestures, children: _jsx("div", { className: `diagram ${trimmedSearch ? "has-search" : ""}`, style: { width: width * zoom, height: height * zoom }, children: _jsxs("div", { style: { width, height, transform: `scale(${zoom})`, transformOrigin: "0 0", position: "relative" }, children: [_jsx(DiagramEdges, { positions: positions, edges: edges, maxRows: maxRows }), _jsxs("div", { className: "diagram-result", style: { left: px(boxes.find((b) => !parentOf.has(b.node.id))?.x ?? 0), top: PAD - 4, width: CARD_W }, title: rootVia.length ? t("ui.plan_diagram.via", { operators: rootVia.join(", ") }) : undefined, children: [t("ui.plan_diagram.result"), rootVia.length > 0 && _jsxs("span", { className: "result-via", children: [" \u00B7 ", t("ui.plan_diagram.via", { operators: compactOperators(rootVia) })] })] }), boxes.map((b) => {
                                         const lv = lensValue(b.node);
                                         return (_jsx(PlanCard, { plan: plan, estimates: estimates || lens === "rows" || lens === "reads", node: b.node, share: lv.ratio, badgeText: lv.text, ownMs: shares.ms.get(b.node.id), x: px(b.x), y: py(b.y), hot: hot.has(b.node.id), hottest: b.node.id === hottest?.id && (shareOf(b.node) ?? 0) >= 0.05, matched: matchedSet.has(b.node.id), noShare: shares.basis === "cost" ? reason(b.node) : null, selected: b.node.id === selected, mark: marks?.get(b.node.id), tint: tints?.get(b.node.id), insights: flagged.get(b.node.id), onSelect: () => select(b.node.id) }, b.node.id));
                                     }), overlay && boxes.map((b) => _jsx("span", { children: overlay(b.node, { x: px(b.x), y: py(b.y), w: CARD_W, h: CARD_H }) }, `overlay-${b.node.id}`)), folds.map((f) => (_jsxs("button", { type: "button", className: "fold-pill", style: { left: px(f.x) + CARD_W / 2 - 78, top: py(f.y) + CARD_H / 2 - 14 }, title: t("ui.plan_diagram.fold_title"), onClick: () => {
