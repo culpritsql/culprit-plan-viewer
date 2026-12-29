@@ -3,7 +3,7 @@ Third-party software in Culprit
 Culprit is MIT licensed (see LICENSE). Its desktop app, CLI, MCP server and portable WebAssembly package include
 the open-source software below, used under the licenses that follow.
 
-- 510 Rust crates, used to build Culprit for macOS, Windows, Linux and WebAssembly browsers
+- 508 Rust crates, used to build Culprit for macOS, Windows, Linux and WebAssembly browsers
 - 23 packages in the desktop app's interface
 
 RUST CRATES
@@ -2616,16 +2616,15 @@ mysql-common-derive 0.32.2, objc2 0.6.5, objc2-app-kit 0.3.2, objc2-core-foundat
 objc2-encode 4.1.0, objc2-exception-helper 0.1.1, objc2-foundation 0.3.2, objc2-osa-kit 0.3.2,
 objc2-quartz-core 0.3.2, objc2-system-configuration 0.3.2, objc2-uniform-type-identifiers 0.3.2,
 objc2-web-kit 0.3.2, rsqlite-vfs 0.2.0, tauri-plugin-dialog 2.9.0, tauri-plugin-fs 2.8.0,
-tauri-plugin-updater 2.14.1, tiberius-macros 0.1.0, ts-rs 12.0.1, ts-rs-macros 12.0.1,
-webview2-com 0.39.1, webview2-com-macros 0.8.1, webview2-com-sys 0.39.1, whoami 2.1.3,
-windows 0.101.0, windows 0.62.2, windows-collections 0.101.0, windows-collections 0.3.2,
-windows-core 0.101.0, windows-core 0.62.2, windows-future 0.101.0, windows-future 0.3.2,
-windows-implement 0.101.0, windows-implement 0.60.2, windows-interface 0.101.0,
-windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.101.0,
-windows-numerics 0.3.1, windows-reference 0.101.0, windows-registry 0.101.0, windows-result 0.101.0,
-windows-result 0.4.1, windows-strings 0.101.0, windows-strings 0.5.1, windows-sys 0.101.0,
-windows-sys 0.61.2, windows-threading 0.101.0, windows-threading 0.2.1, windows-time 0.101.0,
-windows-version 0.1.7
+tauri-plugin-updater 2.14.1, tiberius-macros 0.1.0, webview2-com 0.39.1, webview2-com-macros 0.8.1,
+webview2-com-sys 0.39.1, whoami 2.1.3, windows 0.101.0, windows 0.62.2, windows-collections 0.101.0,
+windows-collections 0.3.2, windows-core 0.101.0, windows-core 0.62.2, windows-future 0.101.0,
+windows-future 0.3.2, windows-implement 0.101.0, windows-implement 0.60.2,
+windows-interface 0.101.0, windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1,
+windows-numerics 0.101.0, windows-numerics 0.3.1, windows-reference 0.101.0,
+windows-registry 0.101.0, windows-result 0.101.0, windows-result 0.4.1, windows-strings 0.101.0,
+windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.61.2, windows-threading 0.101.0,
+windows-threading 0.2.1, windows-time 0.101.0, windows-version 0.1.7
 
 MIT License
 
