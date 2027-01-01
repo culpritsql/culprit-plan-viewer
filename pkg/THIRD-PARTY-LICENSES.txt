@@ -3,7 +3,7 @@ Third-party software in Culprit
 Culprit is MIT licensed (see LICENSE). Its desktop app, CLI, MCP server and portable WebAssembly package include
 the open-source software below, used under the licenses that follow.
 
-- 510 Rust crates, used to build Culprit for macOS, Windows, Linux and WebAssembly browsers
+- 509 Rust crates, used to build Culprit for macOS, Windows, Linux and WebAssembly browsers
 - 23 packages in the desktop app's interface
 
 RUST CRATES
@@ -7685,7 +7685,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: zbus 6.10.0, zbus_macros 6.10.0, zbus_utils 6.2.1
+Used by: zbus 6.12.0, zbus_macros 6.12.0, zbus_utils 6.3.0
 
 Copyright (c) 2024 Zeeshan Ali Khan & zbus contributors
 
@@ -7775,7 +7775,7 @@ DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------------------------------
 MIT License
-Used by: zocket 0.2.2, zocket 0.3.0
+Used by: zocket 0.3.0
 
 Copyright (c) 2026 Zeeshan Ali Khan & zocket contributors
 
