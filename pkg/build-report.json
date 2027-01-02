@@ -3,12 +3,12 @@
   "native_or_database_work": false,
   "tools": {
     "typescript_version": "7.1.2",
-    "lucide_react_version": "1.96.0"
+    "lucide_react_version": "1.97.0"
   },
   "embedded_catalog": {
     "language": "en",
     "message_count": 492,
-    "source_en_sha256": "ad1f47ef38432f6fd24545e346bde378240ae53b2b67fd7b93c864c0fcc84298",
+    "source_en_sha256": "18ca256532c50725d9a752373ed2cb44df225a3a0c7f755e6471782ab7cf7605",
     "engines_sha256": "df4b5f739265310e745dd990c8d7c3690fda444d545cca76c782c19f440f2929"
   },
   "models": [

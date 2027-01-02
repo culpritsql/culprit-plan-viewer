@@ -9181,7 +9181,7 @@ INTERFACE PACKAGES
 
 ----------------------------------------------------------------------------------------------------
 ISC License
-Used by: lucide-react 1.96.0
+Used by: lucide-react 1.97.0
 
 ISC License
 
